@@ -19,6 +19,22 @@ export type Release = {
 
 export const changelog: Release[] = [
   {
+    date: '2026-12-04',
+    version: '0.9.74',
+    changes: [
+      {
+        kind: 'Besser',
+        title: 'Story-Overlay mit deiner Leistung',
+        text: 'Ist eine gefahrene Einheit ausgewertet, zeigt das Story-Overlay gleich deine gefahrene Kurve über den Zielbereichen, dazu deine Durchschnittsleistung (ohne Wattmesser den Schnittpuls). Das reine Trainingsprofil gibt es weiter unter „Nur Plan“.',
+      },
+      {
+        kind: 'Neu',
+        title: 'Deine Route im Story-Overlay',
+        text: 'Bist du die Einheit draußen gefahren, zeichnet das Story-Overlay deine Route neben die Zahlen: nur die Form der Strecke, ohne Karte. Auf der Rolle bleibt der Platz frei.',
+      },
+    ],
+  },
+  {
     date: '2026-11-28',
     version: '0.9.72',
     changes: [

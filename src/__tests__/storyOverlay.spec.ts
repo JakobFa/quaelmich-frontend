@@ -8,8 +8,10 @@ import {
   extraRideOverlay,
   overlayDate,
   overlayFilename,
+  overlayStats,
   plannedOverlay,
   rideChart,
+  routePath,
 } from '../plan/storyOverlay'
 import type { ExtraRide, IntervalAccuracy, PlannedWorkout, SteadyHold } from '../types/plan'
 import type { WorkoutStep } from '../types/workout'
@@ -38,7 +40,12 @@ function planned(actual: PlannedWorkout['actual']): PlannedWorkout {
 describe('Story-Overlay', () => {
   it('nimmt Dauer, Distanz und TSS der gefahrenen Einheit', () => {
     const data = plannedOverlay(
-      planned({ durationMinutes: 196, distanceKm: 75.6, tss: 118, tssFromHeartRate: true } as never),
+      planned({
+        durationMinutes: 196,
+        distanceKm: 75.6,
+        tss: 118,
+        tssFromHeartRate: true,
+      } as never),
     )
     expect(data?.title).toBe('Grundlage 4:30 h')
     expect(data?.date).toBe('2. NOV 2026')
@@ -63,7 +70,10 @@ describe('Story-Overlay', () => {
   it('zeichnet jeden Abschnitt als Balken', () => {
     const fills: unknown[] = []
     const ctx = new Proxy(
-      { measureText: (text: string) => ({ width: text.length * 10 }), fill: () => fills.push(1) } as Record<string, unknown>,
+      {
+        measureText: (text: string) => ({ width: text.length * 10 }),
+        fill: () => fills.push(1),
+      } as Record<string, unknown>,
       { get: (target, key: string) => target[key] ?? (() => undefined), set: () => true },
     ) as unknown as CanvasRenderingContext2D
     drawOverlay(ctx, {
@@ -82,7 +92,9 @@ describe('Story-Overlay', () => {
 
   it('gibt es nur für gefahrene Einheiten mit Zahlen', () => {
     expect(plannedOverlay(planned(null))).toBeNull()
-    expect(plannedOverlay(planned({ durationMinutes: null, distanceKm: null, tss: null } as never))).toBeNull()
+    expect(
+      plannedOverlay(planned({ durationMinutes: null, distanceKm: null, tss: null } as never)),
+    ).toBeNull()
   })
 
   it('funktioniert für Zusatzfahrten und andere Sportarten', () => {
@@ -105,18 +117,24 @@ describe('Story-Overlay', () => {
   })
 
   it('zählt die Tage bis zum Event', () => {
-    expect(eventFooter('Rund um Sachsen', '2027-05-14', '2027-05-04')).toBe('10 Tage bis Rund um Sachsen')
-    expect(eventFooter('Rund um Sachsen', '2027-05-14', '2027-05-13')).toBe('1 Tag bis Rund um Sachsen')
-    expect(eventFooter('Rund um Sachsen', '2027-05-14', '2027-05-14')).toBe('Heute: Rund um Sachsen')
+    expect(eventFooter('Rund um Sachsen', '2027-05-14', '2027-05-04')).toBe(
+      '10 Tage bis Rund um Sachsen',
+    )
+    expect(eventFooter('Rund um Sachsen', '2027-05-14', '2027-05-13')).toBe(
+      '1 Tag bis Rund um Sachsen',
+    )
+    expect(eventFooter('Rund um Sachsen', '2027-05-14', '2027-05-14')).toBe(
+      'Heute: Rund um Sachsen',
+    )
     expect(eventFooter('Rund um Sachsen', '2027-05-14', '2027-05-15')).toBeUndefined()
     expect(eventFooter(undefined, undefined, '2027-05-15')).toBeUndefined()
   })
 
   it('formatiert Datum und Dateiname', () => {
     expect(overlayDate('2026-12-24')).toBe('24. DEZ 2026')
-    expect(
-      overlayFilename({ title: 'Lange Ausfahrt 4:30 h', date: '', stats: [] }),
-    ).toBe('quaelmich-lange-ausfahrt-4-30-h.png')
+    expect(overlayFilename({ title: 'Lange Ausfahrt 4:30 h', date: '', stats: [] })).toBe(
+      'quaelmich-lange-ausfahrt-4-30-h.png',
+    )
   })
 
   it('zeichnet auf eine durchsichtige Leinwand und schreibt alle Zahlen', () => {
@@ -145,7 +163,15 @@ describe('Story-Overlay', () => {
 
     expect(ctx.clearRect).toHaveBeenCalledWith(0, 0, OVERLAY_WIDTH, OVERLAY_HEIGHT)
     expect(texts).toEqual(
-      expect.arrayContaining(['3. NOV 2026', 'TEMPO 4 × 10', 'DAUER', '1:12 h', 'TSS', '63', 'QUAELMICH']),
+      expect.arrayContaining([
+        '3. NOV 2026',
+        'TEMPO 4 × 10',
+        'DAUER',
+        '1:12 h',
+        'TSS',
+        '63',
+        'QUAELMICH',
+      ]),
     )
   })
 })
@@ -201,12 +227,23 @@ describe('Story-Overlay: Soll & Ist', () => {
       tip: '',
       trace: Array<number>(360).fill(200),
     }
-    const chart = rideChart([{ kind: 'STEADY', durationSeconds: 3600, powerStartPercent: 68, powerEndPercent: 68 }], {
-      hold,
-    })!
+    const chart = rideChart(
+      [{ kind: 'STEADY', durationSeconds: 3600, powerStartPercent: 68, powerEndPercent: 68 }],
+      {
+        hold,
+      },
+    )!
 
     expect(chart.bands).toEqual([
-      { start: 0, end: 3600, lowStart: 180, lowEnd: 180, highStart: 230, highEnd: 230, percent: 68 },
+      {
+        start: 0,
+        end: 3600,
+        lowStart: 180,
+        lowEnd: 180,
+        highStart: 230,
+        highEnd: 230,
+        percent: 68,
+      },
     ])
   })
 
@@ -239,5 +276,81 @@ describe('Story-Overlay: Soll & Ist', () => {
 
     // die Kurve ist ein Strich mehr als die Karte allein
     expect(strokes).toBe(calls.filter((call) => call.startsWith('stroke:')).length + 1)
+  })
+
+  it('nimmt die gefahrene Leistung als Schnitt ohne Stillstand mit', () => {
+    const trace = [
+      ...Array<number>(100).fill(200),
+      ...Array<null>(20).fill(null),
+      ...Array<number>(50).fill(260),
+    ]
+    const chart = rideChart(steps, { accuracy: { ...accuracy, trace } })!
+    expect(chart.average).toBe(220)
+
+    const data = {
+      title: 'Schwelle',
+      date: '',
+      stats: [{ label: 'TSS', value: '63' }],
+      ride: chart,
+    }
+    expect(overlayStats(data, 'actual')).toEqual([
+      { label: 'TSS', value: '63' },
+      { label: 'Ø Leistung', value: '220 W' },
+    ])
+    // im Profil bleibt es bei den Zahlen der Einheit
+    expect(overlayStats(data, 'profile')).toEqual([{ label: 'TSS', value: '63' }])
+  })
+
+  it('zeigt nach Puls den Schnittpuls', () => {
+    const chart = rideChart(steps, {
+      accuracy: { ...accuracy, basis: 'HEART_RATE', trace: Array<number>(150).fill(142) },
+    })!
+    expect(overlayStats({ title: '', date: '', stats: [], ride: chart }, 'actual')).toEqual([
+      { label: 'Ø Puls', value: '142 bpm' },
+    ])
+  })
+})
+
+describe('Story-Overlay: Route', () => {
+  it('passt die Route ohne Verzerrung mittig in die Box, Norden oben', () => {
+    // 0,01° nach Osten auf 60° Breite ist halb so weit wie 0,01° nach Norden
+    const route: [number, number][] = [
+      [60, 10],
+      [60, 10.02],
+      [60.01, 10.02],
+    ]
+    const path = routePath(route, { x: 0, y: 0, width: 100, height: 100 })
+
+    expect(path[0]![0]).toBeCloseTo(0, 0)
+    expect(path[1]![0]).toBeCloseTo(100, 0)
+    // gleich hoch wie breit: 0,02° Länge × cos 60° = 0,01° Breite
+    expect(path[2]![1]).toBeCloseTo(0, 0)
+    expect(path[0]![1]).toBeCloseTo(100, 0)
+  })
+
+  it('zeichnet die Route als zusätzliche Linie', () => {
+    const calls: string[] = []
+    const ctx = new Proxy({ measureText: () => ({ width: 10 }) } as Record<string, unknown>, {
+      get: (target, key: string) =>
+        target[key] ??
+        (() => {
+          calls.push(String(key))
+        }),
+      set: () => true,
+    }) as unknown as CanvasRenderingContext2D
+    const data = { title: 'Grundlage', date: '', stats: [{ label: 'Dauer', value: '2:00 h' }] }
+
+    drawOverlay(ctx, data)
+    const without = calls.filter((call) => call === 'arc').length
+    calls.length = 0
+    drawOverlay(ctx, {
+      ...data,
+      route: [
+        [52.5, 13.4],
+        [52.6, 13.5],
+      ],
+    })
+
+    expect(calls.filter((call) => call === 'arc').length).toBe(without + 1)
   })
 })
