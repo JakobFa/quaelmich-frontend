@@ -22,6 +22,8 @@ export type RideChart = {
   unit: 'W' | 'bpm'
   trace: (number | null)[]
   bands: RideBand[]
+  /** Schnitt der gefahrenen Werte ohne Stillstand (Watt bzw. Puls), gerundet */
+  average?: number
 }
 
 /** Variante des Overlays: Profil des Trainings (Plan) oder Soll gegen Ist (Plan und gefahrene Kurve) */
@@ -38,6 +40,8 @@ export type OverlayData = {
   steps?: WorkoutStep[]
   /** Soll gegen Ist, wenn die Fahrt ausgewertet ist: als zweite Variante statt des Profils */
   ride?: RideChart
+  /** Gefahrene Route draußen als [Breite, Länge]: wird als Linie neben die Zahlen gezeichnet */
+  route?: [number, number][]
 }
 
 export const OVERLAY_WIDTH = 1080
@@ -52,7 +56,11 @@ export function overlayDate(iso: string): string {
 }
 
 /** "37 Tage bis <Event>" – leer, wenn das Event vorbei ist oder fehlt */
-export function eventFooter(name: string | undefined, eventDate: string | undefined, today: string): string | undefined {
+export function eventFooter(
+  name: string | undefined,
+  eventDate: string | undefined,
+  today: string,
+): string | undefined {
   if (!name || !eventDate) return undefined
   const days = Math.round((Date.parse(eventDate) - Date.parse(today)) / 86_400_000)
   if (days < 0) return undefined
@@ -68,7 +76,8 @@ export function plannedOverlay(planned: PlannedWorkout, footer?: string): Overla
   const actual = planned.actual
   if (!actual) return null
   const stats: OverlayData['stats'] = []
-  if (actual.durationMinutes) stats.push({ label: 'Dauer', value: formatDuration(actual.durationMinutes) })
+  if (actual.durationMinutes)
+    stats.push({ label: 'Dauer', value: formatDuration(actual.durationMinutes) })
   if (actual.distanceKm) {
     stats.push({ label: 'Distanz', value: `${actual.distanceKm.toLocaleString('de-DE')} km` })
   }
@@ -102,7 +111,12 @@ export function rideChart(
           highEnd: block.targetHigh,
           percent: null,
         }))
-    return { unit: accuracy.basis === 'HEART_RATE' ? 'bpm' : 'W', trace, bands }
+    return {
+      unit: accuracy.basis === 'HEART_RATE' ? 'bpm' : 'W',
+      trace,
+      bands,
+      average: movingAverage(trace),
+    }
   }
   const { hold } = analysis
   const trace = hold.trace ?? []
@@ -113,6 +127,7 @@ export function rideChart(
   return {
     unit: hold.basis === 'HEART_RATE' ? 'bpm' : 'W',
     trace,
+    average: Math.round(hold.average) || movingAverage(trace),
     bands: [
       {
         start: 0,
@@ -127,20 +142,44 @@ export function rideChart(
   }
 }
 
+/** Schnitt ohne Stillstand; undefined, wenn nichts gefahren wurde */
+function movingAverage(trace: (number | null)[]): number | undefined {
+  const values = trace.filter((value): value is number => value !== null && value > 0)
+  if (values.length === 0) return undefined
+  return Math.round(values.reduce((sum, value) => sum + value, 0) / values.length)
+}
+
+/** Kennzahlen der Variante: bei Soll & Ist kommt die gefahrene Leistung (bzw. der Puls) als Schnitt dazu */
+export function overlayStats(data: OverlayData, variant: OverlayVariant): OverlayData['stats'] {
+  const ride = variant === 'actual' ? data.ride : undefined
+  if (!ride?.average) return data.stats
+  const label = ride.unit === 'W' ? 'Ø Leistung' : 'Ø Puls'
+  return [...data.stats, { label, value: `${ride.average} ${ride.unit}` }].slice(0, 4)
+}
+
 /** Zusatzfahrt oder andere Sportart ohne geplantes Workout */
 export function extraRideOverlay(ride: ExtraRide, footer?: string): OverlayData | null {
   const stats: OverlayData['stats'] = []
-  if (ride.durationMinutes) stats.push({ label: 'Dauer', value: formatDuration(ride.durationMinutes) })
-  if (ride.distanceKm) stats.push({ label: 'Distanz', value: `${ride.distanceKm.toLocaleString('de-DE')} km` })
+  if (ride.durationMinutes)
+    stats.push({ label: 'Dauer', value: formatDuration(ride.durationMinutes) })
+  if (ride.distanceKm)
+    stats.push({ label: 'Distanz', value: `${ride.distanceKm.toLocaleString('de-DE')} km` })
   if (ride.tss) {
-    stats.push({ label: 'TSS', value: tssText(ride.tss, ride.tssFromHeartRate || ride.tssFromDuration) })
+    stats.push({
+      label: 'TSS',
+      value: tssText(ride.tss, ride.tssFromHeartRate || ride.tssFromDuration),
+    })
   }
   if (stats.length === 0) return null
   const label = sportLabels[ride.sport ?? 'RIDE'].replace(/^\S+\s/, '') // Emoji vorne weg
   return { title: label, date: overlayDate(ride.date), stats, footer }
 }
 
-const FONTS = ['700 64px "Saira Stencil One"', '500 40px "Space Mono"', '800 120px "Barlow Condensed"']
+const FONTS = [
+  '700 64px "Saira Stencil One"',
+  '500 40px "Space Mono"',
+  '800 120px "Barlow Condensed"',
+]
 
 async function loadFonts(): Promise<void> {
   if (typeof document === 'undefined' || !document.fonts) return
@@ -148,7 +187,14 @@ async function loadFonts(): Promise<void> {
 }
 
 /** Abgeschrägte Ecke oben links und unten rechts wie in der App */
-function cutCard(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, cut: number) {
+function cutCard(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  cut: number,
+) {
   ctx.beginPath()
   ctx.moveTo(x + cut, y)
   ctx.lineTo(x + w, y)
@@ -174,8 +220,9 @@ export function drawOverlay(
   const header = 230
   const ride = variant === 'actual' ? data.ride : undefined
   const profile = ride || (data.steps && data.steps.length > 0) ? PROFILE_HEIGHT + 20 : 0
+  const stats = overlayStats(data, variant)
   const footer = data.footer ? 90 : 40
-  const height = header + profile + data.stats.length * rowHeight + footer
+  const height = header + profile + stats.length * rowHeight + footer
   const top = OVERLAY_HEIGHT - 300 - height
 
   ctx.clearRect(0, 0, OVERLAY_WIDTH, OVERLAY_HEIGHT)
@@ -212,13 +259,27 @@ export function drawOverlay(
     drawProfile(ctx, data.steps, inner, top + header - 25, width - 120)
   }
 
-  data.stats.forEach((stat, index) => {
+  if (data.route && data.route.length >= 2 && stats.length > 0) {
+    // rechts neben den Zahlen, so hoch wie die Zahlen; beginnt erst hinter der breitesten Zahl
+    ctx.font = STAT_FONT
+    const widest = Math.max(...stats.map((stat) => ctx.measureText(stat.value).width))
+    const x = Math.max(inner + widest + 50, left + width * 0.5)
+    const box = {
+      x,
+      y: top + header + profile + 10,
+      width: left + width - 60 - x,
+      height: stats.length * rowHeight - 20,
+    }
+    if (box.width >= 160) drawRoute(ctx, data.route, box)
+  }
+
+  stats.forEach((stat, index) => {
     const y = top + header + profile + index * rowHeight
     ctx.fillStyle = '#e7b0de'
     ctx.font = '500 32px "Space Mono", monospace'
     ctx.fillText(stat.label.toUpperCase(), inner, y + 30)
     ctx.fillStyle = '#ffffff'
-    ctx.font = '800 118px "Barlow Condensed", sans-serif'
+    ctx.font = STAT_FONT
     ctx.fillText(stat.value, inner, y + 135)
   })
 
@@ -236,21 +297,32 @@ export function drawOverlay(
   ctx.restore()
 }
 
+/** Schrift der großen Zahlen */
+const STAT_FONT = '800 118px "Barlow Condensed", sans-serif'
+
 /** Höhe des Profils (Intervallblöcke) auf dem Overlay */
 const PROFILE_HEIGHT = 190
 /** 170 % FTP füllen die volle Höhe, wie im Plan */
 const MAX_PERCENT = 170
 
 /** Zeichnet die Abschnitte als farbige Balken in den Farben der Zonen, Rampen als Trapez */
-function drawProfile(ctx: CanvasRenderingContext2D, steps: WorkoutStep[], x: number, y: number, width: number) {
+function drawProfile(
+  ctx: CanvasRenderingContext2D,
+  steps: WorkoutStep[],
+  x: number,
+  y: number,
+  width: number,
+) {
   const total = steps.reduce((sum, step) => sum + step.durationSeconds, 0)
   if (total <= 0) return
   const gap = 3
   const base = y + PROFILE_HEIGHT
-  const level = (percent: number) => base - (Math.min(percent, MAX_PERCENT) / MAX_PERCENT) * PROFILE_HEIGHT
+  const level = (percent: number) =>
+    base - (Math.min(percent, MAX_PERCENT) / MAX_PERCENT) * PROFILE_HEIGHT
   let left = x
   steps.forEach((step, index) => {
-    const right = index === steps.length - 1 ? x + width : left + (step.durationSeconds / total) * width
+    const right =
+      index === steps.length - 1 ? x + width : left + (step.durationSeconds / total) * width
     const barRight = Math.max(left + 2, right - gap)
     ctx.beginPath()
     ctx.moveTo(left, base)
@@ -271,13 +343,21 @@ function drawProfile(ctx: CanvasRenderingContext2D, steps: WorkoutStep[], x: num
  * Soll gegen Ist: Zielbereiche als halbdurchsichtige Flächen in den Farben der Zonen, darüber die gefahrene Kurve
  * (30-s-Schnitt) als weiße Linie; Stillstand unterbricht sie.
  */
-function drawRide(ctx: CanvasRenderingContext2D, ride: RideChart, x: number, y: number, width: number) {
+function drawRide(
+  ctx: CanvasRenderingContext2D,
+  ride: RideChart,
+  x: number,
+  y: number,
+  width: number,
+) {
   const total = ride.trace.length * TRACE_SECONDS
   if (total <= 0) return
   const smoothed = smoothTrace(ride.trace)
   const values = smoothed.filter((v): v is number => v !== null).sort((a, b) => a - b)
   const p98 = values[Math.floor(values.length * 0.98)] ?? 0
-  const highs = ride.bands.map((band) => Math.max(band.highStart ?? band.lowStart * 1.2, band.highEnd ?? 0))
+  const highs = ride.bands.map((band) =>
+    Math.max(band.highStart ?? band.lowStart * 1.2, band.highEnd ?? 0),
+  )
   const max = Math.max(p98, ...highs) * 1.1
   // unten nur so viel Platz wie nötig: Auf der kleinen Fläche sollen Bänder und Kurve gut zu sehen sein
   const p2 = values[Math.floor(values.length * 0.02)] ?? 0
@@ -330,6 +410,54 @@ function drawRide(ctx: CanvasRenderingContext2D, ride: RideChart, x: number, y: 
   ctx.fillRect(x, base + 3, width, 3)
 }
 
+type Box = { x: number; y: number; width: number; height: number }
+
+/**
+ * Bildpunkte der Route in der Box: nur die Form, ohne Karte, Norden oben, rechtsbündig und senkrecht mittig. Die Länge wird mit dem Kosinus der
+ * Breite gestaucht, damit die Form nicht verzerrt ist.
+ */
+export function routePath(route: [number, number][], box: Box): [number, number][] {
+  const lats = route.map(([lat]) => lat)
+  const lngs = route.map(([, lng]) => lng)
+  const minLat = Math.min(...lats)
+  const maxLat = Math.max(...lats)
+  const minLng = Math.min(...lngs)
+  const maxLng = Math.max(...lngs)
+  const cos = Math.cos((((minLat + maxLat) / 2) * Math.PI) / 180)
+  const spanX = Math.max((maxLng - minLng) * cos, 1e-9)
+  const spanY = Math.max(maxLat - minLat, 1e-9)
+  const scale = Math.min(box.width / spanX, box.height / spanY)
+  const offsetX = box.x + box.width - spanX * scale
+  const offsetY = box.y + (box.height - spanY * scale) / 2
+  return route.map(([lat, lng]) => [
+    offsetX + (lng - minLng) * cos * scale,
+    offsetY + (maxLat - lat) * scale,
+  ])
+}
+
+/** Route als orange Linie mit dunklem Rand (auf jedem Foto zu sehen), ein weißer Punkt markiert den Start */
+function drawRoute(ctx: CanvasRenderingContext2D, route: [number, number][], box: Box) {
+  const path = routePath(route, box)
+  ctx.save()
+  ctx.shadowColor = 'transparent'
+  ctx.lineJoin = 'round'
+  ctx.lineCap = 'round'
+  ctx.beginPath()
+  path.forEach(([x, y], index) => (index === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)))
+  ctx.strokeStyle = 'rgba(0, 0, 0, 0.55)'
+  ctx.lineWidth = 14
+  ctx.stroke()
+  ctx.strokeStyle = '#ff5a1f'
+  ctx.lineWidth = 7
+  ctx.stroke()
+  const [startX, startY] = path[0]!
+  ctx.beginPath()
+  ctx.arc(startX, startY, 11, 0, 2 * Math.PI)
+  ctx.fillStyle = '#ffffff'
+  ctx.fill()
+  ctx.restore()
+}
+
 /** Kürzt den Text mit "…", bis er in die Breite passt */
 function fit(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string {
   if (ctx.measureText(text).width <= maxWidth) return text
@@ -353,7 +481,10 @@ export async function renderOverlayBlob(
   if (!ctx) throw new Error('Leinwand nicht verfügbar')
   drawOverlay(ctx, data, variant)
   return new Promise((resolve, reject) =>
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('PNG konnte nicht erzeugt werden'))), 'image/png'),
+    canvas.toBlob(
+      (blob) => (blob ? resolve(blob) : reject(new Error('PNG konnte nicht erzeugt werden'))),
+      'image/png',
+    ),
   )
 }
 
@@ -378,6 +509,9 @@ export async function shareOverlay(blob: Blob, filename: string): Promise<'share
 }
 
 export function overlayFilename(data: OverlayData): string {
-  const slug = data.title.toLowerCase().replace(/[^a-z0-9äöüß]+/g, '-').replace(/^-|-$/g, '')
+  const slug = data.title
+    .toLowerCase()
+    .replace(/[^a-z0-9äöüß]+/g, '-')
+    .replace(/^-|-$/g, '')
   return `quaelmich-${slug || 'fahrt'}.png`
 }

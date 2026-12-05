@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref } from 'vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
 
 import {
   overlayFilename,
@@ -12,8 +12,8 @@ import {
 const props = defineProps<{ data: OverlayData }>()
 
 const open = ref(false)
-/** Profil des Trainings (wie bisher) oder Soll gegen Ist, wenn die Fahrt ausgewertet ist */
-const variant = ref<OverlayVariant>('profile')
+/** Soll gegen Ist mit der gefahrenen Kurve, sobald die Fahrt ausgewertet ist, sonst das Profil des Trainings */
+const variant = ref<OverlayVariant>(props.data.ride ? 'actual' : 'profile')
 const busy = ref(false)
 const error = ref('')
 const message = ref('')
@@ -27,9 +27,19 @@ function revoke() {
 
 async function show() {
   open.value = true
-  if (!props.data.ride) variant.value = 'profile'
+  variant.value = props.data.ride ? 'actual' : 'profile'
   await render()
 }
+
+// Auswertung und Route laden nach: bei offenem Dialog neu zeichnen, mit der Kurve gleich auf Soll & Ist wechseln
+watch(
+  () => props.data,
+  async (data, before) => {
+    if (!open.value) return
+    if (!!data.ride !== !!before.ride) variant.value = data.ride ? 'actual' : 'profile'
+    await render()
+  },
+)
 
 async function choose(next: OverlayVariant) {
   if (variant.value === next || busy.value) return
@@ -80,19 +90,19 @@ onBeforeUnmount(revoke)
         <div v-if="data.ride" class="variants" role="group" aria-label="Variante">
           <button
             type="button"
-            :class="{ active: variant === 'profile' }"
-            :aria-pressed="variant === 'profile'"
-            @click="choose('profile')"
-          >
-            Profil
-          </button>
-          <button
-            type="button"
             :class="{ active: variant === 'actual' }"
             :aria-pressed="variant === 'actual'"
             @click="choose('actual')"
           >
-            Soll &amp; Ist
+            {{ data.ride?.unit === 'bpm' ? 'Mit Puls' : 'Mit Leistung' }}
+          </button>
+          <button
+            type="button"
+            :class="{ active: variant === 'profile' }"
+            :aria-pressed="variant === 'profile'"
+            @click="choose('profile')"
+          >
+            Nur Plan
           </button>
         </div>
         <p v-if="busy && !previewUrl" class="hint">Wird erstellt …</p>
@@ -100,9 +110,7 @@ onBeforeUnmount(revoke)
         <div v-else class="preview" :aria-busy="busy">
           <img :src="previewUrl" alt="Vorschau des Overlays" />
         </div>
-        <p class="hint">
-          Durchsichtiges PNG: In der Story als Foto-Sticker über dein Bild legen.
-        </p>
+        <p class="hint">Durchsichtiges PNG: In der Story als Foto-Sticker über dein Bild legen.</p>
         <p v-if="message" class="message" role="status">{{ message }}</p>
         <div class="actions">
           <button type="button" class="primary" :disabled="busy || !!error" @click="share">
@@ -127,7 +135,14 @@ onBeforeUnmount(revoke)
   border: 0;
   padding: 0.5rem 0.9rem;
   cursor: pointer;
-  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
 }
 
 .open:hover {
@@ -180,8 +195,7 @@ onBeforeUnmount(revoke)
 
 .preview {
   /* Schachbrett zeigt, dass der Hintergrund durchsichtig ist */
-  background:
-    repeating-conic-gradient(#3a423f 0% 25%, #2a312e 0% 50%) 50% / 24px 24px;
+  background: repeating-conic-gradient(#3a423f 0% 25%, #2a312e 0% 50%) 50% / 24px 24px;
   aspect-ratio: 9 / 16;
   max-height: 60vh;
   margin: 0.6rem auto;

@@ -11,6 +11,7 @@ import {
   downloadPlannedWorkoutFit,
   getMyAthlete,
   getRampTest,
+  getRoute,
   getPlannedWorkout,
   healthySince,
   replacePlannedWorkout,
@@ -62,14 +63,31 @@ watch(
     rideAnalysis.value = null
   },
 )
+/** Gefahrene Route (nur draußen), für das Story-Overlay */
+const rideRoute = ref<[number, number][] | null>(null)
+watch(
+  () => [planned.value?.id, planned.value?.actual] as const,
+  async ([id, actual]) => {
+    rideRoute.value = null
+    if (!id || !actual) return
+    try {
+      const points = await getRoute(id)
+      if (planned.value?.id === id && planned.value.actual === actual) rideRoute.value = points
+    } catch {
+      // ohne Route gibt es das Overlay trotzdem
+    }
+  },
+)
 const storyOverlay = computed(() => {
   if (!planned.value) return null
   const overlay = plannedOverlay(
     planned.value,
     eventFooter(athlete.value?.event?.name, athlete.value?.event?.date, toIsoDate(new Date())),
   )
-  if (!overlay || !rideAnalysis.value) return overlay
-  return { ...overlay, ride: rideChart(planned.value.workout.steps ?? [], rideAnalysis.value) }
+  if (!overlay) return overlay
+  const withRoute = rideRoute.value ? { ...overlay, route: rideRoute.value } : overlay
+  if (!rideAnalysis.value) return withRoute
+  return { ...withRoute, ride: rideChart(planned.value.workout.steps ?? [], rideAnalysis.value) }
 })
 /** Im Puls-Modus Pulsbereiche, sonst null (= nach Watt) */
 const heartRate = computed(() =>

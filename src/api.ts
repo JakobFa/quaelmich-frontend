@@ -543,6 +543,14 @@ export async function getSteadyHold(id: number): Promise<SteadyHold | null> {
   return response.status === 204 ? null : ((await response.json()) as SteadyHold)
 }
 
+/** Gefahrene Route der zugeordneten Fahrt als [Breite, Länge]; null ohne GPS (Rolle) */
+export async function getRoute(id: number): Promise<[number, number][] | null> {
+  const response = await send(`/planned-workouts/${id}/route`)
+  if (response.status === 204) return null
+  const { points } = (await response.json()) as { points: [number, number][] }
+  return points.length >= 2 ? points : null
+}
+
 /** Fahrten des Tages, die man diesem Workout selbst zuordnen kann */
 export function getCandidateRides(id: number) {
   return request<ExtraRide[]>(`/planned-workouts/${id}/candidate-rides`)
