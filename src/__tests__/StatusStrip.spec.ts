@@ -52,6 +52,14 @@ describe('StatusStrip', () => {
     expect(mountStrip().find('.load-hint').exists()).toBe(false)
   })
 
+  it('zeigt den Hinweis auf fehlende Schlafdaten ohne Aufklappen', () => {
+    const wrapper = mountStrip({ sleepNote: 'Seit 3 Tagen keine neuen Schlafdaten.' })
+
+    expect(wrapper.find('[data-test="sleep-gap"]').text()).toContain('Seit 3 Tagen')
+    expect(wrapper.find('details [data-test="sleep-gap"]').exists()).toBe(false)
+    expect(mountStrip().find('[data-test="sleep-gap"]').exists()).toBe(false)
+  })
+
   describe('im KI-Modus', () => {
     const fresh: AiAssessment = {
       status: null,

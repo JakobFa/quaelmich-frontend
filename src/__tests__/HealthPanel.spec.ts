@@ -70,6 +70,18 @@ describe('HealthPanel', () => {
     expect(table).toContain('9.500')
   })
 
+  it('zeigt einen Hinweis, wenn seit Tagen kein Schlaf mehr ankommt', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-11-30T09:00:00Z') })
+    try {
+      api.getHealthStatus.mockResolvedValue({ ...on, lastImportAt: '2026-11-30T08:59:00Z' })
+      const wrapper = mount(HealthPanel)
+      await flushPromises()
+      expect(wrapper.find('[data-test="sleep-gap"]').text()).toContain('Seit 3 Tagen')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('beendet die Übernahme samt Daten', async () => {
     api.getHealthStatus.mockResolvedValueOnce(on).mockResolvedValue(off)
     api.disableHealthImport.mockResolvedValue()

@@ -17,6 +17,8 @@ const props = defineProps<{
   aiAssessment?: AiAssessment | null
   /** Form, FTP, Schlaf, Erholung, von quaelmich gerechnet */
   tiles?: StatusTile[]
+  /** Hinweis, wenn seit Tagen keine Schlafdaten mehr kommen */
+  sleepNote?: string | null
 }>()
 
 /** Einschätzung der letzten 7 Tage: zu wenig, auf Kurs, zu viel */
@@ -135,6 +137,7 @@ const allTiles = computed(() =>
       </div>
     </details>
     <p v-if="loadHint" class="load-hint">{{ loadHint }}</p>
+    <p v-if="sleepNote" class="load-hint" role="note" data-test="sleep-gap">{{ sleepNote }}</p>
     <div v-if="ai" class="ai-note" role="note" data-test="ai-assessment">
       <span class="ai-label">✦ Deine KI · {{ formatWhen(ai.updatedAt) }}</span>
       <p>{{ ai.note }}</p>

@@ -15,7 +15,7 @@ import {
   resumePlan,
   type AiAssessment,
   type FormCurve,
-  type HealthDay,
+  type HealthStatus,
   type Progress,
 } from '../api'
 import AiModeBanner from '../components/AiModeBanner.vue'
@@ -30,7 +30,14 @@ import TodayPoster from '../components/TodayPoster.vue'
 import WeekTimeEditor from '../components/WeekTimeEditor.vue'
 import WorkoutProfile from '../components/WorkoutProfile.vue'
 import { missingFeedback, needsFeedback, pausedUntil } from '../plan/feedback'
-import { formTile, ftpTile, recoveryTile, sleepTile, type StatusTile } from '../plan/status'
+import {
+  formTile,
+  ftpTile,
+  recoveryTile,
+  sleepGapNote,
+  sleepTile,
+  type StatusTile,
+} from '../plan/status'
 import { eventFooter, extraRideOverlay } from '../plan/storyOverlay'
 import {
   addDays,
@@ -86,12 +93,15 @@ async function loadProgress() {
   // Statuskarte: Form und – wenn eingeschaltet – Schlaf & Erholung; fehlt etwas, fehlt nur die Kachel
   const [curve, health] = await Promise.allSettled([getFormCurve(), getHealthStatus()])
   formCurve.value = curve.status === 'fulfilled' ? curve.value : null
-  healthDays.value =
-    health.status === 'fulfilled' && health.value.importEnabled ? health.value.days : []
+  healthStatus.value = health.status === 'fulfilled' ? health.value : null
 }
 
 const formCurve = ref<FormCurve | null>(null)
-const healthDays = ref<HealthDay[]>([])
+const healthStatus = ref<HealthStatus | null>(null)
+const healthDays = computed(() =>
+  healthStatus.value?.importEnabled ? healthStatus.value.days : [],
+)
+const sleepNote = computed(() => sleepGapNote(healthStatus.value, today))
 
 /** Kacheln der Statuskarte, die quaelmich selbst rechnet (Belastung und Serie kommen aus progress) */
 const statusTiles = computed(() =>
@@ -348,6 +358,7 @@ onMounted(async () => {
         :ai-mode="aiMode"
         :ai-assessment="aiAssessment"
         :tiles="statusTiles"
+        :sleep-note="sleepNote"
       />
 
       <!-- Krank: hält den Plan an (offen) -->
