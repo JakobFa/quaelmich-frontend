@@ -7,6 +7,7 @@ import {
   heightAt,
   phaseLabelsFor,
   profilePoints,
+  ridgePath,
   weekPhases,
 } from '../plan/seasonProfile'
 import { addDays, type PlanWeek } from '../plan/weeks'
@@ -123,7 +124,18 @@ describe('Steigungsprofil', () => {
     ]
     expect(heightAt(points, 0)).toBe(20)
     expect(heightAt(points, 25)).toBe(30)
+    expect(heightAt(points, 10)).toBeLessThan(24) // runder Hügel: am Fuß flacher als eine gerade Linie
     expect(heightAt(points, 100)).toBe(0)
+  })
+
+  it('zeichnet runde Hügel durch alle Wochen', () => {
+    expect(ridgePath([])).toBe('')
+    expect(
+      ridgePath([
+        { x: 0, y: 20 },
+        { x: 30, y: 80 },
+      ]),
+    ).toBe('M0.00 80.00C10.00 80.00 20.00 20.00 30.00 20.00')
   })
 
   it('beschriftet jede Phase an ihrem Anfang, Erholung nicht', () => {

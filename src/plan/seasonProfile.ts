@@ -28,7 +28,24 @@ export function heightAt(points: ProfilePoint[], x: number): number {
   if (next <= 0) return points[Math.max(0, next)]?.y ?? 0
   const a = points[next - 1]!
   const b = points[next]!
-  return a.y + ((b.y - a.y) * (x - a.x)) / (b.x - a.x)
+  const t = (x - a.x) / (b.x - a.x)
+  return a.y + (b.y - a.y) * t * t * (3 - 2 * t)
+}
+
+/**
+ * Das Profil als runde Hügel (SVG-Pfad, y nach unten): In jeder Woche läuft die Linie waagerecht.
+ * Die Stützpunkte liegen auf Drittel, dadurch passt die Kurve genau zu {@link heightAt}.
+ */
+export function ridgePath(points: ProfilePoint[]): string {
+  const at = (x: number, y: number) => `${x.toFixed(2)} ${(100 - y).toFixed(2)}`
+  return points
+    .map((b, index) => {
+      const a = points[index - 1]
+      if (!a) return `M${at(b.x, b.y)}`
+      const third = (b.x - a.x) / 3
+      return `C${at(a.x + third, a.y)} ${at(b.x - third, b.y)} ${at(b.x, b.y)}`
+    })
+    .join('')
 }
 
 /** Mitte des Tages auf der Strecke, vor dem Start 0, nach dem Ende 100 */

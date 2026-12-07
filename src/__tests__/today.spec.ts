@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { relativeDay, todayView } from '../plan/today'
+import { motifFor, relativeDay, todayView } from '../plan/today'
 import { buildWeeks } from '../plan/weeks'
 import type { PlannedWorkout, TrainingPlan } from '../types/plan'
 
@@ -21,6 +21,21 @@ function viewOf(workouts: PlannedWorkout[], extra: Partial<TrainingPlan> = {}) {
   const plan = { startDate: '2026-12-07', eventDate: '2027-01-17', workouts, ...extra }
   return todayView(buildWeeks(plan as TrainingPlan), today)
 }
+
+describe('motifFor', () => {
+  it('wählt das Motiv nach der Art des Trainings', () => {
+    const motifOf = (type: string) =>
+      motifFor(viewOf([planned(1, today, { workout: { type } } as Partial<PlannedWorkout>)]))
+    expect(motifOf('ENDURANCE')).toBe('disc')
+    expect(motifOf('THRESHOLD')).toBe('halves')
+    expect(motifOf('VO2MAX')).toBe('rings')
+  })
+
+  it('kennt Ruhetag und Event', () => {
+    expect(motifFor(viewOf([]))).toBe('sunset')
+    expect(motifFor(viewOf([], { eventDate: today, eventName: 'Ötztaler' }))).toBe('rings')
+  })
+})
 
 describe('todayView', () => {
   it('zeigt die offene Einheit zuerst und die übrigen dahinter', () => {

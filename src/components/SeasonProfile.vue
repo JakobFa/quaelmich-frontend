@@ -7,6 +7,7 @@ import {
   heightAt,
   phaseLabelsFor,
   profilePoints,
+  ridgePath,
   weekPhases,
 } from '../plan/seasonProfile'
 import { mondayOf, type PlanWeek } from '../plan/weeks'
@@ -29,8 +30,8 @@ const props = defineProps<{
 const emit = defineEmits<{ 'select-week': [index: number] }>()
 
 const points = computed(() => profilePoints(props.weeks))
-const ridge = computed(() => points.value.map(({ x, y }) => `${x.toFixed(2)},${100 - y}`).join(' '))
-const area = computed(() => `0,100 ${ridge.value} 100,100`)
+const ridge = computed(() => ridgePath(points.value))
+const area = computed(() => (ridge.value ? `${ridge.value}V100H0Z` : ''))
 
 const phases = computed(() => weekPhases(props.weeks))
 const labels = computed(() => phaseLabelsFor(phases.value, phaseLabels))
@@ -85,11 +86,11 @@ function weekLabel(index: number) {
 
     <div class="profile">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <polygon class="ahead" :points="area" />
-        <polyline class="ridge" :points="ridge" vector-effect="non-scaling-stroke" />
+        <path class="ahead" :d="area" />
+        <path class="ridge" :d="ridge" vector-effect="non-scaling-stroke" />
         <!-- das innere Bild schneidet bei „heute“ ab -->
         <svg :width="todayX" height="100" data-test="ridden">
-          <polygon class="ridden" :points="area" />
+          <path class="ridden" :d="area" />
         </svg>
       </svg>
 

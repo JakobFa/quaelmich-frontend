@@ -470,6 +470,7 @@ async function remove() {
   width: 32px;
   height: 32px;
   border: 2px solid var(--color-panel-raised);
+  border-radius: 50%;
   background: var(--color-ink);
   color: var(--color-text);
   cursor: pointer;
