@@ -94,7 +94,7 @@ function formatDate(iso: string) {
 
     <p v-if="message" class="ok" role="status">{{ message }}</p>
 
-    <form v-if="formOpen" class="form" @submit.prevent="add">
+    <form v-if="formOpen" class="form reveal" @submit.prevent="add">
       <label class="field wide">
         <span>Name</span>
         <input

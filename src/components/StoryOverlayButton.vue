@@ -85,7 +85,7 @@ onBeforeUnmount(revoke)
     <button type="button" class="open" @click="show">Story-Overlay</button>
 
     <div v-if="open" class="backdrop" @click.self="close">
-      <div class="dialog" role="dialog" aria-label="Story-Overlay">
+      <div class="dialog reveal" role="dialog" aria-label="Story-Overlay">
         <p class="kicker">Instagram-Story</p>
         <div v-if="data.ride" class="variants" role="group" aria-label="Variante">
           <button
@@ -143,6 +143,12 @@ onBeforeUnmount(revoke)
     0 100%,
     0 10px
   );
+}
+
+/* Innen, weil clip-path einen Rahmen außen abschneidet */
+.open:focus-visible {
+  outline-color: var(--color-ink);
+  outline-offset: -4px;
 }
 
 .open:hover {

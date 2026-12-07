@@ -343,7 +343,7 @@ async function remove() {
         </button>
       </div>
 
-      <div v-if="blockOpen" class="panel block">
+      <div v-if="blockOpen" class="panel block reveal">
         <p class="block-title">Intervall-Block: Wiederholungen × (Belastung + Pause)</p>
         <div class="block-fields">
           <label

@@ -65,7 +65,7 @@ async function remove() {
       >
         Konto löschen …
       </button>
-      <form v-else @submit.prevent="remove">
+      <form v-else class="reveal" @submit.prevent="remove">
         <p class="warning">
           <strong>Endgültig:</strong> Konto, Profil, Plan, Fahrten, eigene Workouts und Feedback
           werden gelöscht, die Verbindung zu Strava und intervals.icu wird getrennt. Das lässt sich

@@ -23,6 +23,17 @@
   --font-mono: 'Space Mono', ui-monospace, monospace;
 
   --cut: 18px;
+
+  /* Bewegung: kurz und dezent, unten abgeschwächt für „Bewegung reduzieren“ */
+  --press-scale: 0.97;
+  --reveal: reveal 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --press-scale: 1;
+    --reveal: fade-in 0.2s ease-out;
+  }
 }
 
 * {
@@ -43,6 +54,49 @@ body {
   /* Mesh wie auf den Trikot-Ärmeln */
   background-image: radial-gradient(rgba(231, 176, 222, 0.07) 1px, transparent 1.4px);
   background-size: 7px 7px;
+}
+
+/* ---------- Rückmeldung beim Bedienen ---------- */
+
+/* Gedrückt: sofort sichtbar, auch auf dem Handy, wo es kein Hover gibt.
+   scale statt transform, damit Knöpfe mit eigener Verschiebung an ihrem Platz bleiben */
+button,
+.button {
+  transition:
+    scale 0.1s ease-out,
+    opacity 0.1s ease-out;
+}
+
+button:active:not(:disabled),
+.button:active:not(:disabled) {
+  scale: var(--press-scale);
+  opacity: 0.8;
+}
+
+/* Tastatur-Fokus */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-lilac);
+  outline-offset: 2px;
+}
+
+/* Bereiche, die erst nach einem Klick erscheinen */
+.reveal {
+  animation: var(--reveal);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 /* ---------- gemeinsame Bausteine ---------- */
@@ -100,6 +154,12 @@ body {
 .button:hover {
   background: var(--color-signal-hover);
   border-color: var(--color-signal-hover);
+}
+
+/* Innen, weil die abgeschnittene Ecke (clip-path) einen Rahmen außen verschluckt */
+.button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -6px;
 }
 
 .button:disabled {
