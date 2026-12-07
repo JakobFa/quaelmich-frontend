@@ -11,7 +11,7 @@ import {
   type StravaProfileSuggestion,
   type StravaStatus,
 } from '../api'
-import { STRAVA_SCOPE, STRAVA_WRITE_SCOPE, startStravaLogin } from '../strava/oauth'
+import { STRAVA_FULL, STRAVA_SCOPE, STRAVA_WRITE_SCOPE, startStravaLogin } from '../strava/oauth'
 import type { Athlete } from '../types/athlete'
 
 const props = defineProps<{ athlete?: Athlete | null }>()
@@ -289,9 +289,12 @@ async function disconnect() {
         Strava-App – und auf Wunsch FTP, Gewicht und Maximalpuls. Gelesen werden Datum, Sportart,
         Dauer, Distanz sowie Leistungs- und Pulswerte deiner Fahrten, keine GPS-Strecken. Du kannst
         die Verbindung jederzeit trennen; dann wird alles gelöscht und du bekommst eine Bestätigung
-        per E-Mail. Noch im Test: höchstens 10 Personen können sich verbinden.
+        per E-Mail.
       </p>
-      <button type="button" class="strava-button" @click="connect()">Connect with Strava</button>
+      <p v-if="status.full" class="full" role="status">{{ STRAVA_FULL }}</p>
+      <button v-else type="button" class="strava-button" @click="connect()">
+        Connect with Strava
+      </button>
     </template>
 
     <p v-if="errorMessage" class="error" role="alert">{{ errorMessage }}</p>
@@ -324,6 +327,11 @@ async function disconnect() {
 .hint.small {
   margin: 8px 0 12px;
   font-size: 0.8rem;
+}
+
+.full {
+  margin: 0 0 16px;
+  color: var(--color-hot);
 }
 
 .describe {

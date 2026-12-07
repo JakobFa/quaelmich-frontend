@@ -20,7 +20,7 @@ export type Release = {
 export const changelog: Release[] = [
   {
     date: '2026-12-07',
-    version: '0.9.81',
+    version: '0.9.82',
     changes: [
       {
         kind: 'Neu',
@@ -46,6 +46,11 @@ export const changelog: Release[] = [
         kind: 'Besser',
         title: 'Startseite sitzt fest',
         text: 'Auf dem Handy lässt sich die Startseite nicht mehr versehentlich zur Seite schieben.',
+      },
+      {
+        kind: 'Besser',
+        title: 'Klarer Hinweis beim Strava-Limit',
+        text: 'Strava lässt nur eine begrenzte Zahl von Personen zu. Sind alle Plätze belegt, steht das jetzt direkt in den Einstellungen, bevor du dich verbindest. Wer schon verbunden ist, bleibt es.',
       },
     ],
   },

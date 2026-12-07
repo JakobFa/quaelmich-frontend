@@ -25,7 +25,10 @@ import { hasImpressum, legal } from '../legal'
       <ul>
         <li>
           <strong>Konto:</strong> E-Mail-Adresse, Passwort (nur als BCrypt-Hash, nie im Klartext),
-          Zeitpunkt der Registrierung und der letzten Passwort-Änderung.
+          Zeitpunkt der Registrierung und der letzten Passwort-Änderung. Musst du deine
+          E-Mail-Adresse erst bestätigen, speichern wir Adresse und Passwort-Hash bis dahin
+          vorläufig. Ohne Bestätigung gilt der Link nach 24 Stunden nicht mehr, und die Angaben
+          werden spätestens in der Nacht darauf gelöscht.
         </li>
         <li>
           <strong>Profil:</strong> Trainingsart (Watt oder Puls), FTP, Gewicht, Level, Ziel-Event

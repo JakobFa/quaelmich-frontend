@@ -8,6 +8,7 @@ import ForgotPasswordView from '../views/ForgotPasswordView.vue'
 import ImpressumView from '../views/ImpressumView.vue'
 import NewsView from '../views/NewsView.vue'
 import LoginView from '../views/LoginView.vue'
+import ConfirmRegistrationView from '../views/ConfirmRegistrationView.vue'
 import ResetPasswordView from '../views/ResetPasswordView.vue'
 import OnboardingView from '../views/OnboardingView.vue'
 import PlanView from '../views/PlanView.vue'
@@ -36,6 +37,11 @@ const router = createRouter({
     { path: '/neuigkeiten', name: 'news', component: NewsView },
     { path: '/passwort-vergessen', name: 'forgot-password', component: ForgotPasswordView },
     { path: '/passwort-zuruecksetzen', name: 'reset-password', component: ResetPasswordView },
+    {
+      path: '/registrierung-bestaetigen',
+      name: 'confirm-registration',
+      component: ConfirmRegistrationView,
+    },
     {
       path: '/onboarding',
       name: 'onboarding',

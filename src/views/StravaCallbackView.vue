@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { ApiError, connectStrava } from '../api'
 import LoadingNotice from '../components/LoadingNotice.vue'
-import { takeExpectedState, takePurpose } from '../strava/oauth'
+import { STRAVA_FULL, takeExpectedState, takePurpose } from '../strava/oauth'
 
 const route = useRoute()
 const router = useRouter()
@@ -36,10 +36,11 @@ onMounted(async () => {
     await connectStrava(param('code'), param('scope'), purpose)
     router.replace({ name: 'settings', hash: '#strava' })
   } catch (error) {
-    errorMessage.value =
-      error instanceof ApiError && error.status === 422
-        ? 'Strava hat die Verbindung abgelehnt – vielleicht sind schon 10 Personen verbunden.'
-        : 'Verbinden hat nicht geklappt. Bitte versuch es später nochmal.'
+    const status = error instanceof ApiError ? error.status : 0
+    if (status === 409) errorMessage.value = STRAVA_FULL
+    else if (status === 422)
+      errorMessage.value = 'Strava hat die Verbindung abgelehnt. Bitte versuch es nochmal.'
+    else errorMessage.value = 'Verbinden hat nicht geklappt. Bitte versuch es später nochmal.'
   }
 })
 </script>

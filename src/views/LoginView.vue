@@ -17,13 +17,19 @@ const passwordRepeat = ref('')
 const showPassword = ref(false)
 /** Einladungscode – nur gefragt, wenn das Backend einen verlangt */
 const inviteRequired = ref(false)
+/** Registrierung ist offen, aber alle Plätze sind vergeben */
+const full = ref(false)
+/** Adresse, an die der Bestätigungslink ging */
+const mailSentTo = ref('')
 // Code aus dem Einladungslink (…/login?mode=register&code=QUAL-…) gleich eintragen
 const inviteCode = ref(typeof route.query.code === 'string' ? route.query.code : '')
 
 async function loadRegistrationInfo() {
   if (mode.value !== 'register') return
   try {
-    inviteRequired.value = (await getRegistrationInfo()).inviteRequired
+    const info = await getRegistrationInfo()
+    inviteRequired.value = info.inviteRequired
+    full.value = info.full ?? false
   } catch {
     inviteRequired.value = false // dann meldet das Backend beim Absenden, falls doch einer fehlt
   }
@@ -65,8 +71,12 @@ function messageFor(error: unknown): string {
   if (error.status === 401) return 'E-Mail oder Passwort stimmt nicht.'
   if (error.status === 429) return 'Zu viele Versuche – bitte warte ein paar Minuten.'
   if (error.status === 409) return 'Mit dieser E-Mail gibt es schon ein Konto – melde dich an.'
+  if (error.status === 403 && full.value && !inviteCode.value)
+    return 'Inzwischen sind alle freien Plätze vergeben. Du brauchst einen Einladungscode.'
   if (error.status === 403)
     return 'Der Einladungscode stimmt nicht, ist abgelaufen oder wurde schon benutzt.'
+  if (error.status === 502)
+    return 'Die Mail zum Bestätigen konnte nicht verschickt werden. Bitte versuch es später nochmal.'
   if (error.status === 400)
     return 'Bitte gib eine gültige E-Mail und ein Passwort mit mindestens 8 Zeichen ein.'
   return 'Das hat nicht geklappt. Bitte versuch es nochmal.'
@@ -86,13 +96,19 @@ async function submit() {
   slowTimer = setTimeout(() => (slow.value = true), 3000)
   try {
     if (isRegister.value) {
-      await register(email.value, password.value, inviteCode.value)
+      const result = await register(email.value, password.value, inviteCode.value)
+      if (result === 'confirm') {
+        mailSentTo.value = email.value
+        return
+      }
     } else {
       await login(email.value, password.value)
     }
     const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : null
     router.push(redirect ?? (isRegister.value ? '/onboarding' : '/plan'))
   } catch (error) {
+    // vielleicht wurde gerade der letzte freie Platz vergeben
+    if (error instanceof ApiError && error.status === 403) await loadRegistrationInfo()
     errorMessage.value = messageFor(error)
   } finally {
     clearTimeout(slowTimer)
@@ -106,7 +122,17 @@ async function submit() {
   <section class="login">
     <p class="kicker">{{ isRegister ? 'Konto erstellen' : 'Anmelden' }}</p>
 
-    <form class="panel" @submit.prevent="submit">
+    <div v-if="mailSentTo" class="panel" role="status">
+      <h2 class="panel-title">Schau in dein Postfach</h2>
+      <p>
+        Wir haben einen Link an <strong>{{ mailSentTo }}</strong> geschickt. Bestätige ihn, dann ist
+        dein Konto fertig. Der Link gilt 24 Stunden.
+      </p>
+      <p class="hint">Nichts da? Schau auch im Spam-Ordner nach.</p>
+      <button type="button" class="link" @click="mailSentTo = ''">Andere Adresse angeben</button>
+    </div>
+
+    <form v-else class="panel" @submit.prevent="submit">
       <h2 class="panel-title">{{ isRegister ? 'Neu bei quaelmich?' : 'Willkommen zurück' }}</h2>
 
       <label class="field">
@@ -167,7 +193,11 @@ async function submit() {
       <label v-if="isRegister && inviteRequired" class="field">
         <span>Einladungscode</span>
         <input v-model.trim="inviteCode" type="text" autocomplete="off" required />
-        <small class="hint">quaelmich ist gerade nur auf Einladung offen.</small>
+        <small class="hint">{{
+          full
+            ? 'Alle freien Plätze sind vergeben. Mit einem Einladungscode kannst du dich trotzdem registrieren.'
+            : 'quaelmich ist gerade nur auf Einladung offen.'
+        }}</small>
       </label>
 
       <p v-if="errorMessage" class="error" role="alert">{{ errorMessage }}</p>
