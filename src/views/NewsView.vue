@@ -49,7 +49,6 @@ function formatDate(iso: string): string {
   margin: 0.2rem 0 0.4rem;
   font-family: var(--font-heading);
   font-weight: 400;
-  text-transform: uppercase;
 }
 
 .intro {

@@ -143,11 +143,10 @@ onMounted(async () => {
 
 .headline {
   font-family: var(--font-heading);
-  font-weight: 400; /* Saira Stencil gibt es nur in einer Stärke */
+  font-weight: 400; /* Bowlby One gibt es nur in einer Stärke */
   margin: 2px 0 8px;
   font-size: clamp(1.8rem, 6vw, 2.6rem);
-  text-transform: uppercase;
-  line-height: 1;
+  line-height: 1.2;
 }
 
 .description {

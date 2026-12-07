@@ -175,11 +175,7 @@ export function extraRideOverlay(ride: ExtraRide, footer?: string): OverlayData 
   return { title: label, date: overlayDate(ride.date), stats, footer }
 }
 
-const FONTS = [
-  '700 64px "Saira Stencil One"',
-  '500 40px "Space Mono"',
-  '800 120px "Barlow Condensed"',
-]
+const FONTS = ['400 64px "Bowlby One"', '500 40px "Space Mono"', '800 120px "Sofia Sans Condensed"']
 
 async function loadFonts(): Promise<void> {
   if (typeof document === 'undefined' || !document.fonts) return
@@ -250,8 +246,8 @@ export function drawOverlay(
   ctx.fillText(data.date, inner, top + 80)
 
   ctx.fillStyle = '#ffffff'
-  ctx.font = '400 78px "Saira Stencil One", "Barlow Condensed", sans-serif'
-  ctx.fillText(fit(ctx, data.title.toUpperCase(), width - 120), inner, top + 175)
+  ctx.font = '400 66px "Bowlby One", "Sofia Sans Condensed", sans-serif'
+  ctx.fillText(fit(ctx, data.title, width - 120), inner, top + 175)
 
   if (ride) {
     drawRide(ctx, ride, inner, top + header - 25, width - 120)
@@ -291,14 +287,14 @@ export function drawOverlay(
   }
   // Wortmarke oben rechts auf der Höhe des Datums
   ctx.fillStyle = '#ffffff'
-  ctx.font = '400 40px "Saira Stencil One", sans-serif'
+  ctx.font = '400 38px "Bowlby One", sans-serif'
   ctx.textAlign = 'right'
-  ctx.fillText('QUAELMICH', left + width - 50, top + 80)
+  ctx.fillText('Quäl mich', left + width - 50, top + 80)
   ctx.restore()
 }
 
 /** Schrift der großen Zahlen */
-const STAT_FONT = '800 118px "Barlow Condensed", sans-serif'
+const STAT_FONT = '800 118px "Sofia Sans Condensed", sans-serif'
 
 /** Höhe des Profils (Intervallblöcke) auf dem Overlay */
 const PROFILE_HEIGHT = 190

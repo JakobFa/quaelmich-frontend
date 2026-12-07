@@ -165,12 +165,12 @@ describe('Story-Overlay', () => {
     expect(texts).toEqual(
       expect.arrayContaining([
         '3. NOV 2026',
-        'TEMPO 4 × 10',
+        'Tempo 4 × 10',
         'DAUER',
         '1:12 h',
         'TSS',
         '63',
-        'QUAELMICH',
+        'Quäl mich',
       ]),
     )
   })

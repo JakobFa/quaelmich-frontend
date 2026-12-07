@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, useTemplateRef, watch } from 'vue'
 
 import {
   generatePlan,
@@ -20,11 +20,13 @@ import {
 } from '../api'
 import AiModeBanner from '../components/AiModeBanner.vue'
 import FtpHint from '../components/FtpHint.vue'
-import ProgressHeader from '../components/ProgressHeader.vue'
 import LoadingNotice from '../components/LoadingNotice.vue'
 import AssessmentBadge from '../components/AssessmentBadge.vue'
+import SeasonRoute from '../components/SeasonRoute.vue'
 import SicknessPanel from '../components/SicknessPanel.vue'
+import StatusStrip from '../components/StatusStrip.vue'
 import StoryOverlayButton from '../components/StoryOverlayButton.vue'
+import TodayPoster from '../components/TodayPoster.vue'
 import WeekTimeEditor from '../components/WeekTimeEditor.vue'
 import WorkoutProfile from '../components/WorkoutProfile.vue'
 import { missingFeedback, needsFeedback, pausedUntil } from '../plan/feedback'
@@ -119,6 +121,13 @@ const today = toIsoDate(new Date())
 const weeks = computed(() => (plan.value ? buildWeeks(plan.value) : []))
 const weekIndex = ref(0)
 const week = computed(() => weeks.value[weekIndex.value])
+const weekHead = useTemplateRef<HTMLElement>('weekHead')
+
+/** Aus der Saison-Strecke unten auf der Seite: Woche öffnen und dorthin springen */
+function openWeek(index: number) {
+  weekIndex.value = index
+  weekHead.value?.scrollIntoView?.({ block: 'start' })
+}
 
 /** Ziel ohne Event (FTP, Ausdauer …), sonst null */
 const openGoal = computed(() =>
@@ -315,7 +324,6 @@ onMounted(async () => {
 <template>
   <section>
     <div class="plan-top">
-      <p class="kicker">Dein Plan</p>
       <AiModeBanner />
     </div>
 
@@ -343,18 +351,14 @@ onMounted(async () => {
     </div>
 
     <template v-else-if="week">
-      <!-- Überblick: Level, Fortschritt, Tage bis zum Event -->
-      <ProgressHeader
+      <TodayPoster :weeks="weeks" :today="today" />
+      <StatusStrip
         v-if="progress"
         :progress="progress"
         :ai-mode="aiMode"
         :ai-assessment="aiAssessment"
         :tiles="statusTiles"
         :sleep-note="sleepNote"
-        :weeks="weeks"
-        :today="today"
-        :selected-week="weekIndex"
-        @select-week="weekIndex = $event"
       />
 
       <!-- Krank: hält den Plan an (offen) -->
@@ -410,25 +414,6 @@ onMounted(async () => {
         <p v-if="pauseError" class="error" role="alert">{{ pauseError }}</p>
       </div>
 
-      <!-- Ziel ohne Event: das Ziel statt des Event-Schwerpunkts -->
-      <p v-if="openGoal" class="focus-note">
-        <strong>Ziel: {{ trainingGoalLabels[openGoal].title }}</strong>
-        <span>{{ trainingGoalLabels[openGoal].hint }}</span>
-      </p>
-      <p v-else-if="plan.eventProfile" class="focus-note">
-        <strong>Schwerpunkt: {{ eventFocusLabels[plan.eventProfile.focus].title }}</strong>
-        <template v-if="plan.eventProfile.goal && plan.eventProfile.goal !== 'GOOD_TIME'">
-          · Ziel: <strong>{{ eventGoalLabels[plan.eventProfile.goal].title }}</strong>
-        </template>
-        <span>{{ eventFocusLabels[plan.eventProfile.focus].hint }}</span>
-      </p>
-      <p v-else class="focus-note">
-        <strong>{{ plan.eventName }}</strong
-        ><template v-if="plan.eventDate"> am {{ formatDate(plan.eventDate) }}</template
-        >, noch {{ weeksUntilEvent }} Wochen
-        <span>Dein Plan: {{ weeks.length }} Wochen, {{ plan.workouts.length }} Workouts</span>
-      </p>
-
       <!-- Erinnerung: vergangene Tage ohne Rückmeldung -->
       <div v-if="missing.length" class="panel reminder" role="status">
         <p class="reminder-title">
@@ -454,10 +439,12 @@ onMounted(async () => {
         @plan="plan = $event"
       />
 
-      <hr class="road-line" />
-
       <!-- Wochen-Navigation -->
-      <div class="week-nav">
+      <div ref="weekHead" class="week-nav">
+        <h2 class="poster-title">
+          Woche <em>{{ weekIndex + 1 }}</em>
+          <template v-if="!openGoal">{{ ' ' }}<small>von</small> {{ weeks.length }}</template>
+        </h2>
         <button
           type="button"
           class="nav-button"
@@ -467,18 +454,6 @@ onMounted(async () => {
         >
           ‹
         </button>
-        <div class="week-title">
-          <h2>
-            Woche {{ weekIndex + 1 }}
-            <span v-if="!openGoal" class="of">/ {{ weeks.length }}</span>
-          </h2>
-          <p>
-            {{ formatDay(week.days[0]!.date).date }} – {{ formatDay(week.days[6]!.date).date }}
-            <span v-if="week.phase" class="phase" :class="`phase-${week.phase.toLowerCase()}`">
-              {{ phaseLabels[week.phase] }}
-            </span>
-          </p>
-        </div>
         <button
           type="button"
           class="nav-button"
@@ -489,8 +464,9 @@ onMounted(async () => {
           ›
         </button>
       </div>
-
       <p class="week-stats">
+        <template v-if="week.phase">{{ phaseLabels[week.phase] }}, </template
+        >{{ formatDay(week.days[0]!.date).date }} bis {{ formatDay(week.days[6]!.date).date }}<br />
         <strong>{{ formatHours(week.totalMinutes) }}</strong> mit {{ week.totalTss }} TSS,
         {{ week.completedCount }} von {{ week.days.reduce((n, d) => n + d.workouts.length, 0) }}
         erledigt
@@ -569,7 +545,11 @@ onMounted(async () => {
           v-for="day in [...visibleDays, ...nextWeekDays]"
           :key="day.date"
           class="day"
-          :class="{ today: day.date === today, 'next-week': nextWeekDays.includes(day) }"
+          :class="{
+            today: day.date === today,
+            'next-week': nextWeekDays.includes(day),
+            resting: !day.isEvent && day.workouts.length === 0,
+          }"
           :data-next-week-start="day === nextWeekDays[0] ? 'Nächste Woche' : undefined"
         >
           <div class="day-label">
@@ -675,6 +655,33 @@ onMounted(async () => {
           </div>
         </li>
       </ol>
+
+      <SeasonRoute
+        :weeks="weeks"
+        :today="today"
+        :selected-week="weekIndex"
+        :countdown="progress?.plan"
+        @select-week="openWeek"
+      />
+
+      <!-- Ziel ohne Event: das Ziel statt des Event-Schwerpunkts -->
+      <p v-if="openGoal" class="focus-note">
+        <strong>Ziel: {{ trainingGoalLabels[openGoal].title }}</strong>
+        <span>{{ trainingGoalLabels[openGoal].hint }}</span>
+      </p>
+      <p v-else-if="plan.eventProfile" class="focus-note">
+        <strong>Schwerpunkt: {{ eventFocusLabels[plan.eventProfile.focus].title }}</strong>
+        <template v-if="plan.eventProfile.goal && plan.eventProfile.goal !== 'GOOD_TIME'">
+          · Ziel: <strong>{{ eventGoalLabels[plan.eventProfile.goal].title }}</strong>
+        </template>
+        <span>{{ eventFocusLabels[plan.eventProfile.focus].hint }}</span>
+      </p>
+      <p v-else class="focus-note">
+        <strong>{{ plan.eventName }}</strong
+        ><template v-if="plan.eventDate"> am {{ formatDate(plan.eventDate) }}</template
+        >, noch {{ weeksUntilEvent }} Wochen
+        <span>Dein Plan: {{ weeks.length }} Wochen, {{ plan.workouts.length }} Workouts</span>
+      </p>
     </template>
   </section>
 </template>
@@ -706,70 +713,39 @@ onMounted(async () => {
   margin-top: 2px;
 }
 
+/* Hinweise zwischen den Werten und der Woche */
+.reminder,
+.paused,
+.pause-form {
+  margin-top: 16px;
+}
+
 /* ---------- Wochen-Navigation ---------- */
 
 .week-nav {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  margin-top: 36px;
+  scroll-margin-top: 16px;
 }
 
-.week-title {
-  text-align: center;
-}
-
-.week-title h2 {
-  font-family: var(--font-heading);
-  font-weight: 400; /* Saira Stencil gibt es nur in einer Stärke */
-  margin: 0;
-  font-size: 1.8rem;
-  text-transform: uppercase;
-  line-height: 1;
-}
-
-.of {
-  color: var(--color-text-muted);
-}
-
-.week-title p {
-  margin: 6px 0 0;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  color: var(--color-text-muted);
-}
-
-.phase {
-  margin-left: 8px;
-  padding: 2px 8px;
-  font-weight: 600;
-  font-size: 0.85rem;
-  color: var(--color-ink);
-  background: var(--color-lilac);
-}
-
-.phase-recovery,
-.phase-taper {
-  background: var(--color-lilac-dim);
-}
-
-.phase-peak {
-  background: var(--color-hot);
+.week-nav h2 {
+  margin-right: auto;
 }
 
 .nav-button {
-  width: 48px;
-  height: 48px;
-  border: 2px solid var(--color-panel-raised);
-  background: var(--color-panel);
+  width: 46px;
+  height: 46px;
+  border: 0;
+  background: none;
   color: var(--color-lilac);
-  font-size: 1.6rem;
+  font-size: 2rem;
   line-height: 1;
   cursor: pointer;
 }
 
 .nav-button:hover:not(:disabled) {
-  border-color: var(--color-lilac);
+  color: var(--color-hot);
 }
 
 .nav-button:disabled {
@@ -778,8 +754,7 @@ onMounted(async () => {
 }
 
 .week-stats {
-  margin: 12px 0 20px;
-  text-align: center;
+  margin: 4px 0 14px;
   color: var(--color-text-muted);
 }
 
@@ -789,22 +764,34 @@ onMounted(async () => {
 
 /* ---------- Tage ---------- */
 
-/* Tage liegen aneinander wie Betonplatten, nur mit schmaler Fuge */
+/* Etappenliste: durchgehende Zeilen statt einzelner Kästen */
 .days {
-  display: grid;
-  gap: 3px;
   margin: 0;
   padding: 0;
+  border-top: 3px solid var(--color-text);
   list-style: none;
 }
 
 .day {
   display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 4px 16px;
+  grid-template-columns: 56px minmax(0, 1fr);
+  column-gap: 12px;
   align-items: start;
-  padding: 12px 16px;
-  background: var(--color-panel);
+  padding: 13px 0 0;
+  border-bottom: 1px solid var(--color-panel-raised);
+}
+
+/* ohne Silhouette, die auf der Linie steht, braucht die Zeile unten Luft */
+.day:not(.resting, :has(> .session:last-child)) {
+  padding-bottom: 12px;
+}
+
+.day.resting {
+  padding: 7px 0;
+}
+
+.resting .date {
+  display: none;
 }
 
 /* Vorschau auf die nächste Woche: gedämpft, mit Trenner vor dem Montag */
@@ -819,13 +806,14 @@ onMounted(async () => {
 
 .day[data-next-week-start] {
   position: relative;
-  margin-top: 32px;
+  margin-top: 40px;
+  border-top: 1px solid var(--color-panel-raised);
 }
 
 .day[data-next-week-start]::before {
   content: attr(data-next-week-start);
   position: absolute;
-  top: -26px;
+  top: -28px;
   left: 0;
   font-family: var(--font-display);
   font-size: 0.85rem;
@@ -839,15 +827,17 @@ onMounted(async () => {
 
 .weekday {
   display: block;
-  font-weight: 600;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  line-height: 1.2;
   color: var(--color-lilac);
 }
 
-.day.today {
-  background: var(--color-panel-raised);
+.resting .weekday {
+  color: var(--color-lilac-dim);
 }
 
-.today .weekday {
+.day.today .weekday {
   color: var(--color-signal);
 }
 
@@ -955,7 +945,6 @@ onMounted(async () => {
 .plan-links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
   gap: 4px 20px;
   margin: 0 0 12px;
 }
@@ -1037,8 +1026,7 @@ onMounted(async () => {
 
 .event {
   font-family: var(--font-heading);
-  font-weight: 400; /* Saira Stencil gibt es nur in einer Stärke */
-  text-transform: uppercase;
+  font-weight: 400; /* Bowlby One gibt es nur in einer Stärke */
   color: var(--color-hot);
 }
 
@@ -1114,9 +1102,7 @@ onMounted(async () => {
 
 .plan-top {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: flex-end;
 }
 
 .ai-mark {
@@ -1167,26 +1153,16 @@ onMounted(async () => {
 
 .session-title {
   font-family: var(--font-heading);
-  font-weight: 400; /* Saira Stencil gibt es nur in einer Stärke */
+  font-weight: 400; /* Bowlby One gibt es nur in einer Stärke */
   margin: 2px 0 8px;
   font-size: 1.15rem;
-  text-transform: uppercase;
-  line-height: 1.1;
+  line-height: 1.2;
 }
 
 .profile {
-  height: 36px;
-}
-
-@media (max-width: 480px) {
-  .day {
-    grid-template-columns: 48px 1fr;
-    padding: 10px 12px;
-  }
-
-  .week-title h2 {
-    font-size: 1.4rem;
-  }
+  height: 40px;
+  padding: 0;
+  background: none;
 }
 
 .source-tag {

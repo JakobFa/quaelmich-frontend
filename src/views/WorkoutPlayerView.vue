@@ -895,7 +895,6 @@ onBeforeUnmount(() => {
   font-family: var(--font-heading);
   font-size: clamp(1.05rem, 4vw, 1.5rem);
   line-height: 1.25;
-  text-transform: uppercase;
   color: var(--color-ink);
   background: var(--color-hot);
   /* schräg wie die Balken im Logo */
@@ -905,7 +904,6 @@ onBeforeUnmount(() => {
 .cheer-done {
   font-family: var(--font-heading);
   font-size: 1.2rem;
-  text-transform: uppercase;
   color: var(--color-hot);
 }
 
@@ -1006,7 +1004,6 @@ onBeforeUnmount(() => {
   margin: 0 0 4px;
   font-family: var(--font-heading);
   font-size: 2.4rem;
-  text-transform: uppercase;
   color: var(--color-hot);
 }
 
