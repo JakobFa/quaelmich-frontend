@@ -1,6 +1,6 @@
 {
   "name": "quaelmich-frontend",
-  "version": "0.9.74",
+  "version": "0.9.77",
   "private": true,
   "type": "module",
   "scripts": {

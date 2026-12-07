@@ -90,6 +90,15 @@ summary::-webkit-details-marker {
   padding: 0 20px 20px;
 }
 
+details[open] > .body {
+  animation: var(--reveal);
+}
+
+/* Innen, weil die Kachel (clip-path) einen Rahmen außen abschneidet */
+summary:focus-visible {
+  outline-offset: -4px;
+}
+
 /* Die Bereiche bringen ihre eigene Kachel mit Titel mit – hier steckt sie schon in einer */
 .body :deep(> .panel) {
   padding: 0;

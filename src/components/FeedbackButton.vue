@@ -46,7 +46,7 @@ async function submit() {
 
 <template>
   <div class="feedback">
-    <div v-if="open" class="panel sheet" role="dialog" aria-label="Feedback">
+    <div v-if="open" class="panel sheet reveal" role="dialog" aria-label="Feedback">
       <template v-if="sent">
         <p class="title">Danke!</p>
         <p class="hint">Dein Feedback ist angekommen.</p>

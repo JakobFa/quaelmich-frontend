@@ -119,7 +119,7 @@ const canSubmit = computed(() =>
         Schon früher gesund?
       </button>
     </div>
-    <div v-if="earlierOpen" class="earlier">
+    <div v-if="earlierOpen" class="earlier reveal">
       <label>
         Gesund seit
         <input v-model="healthyFrom" type="date" :min="sickSince" :max="today" />
@@ -129,7 +129,7 @@ const canSubmit = computed(() =>
     <p v-if="error" class="error" role="alert">{{ error }}</p>
   </div>
 
-  <div v-else-if="open" class="panel sick-form">
+  <div v-else-if="open" class="panel sick-form reveal">
     <p class="title">Krank melden</p>
     <div class="modes" role="radiogroup" aria-label="Krankheit">
       <label>

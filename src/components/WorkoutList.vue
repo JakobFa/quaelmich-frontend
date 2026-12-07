@@ -182,6 +182,11 @@ onMounted(loadWorkouts)
   transition: background-color 0.15s;
 }
 
+/* Innen, weil clip-path einen Rahmen außen abschneidet */
+.card:focus-visible {
+  outline-offset: -4px;
+}
+
 .card:hover {
   background: var(--color-panel-raised);
 }

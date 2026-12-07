@@ -672,7 +672,7 @@ function formatDate(iso: string) {
           >
             ✗ Nicht gemacht?
           </button>
-          <div v-if="skipOpen" class="skip-reasons">
+          <div v-if="skipOpen" class="skip-reasons reveal">
             <button
               v-for="reason in skipReasons"
               :key="reason"

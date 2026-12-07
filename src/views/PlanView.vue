@@ -367,7 +367,7 @@ onMounted(async () => {
         </button>
         <p v-if="pauseError" class="error" role="alert">{{ pauseError }}</p>
       </div>
-      <div v-else-if="pauseFormOpen" class="panel pause-form">
+      <div v-else-if="pauseFormOpen" class="panel pause-form reveal">
         <p class="paused-title">Plan pausieren</p>
         <p class="hint">
           Urlaub, krank, keine Zeit? In der Pause stehen keine Workouts an, und sie verschwinden aus
@@ -507,6 +507,7 @@ onMounted(async () => {
 
       <WeekTimeEditor
         v-if="weekTimeOpen && weekEditable"
+        class="reveal"
         :key="weekTimeStart"
         :start="weekTimeStart"
         :today="today"

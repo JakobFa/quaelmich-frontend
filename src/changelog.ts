@@ -19,6 +19,17 @@ export type Release = {
 
 export const changelog: Release[] = [
   {
+    date: '2026-12-07',
+    version: '0.9.77',
+    changes: [
+      {
+        kind: 'Besser',
+        title: 'Knöpfe geben Rückmeldung',
+        text: 'Knöpfe reagieren jetzt sichtbar, sobald du sie drückst, und aufklappende Bereiche erscheinen mit einem kurzen Übergang. Bedienst du quaelmich mit der Tastatur, siehst du immer, wo du gerade bist. Hast du am Gerät „Bewegung reduzieren“ an, wird nur sanft eingeblendet.',
+      },
+    ],
+  },
+  {
     date: '2026-12-04',
     version: '0.9.74',
     changes: [

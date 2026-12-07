@@ -35,5 +35,8 @@ const app = createApp(App)
 
 app.use(router)
 
+// Safari auf dem iPhone zeigt den gedrückten Zustand (:active) nur, wenn es einen Touch-Listener gibt
+document.addEventListener('touchstart', () => {}, { passive: true })
+
 markStagingInBrowserTab()
 app.mount('#app')
