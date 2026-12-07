@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, useTemplateRef, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 
 import {
   generatePlan,
@@ -22,7 +22,7 @@ import AiModeBanner from '../components/AiModeBanner.vue'
 import FtpHint from '../components/FtpHint.vue'
 import LoadingNotice from '../components/LoadingNotice.vue'
 import AssessmentBadge from '../components/AssessmentBadge.vue'
-import SeasonRoute from '../components/SeasonRoute.vue'
+import SeasonProfile from '../components/SeasonProfile.vue'
 import SicknessPanel from '../components/SicknessPanel.vue'
 import StatusStrip from '../components/StatusStrip.vue'
 import StoryOverlayButton from '../components/StoryOverlayButton.vue'
@@ -121,13 +121,6 @@ const today = toIsoDate(new Date())
 const weeks = computed(() => (plan.value ? buildWeeks(plan.value) : []))
 const weekIndex = ref(0)
 const week = computed(() => weeks.value[weekIndex.value])
-const weekHead = useTemplateRef<HTMLElement>('weekHead')
-
-/** Aus der Saison-Strecke unten auf der Seite: Woche öffnen und dorthin springen */
-function openWeek(index: number) {
-  weekIndex.value = index
-  weekHead.value?.scrollIntoView?.({ block: 'start' })
-}
 
 /** Ziel ohne Event (FTP, Ausdauer …), sonst null */
 const openGoal = computed(() =>
@@ -361,6 +354,33 @@ onMounted(async () => {
         :sleep-note="sleepNote"
       />
 
+      <SeasonProfile
+        :weeks="weeks"
+        :today="today"
+        :selected-week="weekIndex"
+        :countdown="progress?.plan"
+        @select-week="weekIndex = $event"
+      />
+
+      <!-- Ziel ohne Event: das Ziel statt des Event-Schwerpunkts -->
+      <p v-if="openGoal" class="focus-note">
+        <strong>Ziel: {{ trainingGoalLabels[openGoal].title }}</strong>
+        <span>{{ trainingGoalLabels[openGoal].hint }}</span>
+      </p>
+      <p v-else-if="plan.eventProfile" class="focus-note">
+        <strong>Schwerpunkt: {{ eventFocusLabels[plan.eventProfile.focus].title }}</strong>
+        <template v-if="plan.eventProfile.goal && plan.eventProfile.goal !== 'GOOD_TIME'">
+          · Ziel: <strong>{{ eventGoalLabels[plan.eventProfile.goal].title }}</strong>
+        </template>
+        <span>{{ eventFocusLabels[plan.eventProfile.focus].hint }}</span>
+      </p>
+      <p v-else class="focus-note">
+        <strong>{{ plan.eventName }}</strong
+        ><template v-if="plan.eventDate"> am {{ formatDate(plan.eventDate) }}</template
+        >, noch {{ weeksUntilEvent }} Wochen
+        <span>Dein Plan: {{ weeks.length }} Wochen, {{ plan.workouts.length }} Workouts</span>
+      </p>
+
       <!-- Krank: hält den Plan an (offen) -->
       <SicknessPanel
         v-if="plan.sickSince"
@@ -440,7 +460,7 @@ onMounted(async () => {
       />
 
       <!-- Wochen-Navigation -->
-      <div ref="weekHead" class="week-nav">
+      <div class="week-nav">
         <h2 class="poster-title">
           Woche <em>{{ weekIndex + 1 }}</em>
           <template v-if="!openGoal">{{ ' ' }}<small>von</small> {{ weeks.length }}</template>
@@ -655,33 +675,6 @@ onMounted(async () => {
           </div>
         </li>
       </ol>
-
-      <SeasonRoute
-        :weeks="weeks"
-        :today="today"
-        :selected-week="weekIndex"
-        :countdown="progress?.plan"
-        @select-week="openWeek"
-      />
-
-      <!-- Ziel ohne Event: das Ziel statt des Event-Schwerpunkts -->
-      <p v-if="openGoal" class="focus-note">
-        <strong>Ziel: {{ trainingGoalLabels[openGoal].title }}</strong>
-        <span>{{ trainingGoalLabels[openGoal].hint }}</span>
-      </p>
-      <p v-else-if="plan.eventProfile" class="focus-note">
-        <strong>Schwerpunkt: {{ eventFocusLabels[plan.eventProfile.focus].title }}</strong>
-        <template v-if="plan.eventProfile.goal && plan.eventProfile.goal !== 'GOOD_TIME'">
-          · Ziel: <strong>{{ eventGoalLabels[plan.eventProfile.goal].title }}</strong>
-        </template>
-        <span>{{ eventFocusLabels[plan.eventProfile.focus].hint }}</span>
-      </p>
-      <p v-else class="focus-note">
-        <strong>{{ plan.eventName }}</strong
-        ><template v-if="plan.eventDate"> am {{ formatDate(plan.eventDate) }}</template
-        >, noch {{ weeksUntilEvent }} Wochen
-        <span>Dein Plan: {{ weeks.length }} Wochen, {{ plan.workouts.length }} Workouts</span>
-      </p>
     </template>
   </section>
 </template>
@@ -726,7 +719,6 @@ onMounted(async () => {
   display: flex;
   align-items: center;
   margin-top: 36px;
-  scroll-margin-top: 16px;
 }
 
 .week-nav h2 {
