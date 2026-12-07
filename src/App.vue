@@ -40,7 +40,7 @@ function logout() {
       "
     >
       <h1 class="logo-heading">
-        <img :src="logoUrl" alt="quaelmich" class="logo" width="480" height="79" />
+        <img :src="logoUrl" alt="quaelmich" class="logo" width="424" height="79" />
       </h1>
     </RouterLink>
     <div class="subline">
@@ -111,7 +111,7 @@ function logout() {
 
 .logo {
   display: block;
-  width: min(100%, 480px);
+  width: min(100%, 424px);
   height: auto;
 }
 
