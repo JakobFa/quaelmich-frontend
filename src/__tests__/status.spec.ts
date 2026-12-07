@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest'
 
-import type { FormCurve, FormDay, HealthDay, Progress } from '../api'
-import { formTile, ftpTile, recoveryTile, sleepTile, streakTile } from '../plan/status'
+import type { FormCurve, FormDay, HealthDay, HealthStatus, Progress } from '../api'
+import {
+  formTile,
+  ftpTile,
+  recoveryTile,
+  sleepGapNote,
+  sleepTile,
+  streakTile,
+} from '../plan/status'
 
 function formDay(date: string, form: number): FormDay {
   return { date, tss: 50, fitness: 60, fatigue: 60 - form, form, planned: false }
@@ -30,6 +37,54 @@ function health(date: string, values: Partial<HealthDay>): HealthDay {
 }
 
 const TODAY = '2026-10-25'
+
+describe('Hinweis bei fehlenden Schlafdaten', () => {
+  const now = new Date('2026-10-25T09:00:00Z')
+  function status(days: HealthDay[], changes: Partial<HealthStatus> = {}): HealthStatus {
+    return {
+      intervalsConnected: true,
+      importEnabled: true,
+      consentAt: '2026-10-01T09:00:00Z',
+      lastImportAt: '2026-10-25T08:50:00Z',
+      sharedWithAi: false,
+      days,
+      ...changes,
+    }
+  }
+  const slept = (date: string) => health(date, { sleepMinutes: 420 })
+
+  it('schweigt, wenn der letzte Wert von heute oder gestern ist', () => {
+    expect(sleepGapNote(status([slept('2026-10-25')]), TODAY, now)).toBeNull()
+    expect(sleepGapNote(status([slept('2026-10-24')]), TODAY, now)).toBeNull()
+  })
+
+  it('meldet sich ab zwei fehlenden Tagen, auch wenn andere Werte kommen', () => {
+    const days = [health('2026-10-25', { steps: 4000 }), slept('2026-10-22'), slept('2026-10-23')]
+    const note = sleepGapNote(status(days), TODAY, now)
+    expect(note).toContain('Seit 2 Tagen')
+    expect(note).toContain('Öffne die App')
+  })
+
+  it('zählt über die Zeitumstellung richtig', () => {
+    expect(sleepGapNote(status([slept('2026-10-24')]), '2026-10-27', now)).toContain('Seit 3 Tagen')
+  })
+
+  it('schiebt es nicht auf die Sync-App, wenn der Abruf selbst scheitert', () => {
+    for (const lastImportAt of ['2026-10-25T07:00:00Z', null]) {
+      const note = sleepGapNote(status([slept('2026-10-22')], { lastImportAt }), TODAY, now)
+      expect(note).toContain('nicht von intervals.icu abrufen')
+      expect(note).not.toContain('Öffne die App')
+    }
+  })
+
+  it('schweigt ohne Übernahme und ohne Schlaf in den letzten zwei Wochen', () => {
+    expect(sleepGapNote(null, TODAY, now)).toBeNull()
+    expect(
+      sleepGapNote(status([slept('2026-10-20')], { importEnabled: false }), TODAY, now),
+    ).toBeNull()
+    expect(sleepGapNote(status([health('2026-10-20', { steps: 1 })]), TODAY, now)).toBeNull()
+  })
+})
 
 describe('Statuskarte', () => {
   it('Form: Wort und Farbe nach den üblichen Grenzen', () => {

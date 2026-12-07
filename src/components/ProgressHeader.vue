@@ -20,6 +20,8 @@ const props = defineProps<{
   aiAssessment?: AiAssessment | null
   /** Kacheln der Statuskarte (Form, FTP, Schlaf, Erholung), von quaelmich gerechnet */
   tiles?: StatusTile[]
+  /** Hinweis, wenn seit Tagen keine Schlafdaten mehr kommen */
+  sleepNote?: string | null
 }>()
 
 const emit = defineEmits<{ 'select-week': [index: number] }>()
@@ -194,6 +196,7 @@ const legend = computed(() => [...new Set(segments.value.map((segment) => segmen
       </div>
     </div>
     <p v-if="loadHint" class="load-hint">{{ loadHint }}</p>
+    <p v-if="sleepNote" class="sleep-note" role="note" data-test="sleep-gap">{{ sleepNote }}</p>
     <div v-if="ai" class="ai-note" role="note" data-test="ai-assessment">
       <span class="ai-label">✦ Deine KI · {{ formatWhen(ai.updatedAt) }}</span>
       <p>{{ ai.note }}</p>
@@ -421,6 +424,13 @@ const legend = computed(() => [...new Set(segments.value.map((segment) => segmen
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--color-lilac);
+}
+
+.sleep-note {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  background: var(--color-panel-raised);
+  font-size: 0.85rem;
 }
 
 .load-hint {

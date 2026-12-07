@@ -32,6 +32,27 @@ export const changelog: Release[] = [
         title: 'Knöpfe geben Rückmeldung',
         text: 'Knöpfe reagieren jetzt sichtbar, sobald du sie drückst, und aufklappende Bereiche erscheinen mit einem kurzen Übergang. Bedienst du quaelmich mit der Tastatur, siehst du immer, wo du gerade bist. Hast du am Gerät „Bewegung reduzieren“ an, wird nur sanft eingeblendet.',
       },
+      {
+        kind: 'Neu',
+        title: 'Hinweis, wenn Schlafdaten fehlen',
+        text: 'Kommen seit zwei Tagen oder länger keine neuen Schlafdaten an, sagt dir quaelmich das jetzt auf der Planseite und in den Einstellungen – und ob du deine Uhr- oder Sync-App öffnen solltest oder ob intervals.icu gerade nicht erreichbar ist.',
+      },
+    ],
+  },
+  {
+    date: '2026-12-06',
+    version: '0.9.75',
+    changes: [
+      {
+        kind: 'Besser',
+        title: 'Form zählt jetzt deine Vorgeschichte',
+        text: 'Fitness und Ermüdung fangen nicht mehr beim Planstart bei null an. quaelmich holt einmal rund vier Monate deiner Fahrten aus intervals.icu bzw. Strava nach und rechnet von dort weiter. Wer vor dem Plan schon viel gefahren ist, sieht dadurch nicht mehr wochenlang „sehr müde“ aus. Auch ältere Fahrten zählen weiter zur Fitness, nachdem quaelmich ihre Strava-Daten löschen muss.',
+      },
+      {
+        kind: 'Besser',
+        title: '„Zu viel“ nur, wenn du über den Plan hinaus fährst',
+        text: 'Fährst du ungefähr so viel wie geplant (bis 15 % mehr), zeigt „Letzte 7 Tage“ kein „Zu viel“ mehr. Diesen Sprung hat dein Plan so vorgesehen. Krankheits-, Verletzungs- und Pausentage drücken den Schnitt, mit dem verglichen wird, nicht mehr nach unten.',
+      },
     ],
   },
   {
