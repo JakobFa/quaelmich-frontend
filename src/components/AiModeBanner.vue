@@ -21,7 +21,9 @@ onMounted(async () => {
 
 <template>
   <details v-if="enabled" class="ai-mode" data-test="ai-mode-banner">
-    <summary role="status" title="Was heißt das?">✦ KI-Modus an</summary>
+    <summary role="status" title="Was heißt das?">
+      <span class="mark plum">✦ KI-Modus an</span>
+    </summary>
     <p class="explain">
       Dein Plan passt sich nicht mehr von selbst an deine Fahrten an. Änderungen kommen von dir oder
       deiner KI.
@@ -33,16 +35,11 @@ onMounted(async () => {
 <style scoped>
 .ai-mode {
   position: relative;
+  margin-bottom: 10px;
 }
 
 summary {
   display: inline-block;
-  padding: 2px 8px;
-  border: 1px solid var(--color-lilac);
-  color: var(--color-lilac);
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  font-weight: 700;
   cursor: pointer;
   list-style: none;
   user-select: none;
@@ -52,7 +49,7 @@ summary::-webkit-details-marker {
   display: none;
 }
 
-.ai-mode[open] summary {
+.ai-mode[open] .mark {
   background: var(--color-lilac);
   color: var(--color-ink);
 }

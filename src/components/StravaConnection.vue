@@ -159,7 +159,7 @@ async function disconnect() {
 <template>
   <!-- Ohne Strava-App auf dem Server wird der Bereich gar nicht angezeigt -->
   <div v-if="status?.available || errorMessage" class="panel">
-    <h2 class="panel-title">Strava <span class="beta">Beta</span></h2>
+    <h2 class="panel-title">Strava <span class="mark hot beta">Beta</span></h2>
 
     <template v-if="status?.connected">
       <p class="connected">
@@ -304,14 +304,8 @@ async function disconnect() {
 
 <style scoped>
 .beta {
-  margin-left: 6px;
-  padding: 1px 6px;
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-style: normal;
+  margin-left: 4px;
   vertical-align: middle;
-  color: var(--color-ink);
-  background: var(--color-lilac);
 }
 
 .connected {

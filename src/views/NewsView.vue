@@ -29,7 +29,9 @@ function formatDate(iso: string): string {
       </h3>
       <ul>
         <li v-for="change in release.changes" :key="change.title" class="change">
-          <span class="kind" :class="{ new: change.kind === 'Neu' }">{{ change.kind }}</span>
+          <span class="mark kind" :class="change.kind === 'Neu' ? 'hot' : 'plum'">{{
+            change.kind
+          }}</span>
           <div>
             <strong class="title">{{ change.title }}</strong>
             <p class="text">{{ change.text }}</p>
@@ -94,20 +96,8 @@ ul {
 .kind {
   flex: none;
   align-self: flex-start;
-  min-width: 3.9rem;
-  padding: 0.1rem 0.4rem;
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-weight: 700;
+  min-width: 4.4rem;
   text-align: center;
-  color: var(--color-lilac);
-  border: 1px solid var(--color-lilac-dim);
-}
-
-.kind.new {
-  color: var(--color-ink);
-  background: var(--color-hot);
-  border-color: var(--color-hot);
 }
 
 .title {

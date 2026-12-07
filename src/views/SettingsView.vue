@@ -36,7 +36,7 @@ onMounted(async () => {
         title="Strava"
         summary="Holt deine Fahrten, hakt Workouts ab und passt den Plan an"
       >
-        <template #title>Strava <span class="beta">Beta</span></template>
+        <template #title>Strava <span class="mark hot beta">Beta</span></template>
         <StravaConnection :athlete="athlete" @athlete-updated="athlete = $event" />
       </SettingsSection>
       <SettingsSection
@@ -115,12 +115,7 @@ onMounted(async () => {
 }
 
 .beta {
-  margin-left: 6px;
-  padding: 1px 6px;
-  font-family: var(--font-display);
-  font-size: 0.8rem;
+  margin-left: 4px;
   vertical-align: middle;
-  color: var(--color-ink);
-  background: var(--color-lilac);
 }
 </style>
