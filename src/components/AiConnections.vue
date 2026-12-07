@@ -220,10 +220,8 @@ async function copy() {
 
 .sub {
   margin: 14px 0 6px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   color: var(--color-lilac);
 }
 
@@ -255,8 +253,8 @@ async function copy() {
   border: 0;
   background: none;
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   text-decoration: underline;
   cursor: pointer;
 }

@@ -104,7 +104,7 @@ async function submit() {
 
 <template>
   <section class="login">
-    <p class="kicker">// {{ isRegister ? 'Konto erstellen' : 'Anmelden' }}</p>
+    <p class="kicker">{{ isRegister ? 'Konto erstellen' : 'Anmelden' }}</p>
 
     <form class="panel" @submit.prevent="submit">
       <h2 class="panel-title">{{ isRegister ? 'Neu bei quaelmich?' : 'Willkommen zurück' }}</h2>
@@ -205,8 +205,8 @@ async function submit() {
 
 .error {
   margin: 0 0 16px;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   color: var(--color-hot);
 }
 
@@ -228,18 +228,16 @@ async function submit() {
   border: 0;
   background: none;
   color: var(--color-lilac);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   cursor: pointer;
 }
 
 .mismatch {
   display: block;
   margin-top: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   color: var(--color-hot);
 }
 
@@ -261,8 +259,8 @@ async function submit() {
   border: 0;
   background: none;
   color: var(--color-lilac);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   text-decoration: underline;
   cursor: pointer;
 }

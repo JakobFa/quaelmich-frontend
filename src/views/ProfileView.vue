@@ -108,7 +108,7 @@ function hourOptions(current: number | undefined): number[] {
 
 <template>
   <section>
-    <p class="kicker">// Profil</p>
+    <p class="kicker">Profil</p>
     <p class="intro">
       Dein sportliches Profil: Werte, Zonen, Ziel und Zeit fürs Training. Verbindungen, KI und Konto
       findest du unter
@@ -343,25 +343,29 @@ function hourOptions(current: number | undefined): number[] {
   color: var(--color-text-muted);
 }
 
+/* Zeilen wie in der Statuskarte im Plan */
 .facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 0 32px;
   margin: 0;
 }
 
+.facts div {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-panel-raised);
+}
+
 .facts dt {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--color-text-muted);
 }
 
 .facts dd {
-  margin: 2px 0 0;
-  font-family: var(--font-mono);
-  font-weight: 600;
+  margin: 0;
+  font-weight: 700;
 }
 
 .week {
@@ -387,20 +391,18 @@ function hourOptions(current: number | undefined): number[] {
 
 .day {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
 }
 
 .hours {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 600;
 }
 .zones-source {
   margin-left: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   font-style: normal;
   font-weight: 400;
   text-transform: none;
@@ -414,7 +416,7 @@ function hourOptions(current: number | undefined): number[] {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
 }
 
 .zones li {
@@ -492,10 +494,8 @@ form .week li {
 }
 
 .edit-link {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   color: var(--color-lilac);
 }
 
@@ -505,17 +505,16 @@ form .week li {
 
 .saved {
   margin: 8px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   color: var(--color-lilac);
 }
 
 .goal-title {
   margin: 0 0 4px;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.1rem;
-  text-transform: uppercase;
   color: var(--color-lilac);
 }
 </style>

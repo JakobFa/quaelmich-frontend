@@ -27,9 +27,9 @@ onMounted(async () => {
 
 <template>
   <section>
-    <p class="kicker">// Einstellungen</p>
+    <p class="kicker">Einstellungen</p>
 
-    <h2 class="section-label first">// Verbindungen</h2>
+    <h2 class="section-label first">Verbindungen</h2>
     <div class="sections">
       <SettingsSection
         id="strava"
@@ -62,7 +62,7 @@ onMounted(async () => {
       </SettingsSection>
     </div>
 
-    <h2 class="section-label">// KI</h2>
+    <h2 class="section-label">KI</h2>
     <div class="sections">
       <SettingsSection
         id="ki-modus"
@@ -73,7 +73,7 @@ onMounted(async () => {
       </SettingsSection>
     </div>
 
-    <h2 class="section-label">// App &amp; Konto</h2>
+    <h2 class="section-label">App &amp; Konto</h2>
     <div class="sections">
       <SettingsSection
         id="app"
@@ -99,12 +99,9 @@ onMounted(async () => {
 
 <style scoped>
 .section-label {
-  margin: 40px 0 12px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  margin: 36px 0 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
   color: var(--color-lilac);
 }
 
@@ -114,14 +111,14 @@ onMounted(async () => {
 
 .sections {
   display: grid;
-  gap: 10px;
+  gap: 3px;
 }
 
 .beta {
   margin-left: 6px;
   padding: 1px 6px;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
   vertical-align: middle;
   color: var(--color-ink);
   background: var(--color-lilac);

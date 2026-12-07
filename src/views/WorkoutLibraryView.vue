@@ -23,7 +23,7 @@ onMounted(async () => {
 
 <template>
   <section>
-    <p class="kicker">// Bibliothek</p>
+    <p class="kicker">Bibliothek</p>
     <p class="intro">
       Alle Workouts, aus denen quaelmich deinen Plan zusammenstellt. Leistung in Prozent deiner FTP.
     </p>
@@ -96,20 +96,15 @@ onMounted(async () => {
   display: grid;
   gap: 4px;
   padding: 12px;
-  border-left: 5px solid var(--color-hot);
   background: var(--color-panel);
   color: inherit;
   text-decoration: none;
 }
 
-.own-card:hover {
-  border-left-color: var(--color-lilac);
-}
-
 .type,
 .facts {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   color: var(--color-text-muted);
 }
 

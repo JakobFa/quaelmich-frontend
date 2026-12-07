@@ -235,7 +235,6 @@ function when(instant: string) {
 .sleep-note {
   margin: 0 0 12px;
   padding: 8px 10px;
-  border-left: 3px solid var(--color-warn);
   background: var(--color-panel-raised);
   font-size: 0.85rem;
 }
@@ -270,8 +269,8 @@ function when(instant: string) {
   width: 100%;
   margin: 0 0 8px;
   border-collapse: collapse;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
 }
 
 .days th,
@@ -296,8 +295,8 @@ function when(instant: string) {
   border: 0;
   background: none;
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   text-decoration: underline;
   cursor: pointer;
 }

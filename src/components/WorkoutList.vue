@@ -41,7 +41,7 @@ onMounted(loadWorkouts)
 <template>
   <section>
     <h2 class="section-label">
-      Workouts <span class="count">// {{ twoDigits(visibleWorkouts.length) }}</span>
+      Workouts <span class="count">{{ twoDigits(visibleWorkouts.length) }}</span>
     </h2>
 
     <LoadingNotice v-if="loading" label="Lädt Workouts …" />
@@ -112,11 +112,9 @@ onMounted(loadWorkouts)
 <style scoped>
 .section-label {
   margin: 0 0 16px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   color: var(--color-lilac);
 }
 
@@ -141,11 +139,9 @@ onMounted(loadWorkouts)
   border: 2px solid var(--color-panel-raised);
   background: var(--color-panel);
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   cursor: pointer;
 }
 
@@ -168,7 +164,6 @@ onMounted(loadWorkouts)
   list-style: none;
 }
 
-/* Karte mit abgeschnittener Ecke statt runder Kanten */
 .card {
   color: inherit;
   text-decoration: none;
@@ -177,14 +172,7 @@ onMounted(loadWorkouts)
   align-items: flex-start;
   padding: 18px 20px;
   background: var(--color-panel);
-  border-left: 5px solid var(--color-lilac);
-  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
   transition: background-color 0.15s;
-}
-
-/* Innen, weil clip-path einen Rahmen außen abschneidet */
-.card:focus-visible {
-  outline-offset: -4px;
 }
 
 .card:hover {
@@ -219,35 +207,30 @@ onMounted(loadWorkouts)
 .stats {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 28px;
+  gap: 4px 20px;
   margin: 0;
 }
 
+.stat {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
 .stat dt {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--color-text-muted);
 }
 
 .stat dd {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 2px 0 0;
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 600;
+  margin: 0;
+  font-weight: 700;
 }
 
 .type {
   margin: 0 0 2px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   color: var(--color-lilac);
 }
 

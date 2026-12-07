@@ -22,7 +22,8 @@
   --font-display: 'Barlow Condensed', system-ui, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, monospace;
 
-  --cut: 18px;
+  /* Die zwei schrägen Balken aus dem Logo (Anführungszeichen und ä-Punkte) */
+  --bars: polygon(30% 0, 55% 0, 25% 100%, 0 100%, 30% 0, 75% 0, 100% 0, 70% 100%, 45% 100%, 75% 0);
 
   /* Bewegung: kurz und dezent, unten abgeschwächt für „Bewegung reduzieren“ */
   --press-scale: 0.97;
@@ -102,29 +103,36 @@ summary:focus-visible {
 /* ---------- gemeinsame Bausteine ---------- */
 
 .kicker {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--color-signal);
+  margin: 0 0 10px;
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* Trenner: Fahrbahnmarkierung, schräg wie die Balken im Logo */
+.road-line {
+  height: 5px;
+  margin: 28px 0;
+  border: 0;
+  background: repeating-linear-gradient(
+    120deg,
+    var(--color-lilac-dim) 0 26px,
+    transparent 26px 52px
+  );
+  opacity: 0.55;
 }
 
 .label {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   color: var(--color-text-muted);
 }
 
 .panel {
   padding: 20px;
   background: var(--color-panel);
-  border-left: 5px solid var(--color-lilac);
-  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
 }
 
 .panel-title {
@@ -148,18 +156,11 @@ summary:focus-visible {
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
 }
 
 .button:hover {
   background: var(--color-signal-hover);
   border-color: var(--color-signal-hover);
-}
-
-/* Innen, weil die abgeschnittene Ecke (clip-path) einen Rahmen außen verschluckt */
-.button:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: -6px;
 }
 
 .button:disabled {
@@ -192,10 +193,8 @@ summary:focus-visible {
   display: block;
   margin-bottom: 6px;
   padding: 0;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   color: var(--color-text-muted);
 }
 
@@ -210,7 +209,7 @@ select {
   border: 2px solid var(--color-panel-raised);
   background: var(--color-ink);
   color: var(--color-text);
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: 1rem;
   color-scheme: dark;
 }

@@ -80,7 +80,7 @@ summary::-webkit-details-marker {
 }
 
 .toggle {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--color-lilac);
@@ -94,17 +94,10 @@ details[open] > .body {
   animation: var(--reveal);
 }
 
-/* Innen, weil die Kachel (clip-path) einen Rahmen außen abschneidet */
-summary:focus-visible {
-  outline-offset: -4px;
-}
-
 /* Die Bereiche bringen ihre eigene Kachel mit Titel mit – hier steckt sie schon in einer */
 .body :deep(> .panel) {
   padding: 0;
   background: none;
-  border-left: 0;
-  clip-path: none;
 }
 
 .body :deep(> .panel > .panel-title:first-child) {

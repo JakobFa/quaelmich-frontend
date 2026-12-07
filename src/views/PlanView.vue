@@ -315,7 +315,7 @@ onMounted(async () => {
 <template>
   <section>
     <div class="plan-top">
-      <p class="kicker">// Dein Plan</p>
+      <p class="kicker">Dein Plan</p>
       <AiModeBanner />
     </div>
 
@@ -422,22 +422,12 @@ onMounted(async () => {
         </template>
         <span>{{ eventFocusLabels[plan.eventProfile.focus].hint }}</span>
       </p>
-      <div v-else class="panel summary">
-        <div>
-          <span class="label">Event</span>
-          <strong>{{ plan.eventName }}</strong>
-          <small v-if="plan.eventDate">{{ formatDate(plan.eventDate) }}</small>
-        </div>
-        <div>
-          <span class="label">Noch</span>
-          <strong>{{ weeksUntilEvent }} Wochen</strong>
-        </div>
-        <div>
-          <span class="label">Plan</span>
-          <strong>{{ weeks.length }} Wochen</strong>
-          <small>{{ plan.workouts.length }} Workouts</small>
-        </div>
-      </div>
+      <p v-else class="focus-note">
+        <strong>{{ plan.eventName }}</strong
+        ><template v-if="plan.eventDate"> am {{ formatDate(plan.eventDate) }}</template
+        >, noch {{ weeksUntilEvent }} Wochen
+        <span>Dein Plan: {{ weeks.length }} Wochen, {{ plan.workouts.length }} Workouts</span>
+      </p>
 
       <!-- Erinnerung: vergangene Tage ohne Rückmeldung -->
       <div v-if="missing.length" class="panel reminder" role="status">
@@ -463,6 +453,8 @@ onMounted(async () => {
         @athlete="athlete = $event"
         @plan="plan = $event"
       />
+
+      <hr class="road-line" />
 
       <!-- Wochen-Navigation -->
       <div class="week-nav">
@@ -498,23 +490,11 @@ onMounted(async () => {
         </button>
       </div>
 
-      <dl class="week-stats">
-        <div>
-          <dt>Umfang</dt>
-          <dd>{{ formatHours(week.totalMinutes) }}</dd>
-        </div>
-        <div>
-          <dt>TSS</dt>
-          <dd>{{ week.totalTss }}</dd>
-        </div>
-        <div>
-          <dt>Erledigt</dt>
-          <dd>
-            {{ week.completedCount }} /
-            {{ week.days.reduce((n, d) => n + d.workouts.length, 0) }}
-          </dd>
-        </div>
-      </dl>
+      <p class="week-stats">
+        <strong>{{ formatHours(week.totalMinutes) }}</strong> mit {{ week.totalTss }} TSS,
+        {{ week.completedCount }} von {{ week.days.reduce((n, d) => n + d.workouts.length, 0) }}
+        erledigt
+      </p>
 
       <WeekTimeEditor
         v-if="weekTimeOpen && weekEditable"
@@ -711,9 +691,9 @@ onMounted(async () => {
 }
 
 .focus-note {
-  margin: -16px 0 24px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   color: var(--color-text-muted);
 }
 
@@ -724,27 +704,6 @@ onMounted(async () => {
 .focus-note span {
   display: block;
   margin-top: 2px;
-}
-
-.summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 40px;
-  margin: 12px 0 28px;
-}
-
-.summary strong {
-  display: block;
-  font-size: 1.2rem;
-  font-style: italic;
-  font-weight: 900;
-  text-transform: uppercase;
-}
-
-.summary small {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
 }
 
 /* ---------- Wochen-Navigation ---------- */
@@ -775,8 +734,8 @@ onMounted(async () => {
 
 .week-title p {
   margin: 6px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   color: var(--color-text-muted);
 }
 
@@ -784,9 +743,7 @@ onMounted(async () => {
   margin-left: 8px;
   padding: 2px 8px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.7rem;
+  font-size: 0.85rem;
   color: var(--color-ink);
   background: var(--color-lilac);
 }
@@ -821,33 +778,21 @@ onMounted(async () => {
 }
 
 .week-stats {
-  display: flex;
-  justify-content: center;
-  gap: 32px;
-  margin: 16px 0 20px;
-}
-
-.week-stats dt {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  margin: 12px 0 20px;
+  text-align: center;
   color: var(--color-text-muted);
-  text-align: center;
 }
 
-.week-stats dd {
-  margin: 2px 0 0;
-  font-family: var(--font-mono);
-  font-weight: 600;
-  text-align: center;
+.week-stats strong {
+  color: var(--color-text);
 }
 
 /* ---------- Tage ---------- */
 
+/* Tage liegen aneinander wie Betonplatten, nur mit schmaler Fuge */
 .days {
   display: grid;
-  gap: 8px;
+  gap: 3px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -860,7 +805,6 @@ onMounted(async () => {
   align-items: start;
   padding: 12px 16px;
   background: var(--color-panel);
-  border-left: 5px solid var(--color-panel-raised);
 }
 
 /* Vorschau auf die nächste Woche: gedämpft, mit Trenner vor dem Montag */
@@ -875,29 +819,22 @@ onMounted(async () => {
 
 .day[data-next-week-start] {
   position: relative;
-  margin-top: 28px;
+  margin-top: 32px;
 }
 
 .day[data-next-week-start]::before {
-  content: '// ' attr(data-next-week-start);
+  content: attr(data-next-week-start);
   position: absolute;
-  top: -22px;
+  top: -26px;
   left: 0;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   color: var(--color-text-muted);
-}
-
-.day.today {
-  border-left-color: var(--color-signal);
 }
 
 .day-label {
   grid-row: span 3;
-  font-family: var(--font-mono);
-  text-transform: uppercase;
+  font-family: var(--font-display);
 }
 
 .weekday {
@@ -906,8 +843,23 @@ onMounted(async () => {
   color: var(--color-lilac);
 }
 
+.day.today {
+  background: var(--color-panel-raised);
+}
+
 .today .weekday {
   color: var(--color-signal);
+}
+
+/* Heute: die zwei schrägen Balken aus dem Logo */
+.today .weekday::after {
+  content: '';
+  display: inline-block;
+  width: 15px;
+  height: 11px;
+  margin-left: 5px;
+  background: currentColor;
+  clip-path: var(--bars);
 }
 
 .date {
@@ -915,17 +867,11 @@ onMounted(async () => {
   color: var(--color-text-muted);
 }
 
-.reminder {
-  border-left-color: var(--color-hot);
-}
-
 .reminder-title,
 .paused-title {
   margin: 0 0 4px;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 .reminder-title {
@@ -945,8 +891,8 @@ onMounted(async () => {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
 }
 
 .reminder-list a {
@@ -976,10 +922,8 @@ onMounted(async () => {
 .pause-dates label {
   display: grid;
   gap: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   color: var(--color-text-muted);
 }
 
@@ -997,8 +941,8 @@ onMounted(async () => {
   border: 2px dashed var(--color-panel-raised);
   background: none;
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   text-align: left;
   cursor: pointer;
 }
@@ -1018,8 +962,8 @@ onMounted(async () => {
 
 .week-time-message {
   margin: 0 0 8px;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   color: var(--color-lilac);
 }
 
@@ -1029,8 +973,8 @@ onMounted(async () => {
   border: 0;
   background: none;
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   text-decoration: underline;
   cursor: pointer;
 }
@@ -1070,13 +1014,25 @@ onMounted(async () => {
 }
 
 .rest {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin: 0;
   align-self: center;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--color-text-muted);
+}
+
+/* Ruhetag: die Schranke ist unten */
+.rest::after {
+  content: '';
+  width: 84px;
+  height: 5px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-lilac-dim) 0 12px,
+    var(--color-text) 12px 24px
+  );
+  opacity: 0.6;
 }
 
 .event {
@@ -1101,7 +1057,7 @@ onMounted(async () => {
 
 .session-duration {
   text-align: right;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
 }
 
 .session-duration strong {
@@ -1119,9 +1075,7 @@ onMounted(async () => {
 }
 
 .session-duration span {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: 0.85rem;
   color: var(--color-text-muted);
 }
 
@@ -1146,15 +1100,15 @@ onMounted(async () => {
 
 .strava-link {
   flex-basis: 100%;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   font-weight: 700;
   color: #fc5200;
 }
 
 .extra-values {
   margin: 2px 0 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 600;
 }
 
@@ -1170,17 +1124,16 @@ onMounted(async () => {
   padding: 0 5px;
   border: 1px solid var(--color-lilac);
   color: var(--color-lilac);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
   vertical-align: 1px;
 }
 
 .adjusted {
   margin: -4px 0 8px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   color: var(--color-lilac);
 }
 
@@ -1193,19 +1146,22 @@ onMounted(async () => {
   opacity: 0.45;
 }
 
+/* Erledigt: wie ein schnell aufgeklebter Aufkleber */
 .done-badge {
-  margin-right: 8px;
-  padding: 1px 6px;
+  display: inline-block;
+  margin: 0 8px 4px 0;
+  padding: 1px 7px;
+  font-style: italic;
+  font-weight: 800;
   color: var(--color-ink);
-  background: var(--color-hot);
+  background: var(--color-lilac);
+  rotate: -2.5deg;
 }
 
 .type {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--color-lilac);
 }
 
@@ -1230,10 +1186,6 @@ onMounted(async () => {
 
   .week-title h2 {
     font-size: 1.4rem;
-  }
-
-  .week-stats {
-    gap: 20px;
   }
 }
 

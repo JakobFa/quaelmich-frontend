@@ -259,8 +259,8 @@ function formatDate(iso: string) {
 
 .error {
   margin: 16px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   color: var(--color-hot);
 }
 </style>

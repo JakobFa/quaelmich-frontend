@@ -29,7 +29,7 @@ async function submit() {
 
 <template>
   <section class="narrow">
-    <p class="kicker">// Passwort vergessen</p>
+    <p class="kicker">Passwort vergessen</p>
 
     <div v-if="sent" class="panel" role="status">
       <h2 class="panel-title">Schau in dein Postfach</h2>
@@ -78,8 +78,8 @@ async function submit() {
 
 .error {
   margin: 0 0 16px;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   color: var(--color-hot);
 }
 
@@ -92,7 +92,7 @@ async function submit() {
 
 .link {
   color: var(--color-lilac);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
 }
 </style>

@@ -159,7 +159,7 @@ svg {
 
 .grid text,
 .axis {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: 11px;
   fill: var(--color-text-muted);
 }

@@ -118,7 +118,7 @@ const legend = computed(() => [...new Set(segments.value.map((segment) => segmen
 </script>
 
 <template>
-  <div class="panel progress-head">
+  <div class="progress-head">
     <p class="headline">
       <!-- Ziel ohne Event: Zyklus und Woche darin, Countdown bis zum FTP-Test -->
       <template v-if="progress.plan?.cycle">
@@ -207,7 +207,7 @@ const legend = computed(() => [...new Set(segments.value.map((segment) => segmen
 
 <style scoped>
 .progress-head {
-  margin: 12px 0 28px;
+  margin: 12px 0 0;
 }
 
 .headline {
@@ -298,10 +298,8 @@ const legend = computed(() => [...new Set(segments.value.map((segment) => segmen
   top: 100%;
   margin-top: 4px;
   transform: translateX(-50%);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
   color: var(--color-signal);
   pointer-events: none;
   white-space: nowrap;
@@ -314,8 +312,8 @@ const legend = computed(() => [...new Set(segments.value.map((segment) => segmen
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   color: var(--color-text-muted);
 }
 
@@ -350,40 +348,45 @@ const legend = computed(() => [...new Set(segments.value.map((segment) => segmen
 
 /* ---------- Statuskarte ---------- */
 
+/* Zeilen wie in einer Startliste: links wofür, daneben der Wert, rechts der Verlauf */
 .status {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 8px;
-  margin: 18px 0 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 0 32px;
+  margin: 16px 0 0;
 }
 
 .tile {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  padding: 8px 10px;
-  background: var(--color-panel-raised);
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr) 6rem;
+  grid-template-rows: auto 1fr;
+  column-gap: 12px;
+  align-items: baseline;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--color-panel-raised);
 }
 
 .tile-label {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: 0.95rem;
   color: var(--color-text-muted);
 }
 
 .tile-value {
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   font-style: italic;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.2;
 }
 
+.tile :deep(.trend) {
+  grid-area: 1 / 3 / span 2;
+  align-self: center;
+  margin: 0;
+}
+
 .tile small {
-  font-size: 0.72rem;
-  font-weight: 600;
+  grid-area: 2 / 2;
+  font-size: 0.85rem;
   color: var(--color-text-muted);
   overflow-wrap: anywhere;
 }
@@ -408,7 +411,6 @@ const legend = computed(() => [...new Set(segments.value.map((segment) => segmen
 .ai-note {
   margin: 10px 0 0;
   padding: 8px 10px;
-  border-left: 3px solid var(--color-lilac);
   background: var(--color-panel-raised);
 }
 
@@ -418,18 +420,15 @@ const legend = computed(() => [...new Set(segments.value.map((segment) => segmen
 }
 
 .ai-label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--color-lilac);
 }
 
 .sleep-note {
   margin: 10px 0 0;
   padding: 8px 10px;
-  border-left: 3px solid var(--color-warn);
   background: var(--color-panel-raised);
   font-size: 0.85rem;
 }

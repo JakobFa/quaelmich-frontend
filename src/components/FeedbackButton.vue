@@ -106,11 +106,9 @@ async function submit() {
   border: 2px solid var(--color-hot);
   background: var(--color-ink);
   color: var(--color-hot);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   box-shadow: 3px 3px 0 var(--color-plum);
   cursor: pointer;
 }
@@ -123,17 +121,14 @@ async function submit() {
 .sheet {
   width: min(360px, calc(100vw - 32px));
   margin: 0;
-  border-left-color: var(--color-hot);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
 .title {
   display: block;
   margin: 0 0 4px;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--color-hot);
 }
 
@@ -161,8 +156,8 @@ textarea:focus {
 
 .count {
   margin: 4px 0 8px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   text-align: right;
   color: var(--color-text-muted);
 }
@@ -178,8 +173,8 @@ textarea:focus {
   border: 0;
   background: none;
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   text-decoration: underline;
   cursor: pointer;
 }

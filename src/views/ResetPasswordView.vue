@@ -45,7 +45,7 @@ async function submit() {
 
 <template>
   <section class="narrow">
-    <p class="kicker">// Neues Passwort</p>
+    <p class="kicker">Neues Passwort</p>
 
     <div v-if="done" class="panel" role="status">
       <h2 class="panel-title">Geschafft</h2>
@@ -134,25 +134,23 @@ async function submit() {
   border: 0;
   background: none;
   color: var(--color-lilac);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   cursor: pointer;
 }
 
 .mismatch {
   display: block;
   margin-top: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   color: var(--color-hot);
 }
 
 .error {
   margin: 0 0 16px;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   color: var(--color-hot);
 }
 </style>

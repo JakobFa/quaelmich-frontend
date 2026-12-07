@@ -114,15 +114,12 @@ async function dismiss() {
 
 <style scoped>
 .ftp-hint {
-  border-left-color: #f4c430;
 }
 
 .title {
   margin: 0 0 6px;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: #f4c430;
 }
 
@@ -147,8 +144,8 @@ p {
   border: 0;
   background: none;
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   text-decoration: underline;
   cursor: pointer;
 }

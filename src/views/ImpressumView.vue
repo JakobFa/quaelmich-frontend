@@ -4,7 +4,7 @@ import { hasImpressum, legal } from '../legal'
 
 <template>
   <section class="legal">
-    <p class="kicker">// Impressum</p>
+    <p class="kicker">Impressum</p>
 
     <div v-if="hasImpressum" class="panel">
       <h2 class="panel-title">Angaben gemäß § 5 DDG</h2>
@@ -45,10 +45,8 @@ import { hasImpressum, legal } from '../legal'
 
 h3 {
   margin: 20px 0 6px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   color: var(--color-lilac);
 }
 

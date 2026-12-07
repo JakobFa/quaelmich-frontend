@@ -85,7 +85,9 @@ function recoveredSince(since?: string) {
 }
 
 const canSubmit = computed(() =>
-  mode.value === 'now' ? !!sickFrom.value : !!pastFrom.value && !!pastTo.value && pastFrom.value <= pastTo.value,
+  mode.value === 'now'
+    ? !!sickFrom.value
+    : !!pastFrom.value && !!pastTo.value && pastFrom.value <= pastTo.value,
 )
 </script>
 
@@ -93,8 +95,8 @@ const canSubmit = computed(() =>
   <div v-if="sickSince" class="panel sick" role="status">
     <p class="title">Krank seit {{ formatDay(sickSince) }} – dein Plan ist angehalten</p>
     <p class="hint">
-      Alles ab diesem Tag ist ausgesetzt, auch die kommenden Wochen. Wenn du wieder fit bist, geht es
-      sanft weiter – nach über einer Woche mit einer lockeren Einstiegswoche.
+      Alles ab diesem Tag ist ausgesetzt, auch die kommenden Wochen. Wenn du wieder fit bist, geht
+      es sanft weiter – nach über einer Woche mit einer lockeren Einstiegswoche.
     </p>
     <div v-if="firstRide" class="ride-hint" role="note" data-test="ride-hint">
       <p>
@@ -124,7 +126,9 @@ const canSubmit = computed(() =>
         Gesund seit
         <input v-model="healthyFrom" type="date" :min="sickSince" :max="today" />
       </label>
-      <p class="hint">Ab diesem Tag gilt der Plan wieder; die Tage davor bleiben als krank markiert.</p>
+      <p class="hint">
+        Ab diesem Tag gilt der Plan wieder; die Tage davor bleiben als krank markiert.
+      </p>
     </div>
     <p v-if="error" class="error" role="alert">{{ error }}</p>
   </div>
@@ -178,10 +182,8 @@ const canSubmit = computed(() =>
 <style scoped>
 .title {
   margin: 0 0 8px;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--color-lilac);
 }
 
@@ -215,10 +217,8 @@ const canSubmit = computed(() =>
 .earlier label {
   display: grid;
   gap: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   color: var(--color-text-muted);
 }
 
@@ -229,7 +229,6 @@ const canSubmit = computed(() =>
 .ride-hint {
   margin: 0 0 12px;
   padding: 10px 12px;
-  border-left: 3px solid var(--color-hot);
   background: var(--color-panel-raised);
 }
 
@@ -251,8 +250,8 @@ const canSubmit = computed(() =>
   border: 0;
   background: none;
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   text-decoration: underline;
   cursor: pointer;
 }

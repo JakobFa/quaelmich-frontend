@@ -208,8 +208,8 @@ function logout() {
   border-image: repeating-linear-gradient(-45deg, #f4c430 0 10px, #141615 10px 20px) 6;
   background: #f4c430;
   color: #141615;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   font-weight: 700;
   text-align: center;
 }
@@ -222,9 +222,8 @@ function logout() {
 .version {
   display: block;
   margin-top: 2px;
-  font-family: var(--font-mono);
-  font-size: 0.55rem;
-  letter-spacing: 0.04em;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
   text-transform: none;
   color: var(--color-text-muted);
 }
@@ -233,10 +232,8 @@ function logout() {
   max-width: 800px;
   margin: 18px auto 0;
   padding: 0 16px;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  font-size: 1rem;
   color: var(--color-text-muted);
 }
 
@@ -252,11 +249,9 @@ function logout() {
   max-width: 800px;
   margin: 20px auto 0;
   padding: 0 16px;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
 }
 
 .nav a {
@@ -332,10 +327,8 @@ function logout() {
   margin: 0 auto;
   padding: 16px 16px 40px;
   border-top: 1px solid var(--color-panel-raised);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
 }
 
 .footer a {

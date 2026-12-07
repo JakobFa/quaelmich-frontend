@@ -60,15 +60,12 @@ async function adopt() {
 
 <style scoped>
 .ramp-result {
-  border-left-color: #35b86b;
 }
 
 .title {
   margin: 0 0 6px;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: #35b86b;
 }
 
@@ -77,7 +74,7 @@ p {
 }
 
 .numbers {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
 }
 
 .ftp {

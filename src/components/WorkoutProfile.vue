@@ -54,8 +54,8 @@ function barStyle(step: WorkoutStep) {
 }
 
 .empty {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   color: var(--color-text-muted);
 }
 </style>

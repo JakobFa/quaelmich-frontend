@@ -219,7 +219,7 @@ async function remove() {
 <template>
   <section>
     <RouterLink to="/workouts" class="back">← Zurück zur Bibliothek</RouterLink>
-    <p class="kicker">// {{ editId === null ? 'Eigenes Workout bauen' : 'Workout bearbeiten' }}</p>
+    <p class="kicker">{{ editId === null ? 'Eigenes Workout bauen' : 'Workout bearbeiten' }}</p>
 
     <LoadingNotice v-if="loading" label="Lädt das Workout …" />
 
@@ -394,8 +394,8 @@ async function remove() {
 .back {
   display: inline-block;
   margin-bottom: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   color: var(--color-text-muted);
   text-decoration: none;
 }
@@ -417,10 +417,8 @@ async function remove() {
 }
 
 .field > span {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   color: var(--color-text-muted);
 }
 
@@ -437,7 +435,7 @@ async function remove() {
   display: flex;
   gap: 20px;
   margin: 8px 0 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 700;
 }
 
@@ -502,8 +500,8 @@ async function remove() {
 
 .step-fields small,
 .block-fields small {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
   color: var(--color-text-muted);
 }
 
@@ -532,9 +530,9 @@ async function remove() {
 
 .block-title {
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 1rem;
 }
 
 .link {
@@ -542,8 +540,8 @@ async function remove() {
   border: 0;
   background: none;
   color: var(--color-hot);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   text-decoration: underline;
   cursor: pointer;
 }

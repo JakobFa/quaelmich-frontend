@@ -100,17 +100,15 @@ function formatWatts(step: WorkoutStep) {
 .steps {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
 }
 
 th {
   padding: 0 8px 8px;
   text-align: left;
-  font-size: 0.7rem;
+  font-size: 0.85rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--color-text-muted);
   border-bottom: 2px solid var(--color-panel-raised);
 }

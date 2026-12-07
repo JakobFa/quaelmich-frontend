@@ -15,7 +15,7 @@ function formatDate(iso: string): string {
 
 <template>
   <section class="news">
-    <p class="kicker">// Neuigkeiten</p>
+    <p class="kicker">Neuigkeiten</p>
     <h2 class="heading">Was ist neu in quaelmich?</h2>
     <p class="intro">
       Das hat sich zuletzt getan. Ideen oder Fehler? Der Feedback-Knopf unten rechts erreicht mich
@@ -61,7 +61,6 @@ function formatDate(iso: string): string {
   margin-bottom: 1.6rem;
   padding: 1rem 1.1rem;
   background: var(--color-panel);
-  border-left: 4px solid var(--color-plum);
 }
 
 .date {
@@ -69,11 +68,9 @@ function formatDate(iso: string): string {
   align-items: baseline;
   gap: 0.7rem;
   margin: 0 0 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--color-lilac);
 }
 
@@ -100,12 +97,10 @@ ul {
   align-self: flex-start;
   min-width: 3.9rem;
   padding: 0.1rem 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
   font-weight: 700;
   text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--color-lilac);
   border: 1px solid var(--color-lilac-dim);
 }

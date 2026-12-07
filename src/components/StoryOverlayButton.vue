@@ -125,30 +125,14 @@ onBeforeUnmount(revoke)
 
 <style scoped>
 .open {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--color-ink);
   background: var(--color-lilac);
   border: 0;
   padding: 0.5rem 0.9rem;
   cursor: pointer;
-  clip-path: polygon(
-    10px 0,
-    100% 0,
-    100% calc(100% - 10px),
-    calc(100% - 10px) 100%,
-    0 100%,
-    0 10px
-  );
-}
-
-/* Innen, weil clip-path einen Rahmen außen abschneidet */
-.open:focus-visible {
-  outline-color: var(--color-ink);
-  outline-offset: -4px;
 }
 
 .open:hover {
@@ -182,11 +166,9 @@ onBeforeUnmount(revoke)
 
 .variants button {
   flex: 1;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   padding: 0.45rem 0.5rem;
   cursor: pointer;
   color: var(--color-lilac);
@@ -237,11 +219,9 @@ onBeforeUnmount(revoke)
 .primary,
 .secondary {
   flex: 1;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   padding: 0.7rem 0.5rem;
   cursor: pointer;
   border: 1px solid var(--color-lilac);

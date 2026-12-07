@@ -369,7 +369,7 @@ function formatDate(iso: string) {
     </div>
 
     <template v-else>
-      <p class="kicker">// {{ formatDate(planned.date) }} · {{ phaseLabels[planned.phase] }}</p>
+      <p class="kicker">{{ formatDate(planned.date) }} · {{ phaseLabels[planned.phase] }}</p>
       <p class="type">{{ workoutTypeLabels[planned.workout.type] }}</p>
       <h2 class="headline">{{ planned.workout.title }}</h2>
       <p class="description">{{ planned.workout.description }}</p>
@@ -716,8 +716,8 @@ function formatDate(iso: string) {
 .back {
   display: inline-block;
   margin-bottom: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   color: var(--color-text-muted);
   text-decoration: none;
 }
@@ -728,11 +728,9 @@ function formatDate(iso: string) {
 
 .type {
   margin: 16px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   color: var(--color-lilac);
 }
 
@@ -754,22 +752,23 @@ function formatDate(iso: string) {
 .facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 32px;
+  gap: 4px 24px;
   margin: 0 0 16px;
 }
 
+.facts div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
 .facts dt {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--color-text-muted);
 }
 
 .facts dd {
-  margin: 2px 0 0;
-  font-family: var(--font-mono);
-  font-weight: 600;
+  margin: 0;
+  font-weight: 700;
 }
 
 .profile {
@@ -799,7 +798,7 @@ function formatDate(iso: string) {
 .compare table {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
 }
 
 .compare th,
@@ -810,9 +809,7 @@ function formatDate(iso: string) {
 }
 
 .compare thead th {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: 0.85rem;
   color: var(--color-text-muted);
 }
 
@@ -873,8 +870,8 @@ function formatDate(iso: string) {
 
 .confirmed {
   margin: 12px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   color: var(--color-text-muted);
 }
 
@@ -917,7 +914,7 @@ function formatDate(iso: string) {
   gap: 8px 16px;
   padding: 8px 10px;
   border: 2px dashed var(--color-hot);
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 600;
 }
 
@@ -925,10 +922,8 @@ function formatDate(iso: string) {
 
 .customize-title {
   margin: 0 0 10px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   color: var(--color-text-muted);
 }
 
@@ -977,16 +972,10 @@ function formatDate(iso: string) {
 
 .ai-decided {
   margin: 0 0 12px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--color-lilac);
-}
-
-.adjustment {
-  border-left-color: var(--color-lilac);
 }
 
 .adjustment p {
@@ -996,23 +985,17 @@ function formatDate(iso: string) {
 
 .adjustment .adjustment-title {
   margin-bottom: 4px;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 600;
-  text-transform: uppercase;
   color: var(--color-lilac);
 }
 
 /* ---------- Nicht gemacht ---------- */
 
-.skipped {
-  border-left-color: var(--color-panel-raised);
-}
-
 .skipped-title {
   margin: 0 0 6px;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 700;
-  text-transform: uppercase;
 }
 
 .healthy {
@@ -1044,10 +1027,6 @@ function formatDate(iso: string) {
 }
 
 /* ---------- Abhaken ---------- */
-
-.progress.done {
-  border-left-color: var(--color-hot);
-}
 
 .check {
   display: flex;
@@ -1088,10 +1067,8 @@ function formatDate(iso: string) {
 
 .rating legend {
   margin-bottom: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   color: var(--color-text-muted);
 }
 
@@ -1106,7 +1083,7 @@ function formatDate(iso: string) {
   border: 2px solid var(--color-panel-raised);
   background: var(--color-ink);
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 600;
   cursor: pointer;
 }
