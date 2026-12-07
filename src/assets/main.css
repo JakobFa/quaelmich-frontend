@@ -27,10 +27,7 @@
   /* Die zwei schrägen Balken aus dem Logo (ä-Punkte) */
   --bars: polygon(30% 0, 55% 0, 25% 100%, 0 100%, 30% 0, 75% 0, 100% 0, 70% 100%, 45% 100%, 75% 0);
 
-  /* Schräg wie die orangen Straßenstriche unter dem Logo */
-  --slant: polygon(0.55em 0, 100% 0, calc(100% - 0.55em) 100%, 0 100%);
-
-  /* Knöpfe: links gerade, rechts ein Halbkreis wie auf dem Tagesplakat */
+  /* Knöpfe und kleine Hinweise: links gerade, rechts ein Halbkreis wie auf dem Tagesplakat */
   --half-round: 0 999px 999px 0;
 
   /* Bewegung: kurz und dezent, unten abgeschwächt für „Bewegung reduzieren“ */
@@ -120,10 +117,10 @@ summary:focus-visible {
   line-height: 1.2;
 }
 
-/* Kleine Hinweise wie „Beta“, „KI“ oder „erledigt“ auf einem Straßenstrich statt in einem Kasten */
+/* Kleine Hinweise wie „Beta“, „KI“ oder „erledigt“ halbrund wie die Knöpfe */
 .mark {
   display: inline-block;
-  padding: 0 0.8em;
+  padding: 1px 0.85em 1px 0.6em;
   font-family: var(--font-display);
   font-size: 0.85rem;
   font-style: italic;
@@ -131,7 +128,7 @@ summary:focus-visible {
   line-height: 1.5;
   color: var(--color-ink);
   background: var(--color-lilac);
-  clip-path: var(--slant);
+  border-radius: var(--half-round);
 }
 
 .mark.hot {
@@ -140,7 +137,7 @@ summary:focus-visible {
 
 .mark.plum {
   color: var(--color-lilac);
-  background: var(--color-plum);
+  background: var(--color-plum-light);
 }
 
 .mark.quiet {
@@ -304,6 +301,13 @@ input[type='range'] {
 .choice:has(input:checked) {
   border-color: var(--color-lilac);
   color: var(--color-lilac);
+}
+
+/* Lange Wörter wie „Leistungsorientiert“ bleiben in der Kachel */
+.choice > span {
+  min-width: 0;
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .choice input {
