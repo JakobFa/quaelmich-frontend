@@ -19,6 +19,17 @@ export type Release = {
 
 export const changelog: Release[] = [
   {
+    date: '2026-12-07',
+    version: '0.9.76',
+    changes: [
+      {
+        kind: 'Neu',
+        title: 'Hinweis, wenn Schlafdaten fehlen',
+        text: 'Kommen seit zwei Tagen oder länger keine neuen Schlafdaten an, sagt dir quaelmich das jetzt auf der Planseite und in den Einstellungen – und ob du deine Uhr- oder Sync-App öffnen solltest oder ob intervals.icu gerade nicht erreichbar ist.',
+      },
+    ],
+  },
+  {
     date: '2026-12-06',
     version: '0.9.75',
     changes: [

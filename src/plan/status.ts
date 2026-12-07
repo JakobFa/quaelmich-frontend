@@ -1,4 +1,4 @@
-import type { FormCurve, HealthDay, Progress } from '../api'
+import type { FormCurve, HealthDay, HealthStatus, Progress } from '../api'
 
 /**
  * Statuskarte oben auf der Planseite: Kacheln mit dem aktuellen Zustand, alles von quaelmich selbst gerechnet
@@ -184,6 +184,37 @@ export function sleepTile(days: HealthDay[], today: string): StatusTile | null {
     tone,
     trend: healthTrend(days, today, (day) => day.sleepMinutes, 20),
   }
+}
+
+/** Ab so vielen Tagen ohne Schlafwert gibt es einen Hinweis (nur heute ist normal: der Wert kommt oft erst später) */
+export const SLEEP_GAP_DAYS = 2
+/** Der Status holt vorher neu; ist der letzte Abruf trotzdem älter, hat intervals.icu nicht geantwortet */
+const IMPORT_FAILED_AFTER_MS = 60 * 60 * 1000
+
+/**
+ * Hinweis, wenn Schlafdaten ausbleiben – sonst fehlt nur still die Kachel. Ohne einen Wert in den letzten zwei
+ * Wochen (nie Schlaf aufgezeichnet oder damit aufgehört) kein Hinweis.
+ */
+export function sleepGapNote(
+  status: HealthStatus | null,
+  today: string,
+  now = new Date(),
+): string | null {
+  if (!status?.importEnabled) return null
+  const last = status.days
+    .filter((day) => day.sleepMinutes != null)
+    .map((day) => day.date)
+    .sort()
+    .reverse()[0]
+  if (!last) return null
+  const missing = Math.round((Date.parse(today) - Date.parse(last)) / (24 * 60 * 60 * 1000))
+  if (missing < SLEEP_GAP_DAYS) return null
+  const since = `Seit ${missing} Tagen keine neuen Schlafdaten.`
+  const importedAt = status.lastImportAt ? Date.parse(status.lastImportAt) : 0
+  if (now.getTime() - importedAt > IMPORT_FAILED_AFTER_MS) {
+    return `${since} quaelmich konnte sie gerade nicht von intervals.icu abrufen und versucht es beim nächsten Öffnen wieder.`
+  }
+  return `${since} Bei intervals.icu kommt nichts an. Öffne die App, die deinen Schlaf dorthin schickt, damit sie neu überträgt.`
 }
 
 /** Ruhepuls und HRV im Vergleich zum eigenen Schnitt: erhöhter Puls oder niedrige HRV heißt "weniger erholt" */
