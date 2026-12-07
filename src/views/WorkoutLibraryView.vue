@@ -7,6 +7,7 @@ import WorkoutList from '../components/WorkoutList.vue'
 import WorkoutProfile from '../components/WorkoutProfile.vue'
 import { formatDuration } from '../plan/weeks'
 import { workoutTypeLabels, type Workout } from '../types/workout'
+import PageHead from '../components/PageHead.vue'
 
 /** eigene Workouts – nur mit Login */
 const own = ref<Workout[]>([])
@@ -23,10 +24,9 @@ onMounted(async () => {
 
 <template>
   <section>
-    <p class="kicker">Bibliothek</p>
-    <p class="intro">
+    <PageHead title="Workouts" motif="rings">
       Alle Workouts, aus denen quaelmich deinen Plan zusammenstellt. Leistung in Prozent deiner FTP.
-    </p>
+    </PageHead>
 
     <div v-if="auth.isLoggedIn.value" class="own">
       <div class="own-head">
@@ -56,11 +56,6 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.intro {
-  margin: 8px 0 24px;
-  color: var(--color-text-muted);
-}
-
 .own {
   margin-bottom: 32px;
 }
@@ -76,6 +71,9 @@ onMounted(async () => {
 
 .own-head .section-label {
   margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 400;
 }
 
 .hint {
@@ -96,7 +94,7 @@ onMounted(async () => {
   display: grid;
   gap: 4px;
   padding: 12px;
-  background: var(--color-panel);
+  background: var(--color-plum);
   color: inherit;
   text-decoration: none;
 }
@@ -105,7 +103,7 @@ onMounted(async () => {
 .facts {
   font-family: var(--font-display);
   font-size: 0.9rem;
-  color: var(--color-text-muted);
+  color: var(--color-lilac);
 }
 
 .profile {

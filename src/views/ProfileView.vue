@@ -18,6 +18,7 @@ import {
   type Athlete,
   type WeeklyAvailability,
 } from '../types/athlete'
+import PageHead from '../components/PageHead.vue'
 
 const athlete = ref<Athlete | null>(null)
 const loading = ref(true)
@@ -108,12 +109,11 @@ function hourOptions(current: number | undefined): number[] {
 
 <template>
   <section>
-    <p class="kicker">Profil</p>
-    <p class="intro">
+    <PageHead title="Profil" motif="halves">
       Dein sportliches Profil: Werte, Zonen, Ziel und Zeit fürs Training. Verbindungen, KI und Konto
       findest du unter
-      <RouterLink to="/einstellungen" class="intro-link">Einstellungen</RouterLink>.
-    </p>
+      <RouterLink to="/einstellungen">Einstellungen</RouterLink>.
+    </PageHead>
     <p v-if="savedSection" class="saved" role="status">
       ✓ Gespeichert – der Plan ist ab heute angepasst, Erledigtes bleibt erhalten.
     </p>
@@ -196,7 +196,11 @@ function hourOptions(current: number | undefined): number[] {
           }}</small>
         </h2>
         <ol class="zones">
-          <li v-for="zone in 5" :key="zone" :class="`z${zone}`">
+          <li
+            v-for="zone in 5"
+            :key="zone"
+            :style="{ borderTopColor: powerZones()[zone - 1]!.color }"
+          >
             <span class="zone-name">Z{{ zone }}</span>
             <span class="zone-range">{{ formatRange(rangeFor(heartRateZones, zone)) }}</span>
           </li>
@@ -216,7 +220,7 @@ function hourOptions(current: number | undefined): number[] {
           der Plan in Zyklen von 8 Wochen weiter, mit einem FTP-Test nach jedem Zyklus.
         </p>
       </div>
-      <div v-else class="panel">
+      <div v-else class="panel event">
         <div class="panel-head">
           <h2 class="panel-title">Event</h2>
           <RouterLink :to="{ name: 'onboarding', query: { bereich: 'event' } }" class="edit-link">
@@ -320,22 +324,42 @@ function hourOptions(current: number | undefined): number[] {
 </template>
 
 <style scoped>
-.intro {
-  margin: 0 0 16px;
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
-}
-
-.intro-link {
-  color: var(--color-lilac);
-}
-
-.intro-link:hover {
-  color: var(--color-hot);
-}
-
+/* Abschnitte mit Linie statt grauer Kästen */
 .panel {
-  margin-bottom: 16px;
+  padding: 18px 0 32px;
+  border-top: 3px solid var(--color-text);
+  background: none;
+}
+
+/* direkt unter dem Seitenkopf braucht es keine Linie */
+.page-head + .panel {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* Das Event ist das Ziel: eine kräftige Fläche */
+.panel.event {
+  margin-bottom: 32px;
+  padding: 18px 16px 24px;
+  border-top: 0;
+  background: var(--color-lilac);
+  color: var(--color-ink);
+}
+
+.event .facts div {
+  border-bottom-color: var(--color-lilac-dim);
+}
+
+.event .facts dt,
+.event .edit-link {
+  color: var(--color-plum);
+}
+
+/* Handy: bis an den Bildschirmrand */
+@media (max-width: 832px) {
+  .panel.event {
+    margin-inline: -16px;
+  }
 }
 
 .hint {
@@ -380,12 +404,11 @@ function hourOptions(current: number | undefined): number[] {
 .week li {
   padding: 10px 4px;
   text-align: center;
-  background: var(--color-ink);
-  border-bottom: 3px solid var(--color-lilac);
+  background: var(--color-plum-light);
 }
 
 .week li.off {
-  border-bottom-color: var(--color-panel-raised);
+  background: var(--color-panel);
   color: var(--color-text-muted);
 }
 
@@ -424,16 +447,11 @@ function hourOptions(current: number | undefined): number[] {
   gap: 2px;
   padding: 8px 6px;
   border-top: 4px solid var(--color-lilac);
-  background: var(--color-ink);
+  background: var(--color-panel);
 }
 
 .zones.power li {
   border-top-width: 5px;
-}
-
-.zones .z4,
-.zones .z5 {
-  border-top-color: var(--color-hot);
 }
 
 .zone-name {

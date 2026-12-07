@@ -5,6 +5,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { ApiError, connectStrava } from '../api'
 import LoadingNotice from '../components/LoadingNotice.vue'
 import { STRAVA_FULL, takeExpectedState, takePurpose } from '../strava/oauth'
+import PageHead from '../components/PageHead.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -47,7 +48,7 @@ onMounted(async () => {
 
 <template>
   <section>
-    <p class="kicker">Strava</p>
+    <PageHead title="Strava" motif="rings" />
     <LoadingNotice v-if="!errorMessage" label="Verbinde mit Strava …" />
     <div v-else class="panel" role="alert">
       <p class="error">{{ errorMessage }}</p>

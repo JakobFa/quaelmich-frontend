@@ -18,6 +18,7 @@ import {
   type Athlete,
   type TargetEvent,
 } from '../types/athlete'
+import PageHead from '../components/PageHead.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -144,15 +145,16 @@ function back() {
 
 <template>
   <section>
-    <p class="kicker">
-      {{
+    <PageHead
+      :title="
         singleSection
           ? SECTIONS[sectionKey!]!.title
           : hadProfile
             ? 'Angaben ändern'
             : 'Plan erstellen'
-      }}
-    </p>
+      "
+      motif="disc"
+    />
 
     <ol v-if="!singleSection" class="stepper">
       <li

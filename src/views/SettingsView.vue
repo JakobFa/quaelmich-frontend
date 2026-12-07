@@ -12,6 +12,7 @@ import IntervalsConnection from '../components/IntervalsConnection.vue'
 import SettingsSection from '../components/SettingsSection.vue'
 import StravaConnection from '../components/StravaConnection.vue'
 import type { Athlete } from '../types/athlete'
+import PageHead from '../components/PageHead.vue'
 
 /** Strava schlägt Werte vor, die vom eigenen Profil abweichen – dafür das Profil laden */
 const athlete = ref<Athlete | null>(null)
@@ -27,7 +28,7 @@ onMounted(async () => {
 
 <template>
   <section>
-    <p class="kicker">Einstellungen</p>
+    <PageHead title="Einstellungen" motif="rings" />
 
     <h2 class="section-label first">Verbindungen</h2>
     <div class="sections">
@@ -110,8 +111,7 @@ onMounted(async () => {
 }
 
 .sections {
-  display: grid;
-  gap: 3px;
+  border-top: 3px solid var(--color-text);
 }
 
 .beta {

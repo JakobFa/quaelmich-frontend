@@ -46,13 +46,15 @@ onMounted(() => {
 <style scoped>
 .settings-section {
   padding: 0;
+  background: none;
+  border-bottom: 1px solid var(--color-panel-raised);
 }
 
 summary {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 16px 20px;
+  padding: 16px 0;
   cursor: pointer;
   list-style: none;
 }
@@ -78,15 +80,28 @@ summary::-webkit-details-marker {
   color: var(--color-text-muted);
 }
 
+/* runder Knopf mit Plus, offen orange mit Minus */
 .toggle {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-plum-light);
   color: var(--color-lilac);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+details[open] > summary .toggle {
+  background: var(--color-hot);
+  color: var(--color-ink);
 }
 
 .body {
-  padding: 0 20px 20px;
+  padding: 0 0 24px;
 }
 
 details[open] > .body {

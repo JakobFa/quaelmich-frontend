@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Motif } from '../plan/today'
 
-/** Runde Formen hinter dem Tagesplakat; welche, hängt vom Training ab. Nur Schmuck, deshalb ohne Text. */
+/** Runde Formen hinter Tagesplakat und Seitenköpfen; auf dem Tagesplakat hängt die Form vom Training ab. Nur Schmuck, deshalb ohne Text. */
 defineProps<{ motif: Motif }>()
 </script>
 

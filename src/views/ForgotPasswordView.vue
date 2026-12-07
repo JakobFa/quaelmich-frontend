@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { useRoute } from 'vue-router'
 
 import { ApiError, requestPasswordReset } from '../api'
+import PageHead from '../components/PageHead.vue'
 
 const route = useRoute()
 const email = ref(typeof route.query.email === 'string' ? route.query.email : '')
@@ -29,7 +30,7 @@ async function submit() {
 
 <template>
   <section class="narrow">
-    <p class="kicker">Passwort vergessen</p>
+    <PageHead title="Passwort vergessen" motif="disc" />
 
     <div v-if="sent" class="panel" role="status">
       <h2 class="panel-title">Schau in dein Postfach</h2>

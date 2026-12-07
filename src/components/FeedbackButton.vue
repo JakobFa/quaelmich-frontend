@@ -107,6 +107,8 @@ async function submit() {
   padding: 10px 14px 10px 20px;
   border: 0;
   border-radius: 999px 0 0 999px;
+  /* dunkler Rand, damit die Lasche auch auf fliederfarbenen Flächen zu sehen ist */
+  box-shadow: 0 0 0 3px var(--color-ink);
   background: var(--color-lilac);
   color: var(--color-ink);
   font-family: var(--font-display);
