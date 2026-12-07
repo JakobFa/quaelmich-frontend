@@ -40,11 +40,9 @@ summary {
   padding: 2px 8px;
   border: 1px solid var(--color-lilac);
   color: var(--color-lilac);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
   cursor: pointer;
   list-style: none;
   user-select: none;

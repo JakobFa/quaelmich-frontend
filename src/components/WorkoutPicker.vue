@@ -130,11 +130,9 @@ function pick(workout: Workout) {
 
 summary {
   padding: 8px 10px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   cursor: pointer;
 }
 
@@ -166,8 +164,8 @@ li {
 }
 
 .facts {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   color: var(--color-text-muted);
 }
 

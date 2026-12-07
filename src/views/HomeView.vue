@@ -18,7 +18,7 @@ const deleted = useRoute().query.geloescht === '1'
     </div>
 
     <div class="text">
-      <p class="kicker">// Dein Ziel. Dein Plan.</p>
+      <p class="kicker">Dein Ziel. Dein Plan.</p>
       <h2 class="headline">Sag uns, was du vorhast — wir planen, wie du da hinkommst.</h2>
       <p class="intro">
         Profil, Event und deine freien Stunden pro Woche. Daraus baut quaelmich deinen
@@ -124,6 +124,5 @@ const deleted = useRoute().query.geloescht === '1'
 
 .deleted {
   margin-bottom: 16px;
-  border-left-color: var(--color-hot);
 }
 </style>

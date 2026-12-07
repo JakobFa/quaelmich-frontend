@@ -26,7 +26,9 @@ const range = computed(() => ({ from: 0, to: trace.value.length * TRACE_SECONDS 
 /** Ziele der Abschnitte ohne Intervalle (die Intervalle zeichnen die Bänder unten, mit Urteil) */
 const stepSegments = computed(() =>
   props.steps
-    ? targetSegments(props.steps, props.accuracy, range.value.to).filter((seg) => seg.kind !== 'INTERVAL')
+    ? targetSegments(props.steps, props.accuracy, range.value.to).filter(
+        (seg) => seg.kind !== 'INTERVAL',
+      )
     : [],
 )
 
@@ -183,8 +185,8 @@ const label = computed(
       gefahren bist<template v-if="stepBands.length">
         · <span class="key key-step"></span> Einrollen, Pausen, Ausrollen</template
       >
-      · <span class="key key-trace"></span> deine {{ unit === 'W' ? 'Watt' : 'Puls' }} (30-s-Schnitt) ·
-      Minuten seit Start
+      · <span class="key key-trace"></span> deine
+      {{ unit === 'W' ? 'Watt' : 'Puls' }} (30-s-Schnitt) · Minuten seit Start
     </figcaption>
   </figure>
 </template>
@@ -208,7 +210,7 @@ svg {
 
 .grid text,
 .axis {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: 11px;
   fill: var(--color-text-muted);
 }
@@ -229,7 +231,7 @@ svg {
 }
 
 .band-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: 11px;
   font-weight: 700;
   fill: var(--color-lilac);

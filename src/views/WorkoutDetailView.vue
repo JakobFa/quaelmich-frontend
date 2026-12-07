@@ -123,8 +123,8 @@ onMounted(async () => {
 .back {
   display: inline-block;
   margin-bottom: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   color: var(--color-text-muted);
   text-decoration: none;
 }
@@ -135,11 +135,9 @@ onMounted(async () => {
 
 .type {
   margin: 8px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   color: var(--color-lilac);
 }
 
@@ -160,22 +158,23 @@ onMounted(async () => {
 
 .facts {
   display: flex;
-  gap: 32px;
+  gap: 24px;
   margin: 0 0 16px;
 }
 
+.facts div {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
 .facts dt {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: var(--color-text-muted);
 }
 
 .facts dd {
-  margin: 2px 0 0;
-  font-family: var(--font-mono);
-  font-weight: 600;
+  margin: 0;
+  font-weight: 700;
 }
 
 .profile {

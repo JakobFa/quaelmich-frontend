@@ -242,8 +242,8 @@ async function disconnect() {
           Hast du bestätigt, dass eine Fahrt dein geplantes Training war, schreibt quaelmich
           darunter, was es war, den Ablauf, geplant gegen gefahren und deine Bewertung. Hat die
           Fahrt noch den Standardtitel von Strava ("Radfahrt am Abend"), heißt sie danach wie das
-          Training. Pendel- und Zusatzfahrten bleiben unberührt, dein eigener Text und eigene
-          Titel auch.
+          Training. Pendel- und Zusatzfahrten bleiben unberührt, dein eigener Text und eigene Titel
+          auch.
           <template v-if="!status.canWriteActivities">
             Beim Einschalten fragt Strava einmal nach der Erlaubnis, Aktivitäten zu bearbeiten.
           </template>
@@ -303,8 +303,8 @@ async function disconnect() {
 .beta {
   margin-left: 6px;
   padding: 1px 6px;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
   font-style: normal;
   vertical-align: middle;
   color: var(--color-ink);
@@ -365,7 +365,7 @@ async function disconnect() {
 .suggestion table {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
 }
 
 .suggestion th,
@@ -375,9 +375,7 @@ async function disconnect() {
 }
 
 .suggestion thead th {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: 0.85rem;
   color: var(--color-text-muted);
 }
 
@@ -409,11 +407,9 @@ async function disconnect() {
 
 .powered {
   margin: 16px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
   color: #fc5200;
 }
 

@@ -34,15 +34,12 @@ onUnmounted(() => clearTimeout(timer))
   align-items: flex-start;
   padding: 18px 20px;
   background: var(--color-panel);
-  border-left: 5px solid var(--color-lilac-dim);
 }
 
 .label {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  font-size: 1rem;
 }
 
 .slow {

@@ -170,7 +170,6 @@ function formatDate(iso: string) {
   justify-content: space-between;
   gap: 4px 12px;
   padding: 8px 10px;
-  border-left: 4px solid var(--color-lilac);
   background: var(--color-ink);
 }
 
@@ -179,8 +178,8 @@ function formatDate(iso: string) {
 }
 
 .facts {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   color: var(--color-text-muted);
 }
 
@@ -201,10 +200,8 @@ function formatDate(iso: string) {
 }
 
 .field span {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   color: var(--color-text-muted);
 }
 
@@ -220,16 +217,16 @@ function formatDate(iso: string) {
   border: 0;
   background: none;
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   text-decoration: underline;
   cursor: pointer;
 }
 
 .ok {
   margin: 0 0 12px;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   color: var(--color-lilac);
 }
 

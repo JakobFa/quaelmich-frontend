@@ -553,7 +553,7 @@ onBeforeUnmount(() => {
     </div>
 
     <template v-else>
-      <p class="kicker">// {{ workout.title }}</p>
+      <p class="kicker">{{ workout.title }}</p>
 
       <div v-if="finished" class="panel done" role="status">
         <p class="done-title">Geschafft.</p>
@@ -798,8 +798,8 @@ onBeforeUnmount(() => {
 .back {
   display: inline-block;
   margin-bottom: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   color: var(--color-text-muted);
   text-decoration: none;
 }
@@ -838,11 +838,9 @@ onBeforeUnmount(() => {
   gap: 8px;
   text-align: left;
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
   color: var(--zone);
 }
 
@@ -869,21 +867,21 @@ onBeforeUnmount(() => {
 
 .unit {
   margin-left: 0.15em;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: 0.3em;
   color: var(--color-text-muted);
 }
 
 .target-sub {
   margin: 4px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   color: var(--color-text-muted);
 }
 
 .countdown {
   margin: 16px 0 8px;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: clamp(2.6rem, 12vw, 5rem);
   font-weight: 700;
   line-height: 1;
@@ -900,14 +898,8 @@ onBeforeUnmount(() => {
   text-transform: uppercase;
   color: var(--color-ink);
   background: var(--color-hot);
-  clip-path: polygon(
-    12px 0,
-    100% 0,
-    100% calc(100% - 12px),
-    calc(100% - 12px) 100%,
-    0 100%,
-    0 12px
-  );
+  /* schräg wie die Balken im Logo */
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
 }
 
 .cheer-done {
@@ -932,16 +924,14 @@ onBeforeUnmount(() => {
   margin: 0 0 12px;
   padding: 10px 12px;
   border: 2px dashed var(--color-panel-raised);
-  font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
 }
 
 .next-label {
   display: block;
   margin-bottom: 2px;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: 0.85rem;
   color: var(--color-text-muted);
 }
 
@@ -966,8 +956,8 @@ onBeforeUnmount(() => {
   display: flex;
   justify-content: space-between;
   margin: 8px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -1000,8 +990,8 @@ onBeforeUnmount(() => {
   border: 0;
   background: none;
   color: var(--color-lilac);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   text-decoration: underline;
   cursor: pointer;
 }
@@ -1010,10 +1000,6 @@ onBeforeUnmount(() => {
   margin: 12px 0 0;
   font-size: 0.8rem;
   color: var(--color-text-muted);
-}
-
-.done {
-  border-left-color: var(--color-hot);
 }
 
 .done-title {
@@ -1074,7 +1060,7 @@ onBeforeUnmount(() => {
   justify-content: center;
   gap: 20px;
   margin: 12px 0 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: 1.4rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -1102,8 +1088,8 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 8px 20px;
   margin-top: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
 }
 
 .intensity {
@@ -1135,7 +1121,7 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   gap: 4px 16px;
   margin-top: 8px !important;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 700;
 }
 

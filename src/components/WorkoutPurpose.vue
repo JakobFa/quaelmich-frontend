@@ -21,7 +21,6 @@ defineProps<{ type: WorkoutType; phase?: Phase }>()
   max-width: 60ch;
   margin: 0 0 16px;
   padding: 10px 12px;
-  border-left: 3px solid var(--color-lilac-dim);
   background: color-mix(in srgb, var(--color-panel) 60%, transparent);
   font-size: 0.9rem;
 }
@@ -32,11 +31,9 @@ defineProps<{ type: WorkoutType; phase?: Phase }>()
 }
 
 .purpose strong {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--color-lilac);
 }
 

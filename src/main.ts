@@ -10,7 +10,6 @@ import '@fontsource/barlow-condensed/800-italic.css'
 import '@fontsource/barlow-condensed/900-italic.css'
 import '@fontsource/saira-stencil-one/400.css'
 import '@fontsource/space-mono/400.css'
-import '@fontsource/space-mono/700.css'
 import './assets/main.css'
 
 // Alte Render-Adresse → eigene Domain (Pfad und Parameter bleiben erhalten)

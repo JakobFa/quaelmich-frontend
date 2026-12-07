@@ -42,10 +42,8 @@
 
 h3 {
   margin: 12px 0 4px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   color: var(--color-lilac);
 }
 

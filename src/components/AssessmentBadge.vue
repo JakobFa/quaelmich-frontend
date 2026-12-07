@@ -20,11 +20,9 @@ const extraLabels: Partial<Record<Assessment, string>> = {
 .badge {
   display: inline-block;
   padding: 1px 6px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   max-width: 100%;
 }
 

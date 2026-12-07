@@ -71,7 +71,9 @@ async function copy() {
     <p class="hint">
       Abonniere deinen Plan in Apple Kalender, Google Kalender oder Outlook. Änderungen kommen von
       selbst an – je nach App nach einigen Minuten bis zu einem Tag. Die Einheiten stehen als
-      ganztägige Einträge im Kalender. Erledigtes steht als "Erledigt", vergangene Ausfälle mit dem Grund (zum Beispiel "Krank"), so bleibt der Kalender dein Trainingstagebuch. Dein Kalender reicht ein Jahr zurück.
+      ganztägige Einträge im Kalender. Erledigtes steht als "Erledigt", vergangene Ausfälle mit dem
+      Grund (zum Beispiel "Krank"), so bleibt der Kalender dein Trainingstagebuch. Dein Kalender
+      reicht ein Jahr zurück.
     </p>
 
     <template v-if="loaded && token">
@@ -83,11 +85,13 @@ async function copy() {
         </button>
       </div>
       <p class="hint">
-        Der Link ist geheim: Wer ihn hat, sieht deinen Plan. Ist er in falsche Hände geraten, erzeuge
-        einen neuen – der alte hört dann auf zu funktionieren.
+        Der Link ist geheim: Wer ihn hat, sieht deinen Plan. Ist er in falsche Hände geraten,
+        erzeuge einen neuen – der alte hört dann auf zu funktionieren.
       </p>
       <div class="actions">
-        <button type="button" class="link" :disabled="busy" @click="renew">Neuen Link erzeugen</button>
+        <button type="button" class="link" :disabled="busy" @click="renew">
+          Neuen Link erzeugen
+        </button>
         <button type="button" class="link" :disabled="busy" @click="end">Abo beenden</button>
       </div>
     </template>
@@ -128,8 +132,8 @@ async function copy() {
   border: 0;
   background: none;
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   text-decoration: underline;
   cursor: pointer;
 }

@@ -4,7 +4,7 @@ import { hasImpressum, legal } from '../legal'
 
 <template>
   <section class="legal">
-    <p class="kicker">// Datenschutz</p>
+    <p class="kicker">Datenschutz</p>
 
     <div class="panel">
       <h2 class="panel-title">Datenschutzerklärung</h2>
@@ -61,14 +61,13 @@ import { hasImpressum, legal } from '../legal'
           in den Einstellungen ein und verbindest eine KI-App wie Claude, merkt sich quaelmich den
           Schalter und die Verbindung (Name der App, Zeitpunkt, Zugriffsrechte; die Zugangsschlüssel
           nur als Hash). Die KI liest deinen Trainingsplan, dein Profil und die Workout-Bibliothek –
-          keine gefahrenen Einheiten, keine Daten aus Strava und keine Freitexte, Schlaf und Erholung
-          nur, wenn du sie freigibst – und kann, wenn du
-          es erlaubst, Plan und Profil ändern, auch dein sportliches Ziel. Änderungen bestätigst du
-          in deiner KI-App, quaelmich führt sie dann aus. Die Verarbeitung dort richtet sich nach
-          den Bedingungen deines KI-Anbieters (bei Claude: Anthropic). Deine KI kann außerdem eine
-          kurze Einschätzung deines Trainings setzen (Stufe und ein, zwei Sätze), die quaelmich mit
-          Zeitpunkt speichert und auf der Planseite zeigt. Ausschalten des KI-Modus beendet alle
-          Verbindungen sofort.
+          keine gefahrenen Einheiten, keine Daten aus Strava und keine Freitexte, Schlaf und
+          Erholung nur, wenn du sie freigibst – und kann, wenn du es erlaubst, Plan und Profil
+          ändern, auch dein sportliches Ziel. Änderungen bestätigst du in deiner KI-App, quaelmich
+          führt sie dann aus. Die Verarbeitung dort richtet sich nach den Bedingungen deines
+          KI-Anbieters (bei Claude: Anthropic). Deine KI kann außerdem eine kurze Einschätzung
+          deines Trainings setzen (Stufe und ein, zwei Sätze), die quaelmich mit Zeitpunkt speichert
+          und auf der Planseite zeigt. Ausschalten des KI-Modus beendet alle Verbindungen sofort.
         </li>
         <li>
           <strong>Schlaf &amp; Erholung (nur wenn du es selbst einschaltest):</strong> Schaltest du
@@ -208,10 +207,8 @@ import { hasImpressum, legal } from '../legal'
 
 h3 {
   margin: 24px 0 8px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   color: var(--color-lilac);
 }
 

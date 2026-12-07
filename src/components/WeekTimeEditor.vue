@@ -218,17 +218,15 @@ function format(hours: number) {
 <style scoped>
 .span {
   margin: 2px 0 10px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   color: var(--color-text-muted);
 }
 
 .title {
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
   color: var(--color-lilac);
 }
 
@@ -264,7 +262,7 @@ function format(hours: number) {
 
 .days label {
   display: grid;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
 }
 
 .label {
@@ -301,8 +299,8 @@ function format(hours: number) {
   border: 0;
   background: none;
   color: var(--color-lilac);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   text-decoration: underline;
   cursor: pointer;
 }

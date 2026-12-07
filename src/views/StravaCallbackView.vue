@@ -46,7 +46,7 @@ onMounted(async () => {
 
 <template>
   <section>
-    <p class="kicker">// Strava</p>
+    <p class="kicker">Strava</p>
     <LoadingNotice v-if="!errorMessage" label="Verbinde mit Strava …" />
     <div v-else class="panel" role="alert">
       <p class="error">{{ errorMessage }}</p>

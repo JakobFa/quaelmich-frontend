@@ -87,8 +87,8 @@ function formatTarget(low: number, high: number | null) {
       Richtwert: quaelmich sucht die Intervalle selbst in deiner Fahrt und vergleicht den Schnitt
       mit dem Ziel (±5 % gilt als getroffen).
       <template v-if="whole">
-        Bei der ganzen Einheit zählen Einrollen und Grundlage mit ±12 %, in Pausen und beim Ausrollen
-        ist lockerer immer richtig.
+        Bei der ganzen Einheit zählen Einrollen und Grundlage mit ±12 %, in Pausen und beim
+        Ausrollen ist lockerer immer richtig.
       </template>
     </p>
   </div>
@@ -97,8 +97,8 @@ function formatTarget(low: number, high: number | null) {
 <style scoped>
 .loading {
   margin: 16px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   color: var(--color-text-muted);
 }
 
@@ -134,16 +134,14 @@ function formatTarget(low: number, high: number | null) {
 }
 
 .percent {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-size: 0.4em;
 }
 
 .title {
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 .summary {
@@ -173,8 +171,8 @@ function formatTarget(low: number, high: number | null) {
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
 }
 
 .blocks li {

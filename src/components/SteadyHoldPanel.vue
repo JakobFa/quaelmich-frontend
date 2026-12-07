@@ -70,8 +70,8 @@ const toneClass = computed(() => {
 <style scoped>
 .loading {
   margin: 16px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   color: var(--color-text-muted);
 }
 
@@ -83,10 +83,8 @@ const toneClass = computed(() => {
 
 .title {
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 .title.good {
@@ -103,8 +101,8 @@ const toneClass = computed(() => {
 
 .summary {
   margin: 4px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   color: var(--color-text-muted);
 }
 
@@ -138,8 +136,8 @@ const toneClass = computed(() => {
   flex-wrap: wrap;
   gap: 4px 14px;
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
   color: var(--color-text-muted);
 }
 

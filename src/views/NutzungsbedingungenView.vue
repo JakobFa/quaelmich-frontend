@@ -4,7 +4,7 @@ import { hasImpressum, legal } from '../legal'
 
 <template>
   <section class="legal">
-    <p class="kicker">// Nutzungsbedingungen</p>
+    <p class="kicker">Nutzungsbedingungen</p>
 
     <div class="panel">
       <h2 class="panel-title">Nutzungsbedingungen</h2>
@@ -27,8 +27,8 @@ import { hasImpressum, legal } from '../legal'
       <h3>3. Dein Konto</h3>
       <p>
         Du bist für dein Passwort verantwortlich und gibst richtige Angaben an. Du kannst dein Konto
-        jederzeit in den Einstellungen unter „Konto &amp; Daten“ löschen. Wie wir mit deinen Daten umgehen,
-        steht in der <RouterLink to="/datenschutz">Datenschutzerklärung</RouterLink>.
+        jederzeit in den Einstellungen unter „Konto &amp; Daten“ löschen. Wie wir mit deinen Daten
+        umgehen, steht in der <RouterLink to="/datenschutz">Datenschutzerklärung</RouterLink>.
       </p>
 
       <h3>4. Dienste von Dritten</h3>
@@ -38,19 +38,19 @@ import { hasImpressum, legal } from '../legal'
         quaelmich. Für sie gelten die Bedingungen ihrer Anbieter.
       </p>
       <p>
-        Die Anbieter dieser Dienste geben keine Gewährleistung, auch nicht stillschweigend: weder für
-        die Handelsüblichkeit, die Eignung für einen bestimmten Zweck noch für die Freiheit von Rechten
-        Dritter. Sie haften nicht für besondere, zufällige, Folge-, mittelbare oder Strafschäden, die
-        im Zusammenhang mit quaelmich entstehen.
+        Die Anbieter dieser Dienste geben keine Gewährleistung, auch nicht stillschweigend: weder
+        für die Handelsüblichkeit, die Eignung für einen bestimmten Zweck noch für die Freiheit von
+        Rechten Dritter. Sie haften nicht für besondere, zufällige, Folge-, mittelbare oder
+        Strafschäden, die im Zusammenhang mit quaelmich entstehen.
       </p>
 
       <h3>5. Haftung</h3>
       <p>
         Für Vorsatz und grobe Fahrlässigkeit sowie bei Verletzung von Leben, Körper und Gesundheit
         haftet der Betreiber nach dem Gesetz. Bei leichter Fahrlässigkeit haftet er nur, wenn eine
-        wesentliche Vertragspflicht verletzt wird, und nur für den vorhersehbaren, typischen Schaden.
-        Eine weitergehende Haftung ist ausgeschlossen. Das gilt, soweit das Gesetz nichts anderes
-        zwingend vorschreibt.
+        wesentliche Vertragspflicht verletzt wird, und nur für den vorhersehbaren, typischen
+        Schaden. Eine weitergehende Haftung ist ausgeschlossen. Das gilt, soweit das Gesetz nichts
+        anderes zwingend vorschreibt.
       </p>
 
       <h3>6. Änderungen und Kontakt</h3>
@@ -78,10 +78,8 @@ import { hasImpressum, legal } from '../legal'
 
 h3 {
   margin: 24px 0 8px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   color: var(--color-lilac);
 }
 

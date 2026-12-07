@@ -145,7 +145,6 @@ function back() {
 <template>
   <section>
     <p class="kicker">
-      //
       {{
         singleSection
           ? SECTIONS[sectionKey!]!.title
@@ -457,10 +456,8 @@ function back() {
   margin: 12px 0 20px;
   padding: 0;
   list-style: none;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
 }
 
 .stepper li {
@@ -508,15 +505,15 @@ function back() {
 }
 
 .weekday small {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   color: var(--color-text-muted);
 }
 
 .error {
   margin: 16px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
   color: var(--color-hot);
 }
 
@@ -557,8 +554,8 @@ function back() {
 }
 
 .own-zones summary {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
   color: var(--color-lilac);
   cursor: pointer;
 }
@@ -569,8 +566,8 @@ function back() {
 }
 
 .zone-inputs small {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   color: var(--color-text-muted);
 }
 

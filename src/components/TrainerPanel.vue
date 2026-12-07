@@ -110,8 +110,8 @@ const busy = (status: DeviceStatus) => status === 'connecting' || status === 're
   margin-top: 16px;
   padding: 12px;
   border: 2px dashed var(--color-panel-raised);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
 }
 
 .device {

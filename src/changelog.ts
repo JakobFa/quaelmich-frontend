@@ -20,8 +20,13 @@ export type Release = {
 export const changelog: Release[] = [
   {
     date: '2026-12-07',
-    version: '0.9.77',
+    version: '0.9.78',
     changes: [
+      {
+        kind: 'Besser',
+        title: 'Aufgeräumter und eigener',
+        text: 'Gleicher Aufbau, gleiche Farben, aber weniger Kästen und besser lesbare Schrift. Dazu kleine Details von der Straße: Heute erkennst du an den zwei Balken aus dem Logo, am Ruhetag ist die Schranke unten, und erledigte Einheiten bekommen einen Aufkleber.',
+      },
       {
         kind: 'Besser',
         title: 'Knöpfe geben Rückmeldung',
