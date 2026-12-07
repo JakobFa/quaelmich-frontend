@@ -57,7 +57,7 @@ function logout() {
             : 'quaelmich ist noch in der Beta – Tippen: Was ist neu?'
         "
       >
-        {{ isStaging ? 'Test' : 'Beta' }}
+        <span class="mark hot">{{ isStaging ? 'Test' : 'Beta' }}</span>
         <small class="version">{{ version }} · {{ builtAt }}</small>
       </RouterLink>
     </div>
@@ -131,32 +131,16 @@ function logout() {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  padding: 1px 8px;
-  border: 2px solid var(--color-hot);
-  color: var(--color-hot);
-  font-family: var(--font-heading);
-  font-size: 0.8rem;
   text-decoration: none;
-  rotate: -1.5deg;
 }
 
-.beta:hover {
-  background: var(--color-plum);
+.beta:hover .version {
+  color: var(--color-text);
 }
 
 /* Test-Seite: gelb-schwarz wie eine Baustelle, damit man es nie mit der echten App verwechselt */
-.beta.staging {
-  border-color: #141615;
+.beta.staging .mark {
   background: #f4c430;
-  color: #141615;
-}
-
-.beta.staging:hover {
-  background: #ffd75a;
-}
-
-.beta.staging .version {
-  color: #141615;
 }
 
 .staging-banner {

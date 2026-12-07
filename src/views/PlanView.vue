@@ -592,20 +592,20 @@ onMounted(async () => {
           >
             <div class="session-main">
               <span class="type">
-                <span v-if="planned.completed" class="done-badge">
+                <span v-if="planned.completed" class="mark">
                   ✓ erledigt<template v-if="planned.rating"> · {{ planned.rating }}/10</template>
                 </span>
-                <span v-else-if="planned.skipReason === 'PAUSE'" class="skip-badge">Pause</span>
-                <span v-else-if="planned.skipReason" class="skip-badge">
+                <span v-else-if="planned.skipReason === 'PAUSE'" class="mark quiet">Pause</span>
+                <span v-else-if="planned.skipReason" class="mark quiet">
                   ✗ nicht gefahren · {{ skipReasonLabels[planned.skipReason] }}
                 </span>
-                <span v-else-if="needsFeedback(planned, today)" class="open-badge">
+                <span v-else-if="needsFeedback(planned, today)" class="mark hot">
                   ? Rückmeldung fehlt
                 </span>
                 {{ workoutTypeLabels[planned.workout.type] }}
                 <span
                   v-if="planned.aiDecided"
-                  class="ai-mark"
+                  class="mark plum"
                   title="Von deiner KI geplant"
                   aria-label="Von deiner KI geplant"
                   data-test="ai-mark"
@@ -977,23 +977,6 @@ onMounted(async () => {
   outline-offset: 4px;
 }
 
-.skip-badge,
-.open-badge {
-  margin-right: 6px;
-  padding: 1px 6px;
-  font-weight: 700;
-}
-
-.skip-badge {
-  background: var(--color-panel-raised);
-  color: var(--color-text);
-}
-
-.open-badge {
-  background: var(--color-hot);
-  color: var(--color-ink);
-}
-
 .rest {
   display: flex;
   align-items: center;
@@ -1054,7 +1037,7 @@ onMounted(async () => {
   font-weight: 600;
 }
 
-.session-duration span {
+.session-duration span:where(:not(.mark)) {
   font-size: 0.85rem;
   color: var(--color-text-muted);
 }
@@ -1097,17 +1080,6 @@ onMounted(async () => {
   justify-content: flex-end;
 }
 
-.ai-mark {
-  margin-left: 6px;
-  padding: 0 5px;
-  border: 1px solid var(--color-lilac);
-  color: var(--color-lilac);
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-weight: 700;
-  vertical-align: 1px;
-}
-
 .adjusted {
   margin: -4px 0 8px;
   font-family: var(--font-display);
@@ -1125,18 +1097,12 @@ onMounted(async () => {
 }
 
 /* Erledigt: wie ein schnell aufgeklebter Aufkleber */
-.done-badge {
-  display: inline-block;
-  margin: 0 8px 4px 0;
-  padding: 1px 7px;
-  font-style: italic;
-  font-weight: 800;
-  color: var(--color-ink);
-  background: var(--color-lilac);
-  rotate: -2.5deg;
-}
 
 .type {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
   font-family: var(--font-display);
   font-size: 0.85rem;
   font-weight: 600;

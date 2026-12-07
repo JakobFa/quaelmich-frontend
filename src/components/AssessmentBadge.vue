@@ -11,39 +11,30 @@ const extraLabels: Partial<Record<Assessment, string>> = {
 </script>
 
 <template>
-  <span class="badge" :class="assessment.toLowerCase()">{{
+  <span class="mark badge" :class="assessment.toLowerCase()">{{
     (extra && extraLabels[assessment]) || assessmentLabels[assessment]
   }}</span>
 </template>
 
 <style scoped>
 .badge {
-  display: inline-block;
-  padding: 1px 6px;
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  font-weight: 600;
   max-width: 100%;
 }
 
 .badge.as_planned {
-  color: var(--color-ink);
   background: #7ee08a;
 }
 
 .badge.harder {
-  color: var(--color-ink);
   background: var(--color-hot);
 }
 
 .badge.much_harder {
-  color: var(--color-text);
-  background: var(--color-hot);
-  box-shadow: 3px 3px 0 var(--color-lilac);
+  background: #ff7a90;
 }
 
 .badge.easier {
-  color: var(--color-text-muted);
-  border: 1px dashed var(--color-text-muted);
+  color: var(--color-text);
+  background: var(--color-panel-raised);
 }
 </style>

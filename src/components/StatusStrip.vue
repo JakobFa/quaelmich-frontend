@@ -174,8 +174,9 @@ summary:focus-visible {
 /* Auffälliges dunkel hinterlegt: Gelb und Rot wären auf Pink nicht lesbar */
 .item .warn,
 .item .bad {
-  padding: 0 6px 1px;
+  padding: 0 0.75em 1px;
   background: var(--color-ink);
+  clip-path: var(--slant);
 }
 
 .item .warn {
