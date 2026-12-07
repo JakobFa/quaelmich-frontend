@@ -91,17 +91,34 @@ export async function login(email: string, password: string) {
   startSession(result.token, result.email)
 }
 
-export async function register(email: string, password: string, inviteCode = '') {
-  const result = await request<AuthResponse>('/auth/register', {
+/** Ergebnis 'confirm': Das Konto entsteht erst mit dem Link aus der Mail (offene Registrierung) */
+export async function register(
+  email: string,
+  password: string,
+  inviteCode = '',
+): Promise<'done' | 'confirm'> {
+  const response = await send('/auth/register', {
     method: 'POST',
     body: JSON.stringify({ email, password, inviteCode }),
+  })
+  if (response.status === 202) return 'confirm'
+  const result = (await response.json()) as AuthResponse
+  startSession(result.token, result.email)
+  return 'done'
+}
+
+/** Registrierung mit dem Link aus der Mail abschließen (400 Link ungültig, 409 Konto gibt es, 403 alle Plätze vergeben) */
+export async function confirmRegistration(token: string) {
+  const result = await request<AuthResponse>('/auth/register/confirm', {
+    method: 'POST',
+    body: JSON.stringify({ token }),
   })
   startSession(result.token, result.email)
 }
 
-/** Braucht die Registrierung gerade einen Einladungscode? */
+/** Braucht die Registrierung gerade einen Einladungscode? full: offen, aber alle Plätze sind vergeben */
 export function getRegistrationInfo() {
-  return request<{ inviteRequired: boolean }>('/auth/registration')
+  return request<{ inviteRequired: boolean; full?: boolean }>('/auth/registration')
 }
 
 /** "Passwort vergessen": verschickt einen Link, falls es das Konto gibt (Antwort ist immer gleich) */
@@ -673,6 +690,8 @@ export type StravaStatus = {
   writeDescriptions?: boolean
   /** im Player aufgezeichnete Fahrten nach dem Training automatisch hochladen */
   uploadRides?: boolean
+  /** alle Strava-Plätze sind belegt, gerade kann sich niemand neu verbinden */
+  full?: boolean
 }
 
 export function getStravaStatus() {

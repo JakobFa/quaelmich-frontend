@@ -5,6 +5,10 @@
 const STATE_KEY = 'quaelmich.strava.state'
 const PURPOSE_KEY = 'quaelmich.strava.purpose'
 
+/** Strava lässt nur eine begrenzte Zahl von Personen pro App zu */
+export const STRAVA_FULL =
+  'Das Strava-Limit ist erreicht: Alle Plätze sind belegt. Du kannst stattdessen intervals.icu verbinden oder ohne Verbindung trainieren.'
+
 /**
  * activity:read_all, damit auch private Fahrten (z. B. Pendeln) ankommen;
  * profile:read_all für FTP, Gewicht und Pulszonen

@@ -37,6 +37,16 @@ describe('StravaConnection', () => {
     expect(wrapper.text()).toContain('Powered by Strava')
   })
 
+  it('sagt, wenn alle Strava-Plätze belegt sind, und bietet dann kein Verbinden an', async () => {
+    backend({ ...base, available: true, connected: false, full: true })
+    const wrapper = mount(StravaConnection)
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Das Strava-Limit ist erreicht')
+    expect(wrapper.text()).toContain('intervals.icu')
+    expect(wrapper.find('.strava-button').exists()).toBe(false)
+  })
+
   it('zeigt, mit wem verbunden ist', async () => {
     backend({ ...base, available: true, connected: true, athleteName: 'Jakob' })
     const wrapper = mount(StravaConnection)
@@ -186,13 +196,13 @@ describe('StravaConnection', () => {
     expect(url).toContain('/me/strava/uploads')
     expect(init?.method).toBe('PUT')
     expect(init?.body).toBe('{"enabled":true}')
-    expect((wrapper.findAll('.describe-toggle input')[1]!.element as HTMLInputElement).checked).toBe(
-      true,
-    )
+    expect(
+      (wrapper.findAll('.describe-toggle input')[1]!.element as HTMLInputElement).checked,
+    ).toBe(true)
     // die Beschreibung bleibt aus
-    expect((wrapper.findAll('.describe-toggle input')[0]!.element as HTMLInputElement).checked).toBe(
-      false,
-    )
+    expect(
+      (wrapper.findAll('.describe-toggle input')[0]!.element as HTMLInputElement).checked,
+    ).toBe(false)
   })
 
   it('fragt für den Upload die Schreib-Erlaubnis bei Strava an und merkt sich den Zweck', async () => {
