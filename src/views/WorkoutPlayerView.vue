@@ -891,14 +891,13 @@ onBeforeUnmount(() => {
 .cheer {
   min-height: 2.8em;
   margin: 0 0 12px;
-  padding: 8px 12px;
+  padding: 8px 32px 8px 12px;
   font-family: var(--font-heading);
   font-size: clamp(1.05rem, 4vw, 1.5rem);
   line-height: 1.25;
   color: var(--color-ink);
   background: var(--color-hot);
-  /* schräg wie die Balken im Logo */
-  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  border-radius: var(--half-round);
 }
 
 .cheer-done {
