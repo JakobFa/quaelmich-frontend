@@ -20,7 +20,7 @@ export type Release = {
 export const changelog: Release[] = [
   {
     date: '2026-12-07',
-    version: '0.9.86',
+    version: '0.9.87',
     changes: [
       {
         kind: 'Neu',
@@ -30,7 +30,7 @@ export const changelog: Release[] = [
       {
         kind: 'Besser',
         title: 'Aufgeräumter und eigener',
-        text: 'Gleiche Farben, aber weniger Kästen und besser lesbare Schrift. Knöpfe und Hinweise wie „erledigt“, „Beta“ oder „KI“ sind jetzt halbrund statt eckig. Dazu kleine Details von der Straße: Heute erkennst du an den zwei schrägen Balken aus dem Logo und am Ruhetag ist die Schranke unten.',
+        text: 'Startseite, Workouts, Profil und Einstellungen sehen jetzt auch aus wie ein Plakat. Die Trainingszonen haben jetzt überall unsere Farben: Violett und Flieder für lockeres Fahren bis Tempo, Orange ab der Schwelle, Weiß für Sprints. Dazu weniger Kästen und besser lesbare Schrift. Knöpfe und Hinweise wie „erledigt“, „Beta“ oder „KI“ sind jetzt halbrund statt eckig. Dazu kleine Details von der Straße: Heute erkennst du an den zwei schrägen Balken aus dem Logo und am Ruhetag ist die Schranke unten.',
       },
       {
         kind: 'Besser',

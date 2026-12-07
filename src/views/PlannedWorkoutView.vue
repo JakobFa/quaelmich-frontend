@@ -857,7 +857,7 @@ function formatDate(iso: string) {
   gap: 8px 12px;
   margin-top: 16px;
   padding-top: 12px;
-  border-top: 2px dashed var(--color-panel-raised);
+  border-top: 2px solid var(--color-panel-raised);
 }
 
 .confirm p {
@@ -911,7 +911,8 @@ function formatDate(iso: string) {
   justify-content: space-between;
   gap: 8px 16px;
   padding: 8px 10px;
-  border: 2px dashed var(--color-hot);
+  border-left: 6px solid var(--color-hot);
+  background: var(--color-ink);
   font-family: var(--font-display);
   font-weight: 600;
 }
@@ -1009,7 +1010,7 @@ function formatDate(iso: string) {
 .skip {
   margin-top: 20px;
   padding-top: 12px;
-  border-top: 2px dashed var(--color-panel-raised);
+  border-top: 2px solid var(--color-panel-raised);
 }
 
 .skip-reasons {

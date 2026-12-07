@@ -13,12 +13,10 @@ const totalSeconds = computed(() => props.steps.reduce((sum, s) => sum + s.durat
 
 function barStyle(step: WorkoutStep) {
   const top = (percent: number) => 100 - (Math.min(percent, MAX_PERCENT) / MAX_PERCENT) * 100
-  const from = powerZoneFor(step.powerStartPercent).color
-  const to = powerZoneFor(step.powerEndPercent).color
   return {
     flexGrow: step.durationSeconds,
-    // Rampen laufen farblich von der Start- in die Zielzone
-    background: from === to ? from : `linear-gradient(to right, ${from}, ${to})`,
+    // einfarbig, flach wie gedruckt; Rampen in der Farbe der Zielzone
+    background: powerZoneFor(step.powerEndPercent).color,
     // Trapez-Form, damit Rampen (Aufwärmen, Ausfahren) schräg aussehen
     clipPath: `polygon(0 100%, 0 ${top(step.powerStartPercent)}%, 100% ${top(step.powerEndPercent)}%, 100% 100%)`,
   }
@@ -42,7 +40,6 @@ function barStyle(step: WorkoutStep) {
 .profile {
   display: flex;
   align-items: stretch;
-  gap: 1px;
   height: 56px;
   padding: 0 0 2px;
   background: linear-gradient(var(--color-ink), var(--color-ink)) bottom / 100% 2px no-repeat;
@@ -51,6 +48,11 @@ function barStyle(step: WorkoutStep) {
 .bar {
   flex-basis: 0;
   min-width: 2px;
+}
+
+/* gleichfarbige Abschnitte ohne feine Naht */
+.bar:not(:last-child) {
+  margin-right: -1px;
 }
 
 .empty {

@@ -97,7 +97,7 @@ async function remove() {
 .danger {
   margin-top: 20px;
   padding-top: 12px;
-  border-top: 2px dashed var(--color-panel-raised);
+  border-top: 2px solid var(--color-panel-raised);
 }
 
 .warning {

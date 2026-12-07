@@ -592,7 +592,7 @@ onMounted(async () => {
           >
             <div class="session-main">
               <span class="type">
-                <span v-if="planned.completed" class="mark">
+                <span v-if="planned.completed" class="mark plum">
                   ✓ erledigt<template v-if="planned.rating"> · {{ planned.rating }}/10</template>
                 </span>
                 <span v-else-if="planned.skipReason === 'PAUSE'" class="mark quiet">Pause</span>
@@ -605,7 +605,6 @@ onMounted(async () => {
                 {{ workoutTypeLabels[planned.workout.type] }}
                 <span
                   v-if="planned.aiDecided"
-                  class="mark plum"
                   title="Von deiner KI geplant"
                   aria-label="Von deiner KI geplant"
                   data-test="ai-mark"
@@ -731,7 +730,7 @@ onMounted(async () => {
   border: 0;
   background: none;
   color: var(--color-lilac);
-  font-size: 2rem;
+  font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -917,12 +916,12 @@ onMounted(async () => {
 
 .show-past {
   display: block;
-  width: 100%;
-  margin: 0 0 8px;
-  padding: 8px 12px;
-  border: 2px dashed var(--color-panel-raised);
-  background: none;
-  color: var(--color-text-muted);
+  margin: 0 0 12px;
+  padding: 8px 18px 8px 12px;
+  border: 0;
+  border-radius: var(--half-round);
+  background: var(--color-panel-raised);
+  color: var(--color-text);
   font-family: var(--font-display);
   font-size: 0.95rem;
   text-align: left;
@@ -930,8 +929,7 @@ onMounted(async () => {
 }
 
 .show-past:hover {
-  border-color: var(--color-lilac);
-  color: var(--color-lilac);
+  background: var(--color-plum-light);
 }
 
 .plan-links {
@@ -973,8 +971,10 @@ onMounted(async () => {
 }
 
 .session.open {
-  outline: 2px dashed var(--color-hot);
-  outline-offset: 4px;
+  /* orange Kante mit etwas Abstand */
+  box-shadow:
+    -6px 0 0 var(--color-ink),
+    -10px 0 0 var(--color-hot);
 }
 
 .rest {
@@ -1033,7 +1033,7 @@ onMounted(async () => {
 .session-duration .actual {
   display: block;
   margin-top: 2px;
-  color: var(--color-hot);
+  color: var(--color-lilac);
   font-weight: 600;
 }
 
@@ -1054,7 +1054,8 @@ onMounted(async () => {
   gap: 4px 12px;
   margin-top: 8px;
   padding: 8px 10px;
-  border: 2px dashed var(--color-hot);
+  border-left: 6px solid var(--color-hot);
+  background: var(--color-panel);
 }
 
 .extra .type {

@@ -150,7 +150,7 @@ li {
   align-items: center;
   gap: 6px 12px;
   padding-top: 6px;
-  border-top: 1px dashed var(--color-panel-raised);
+  border-top: 1px solid var(--color-panel-raised);
 }
 
 .info {

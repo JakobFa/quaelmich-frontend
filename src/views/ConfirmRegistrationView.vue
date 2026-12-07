@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { ApiError, confirmRegistration } from '../api'
+import PageHead from '../components/PageHead.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -35,7 +36,7 @@ async function confirm() {
 
 <template>
   <section class="narrow">
-    <p class="kicker">Konto erstellen</p>
+    <PageHead title="Konto erstellen" motif="disc" />
 
     <div v-if="problem === 'exists'" class="panel" role="alert">
       <h2 class="panel-title">Konto gibt es schon</h2>

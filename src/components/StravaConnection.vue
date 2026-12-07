@@ -343,7 +343,6 @@ async function disconnect() {
 .describe-toggle input {
   width: 18px;
   height: 18px;
-  accent-color: #fc5200;
 }
 
 .describe .hint.small {
@@ -353,7 +352,8 @@ async function disconnect() {
 .suggestion {
   margin: 12px 0 16px;
   padding: 12px;
-  border: 2px dashed #fc5200;
+  border-left: 6px solid #fc5200;
+  background: var(--color-panel);
 }
 
 .suggestion p {

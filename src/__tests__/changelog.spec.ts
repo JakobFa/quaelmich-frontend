@@ -25,7 +25,7 @@ describe('Neuigkeiten', () => {
   it('zeigt Datum, Version und Änderungen auf der Seite', () => {
     const wrapper = mount(NewsView)
     const first = changelog[0]!
-    expect(wrapper.text()).toContain('Was ist neu in quaelmich?')
+    expect(wrapper.text()).toContain('Neuigkeiten')
     expect(wrapper.text()).toContain('3. November 2026')
     expect(wrapper.text()).toContain(`v${first.version}`)
     expect(wrapper.text()).toContain(first.changes[0]!.title)

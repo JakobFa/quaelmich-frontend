@@ -1,3 +1,14 @@
+/* Eigene Zeichen für Haken, Pfeile und KI, damit sie auf jedem Gerät gleich aussehen (tools/symbole.py) */
+@font-face {
+  font-family: 'Quaelmich Symbole';
+  src: url('./symbole.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: block;
+  unicode-range:
+    U+2039, U+203A, U+2190, U+2191, U+2192, U+2193, U+21BA, U+21BB, U+21C4, U+25A0, U+25B2, U+25B8,
+    U+25BC, U+25BE, U+270E, U+2713, U+2717, U+2726, U+FF0B;
+}
+
 :root {
   --color-ink: #141615;
   --color-panel: #1f2422;
@@ -20,8 +31,8 @@
   --color-text-muted: #98a29e;
 
   /* Tour-Plakat: fette Plakatschrift für Überschriften, schmale Schrift für Texte und Zahlen */
-  --font-heading: 'Bowlby One', 'Sofia Sans Condensed', system-ui, sans-serif;
-  --font-display: 'Sofia Sans Condensed', system-ui, sans-serif;
+  --font-heading: 'Quaelmich Symbole', 'Bowlby One', 'Sofia Sans Condensed', system-ui, sans-serif;
+  --font-display: 'Quaelmich Symbole', 'Sofia Sans Condensed', system-ui, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, monospace;
 
   /* Die zwei schrägen Balken aus dem Logo (ä-Punkte) */
@@ -68,6 +79,10 @@ body {
 
 /* Gedrückt: sofort sichtbar, auch auf dem Handy, wo es kein Hover gibt.
    scale statt transform, damit Knöpfe mit eigener Verschiebung an ihrem Platz bleiben */
+button {
+  font-family: inherit;
+}
+
 button,
 .button {
   transition:
@@ -311,5 +326,72 @@ input[type='range'] {
 }
 
 .choice input {
-  accent-color: var(--color-lilac);
+  flex: none;
+}
+
+/* Auswahl: runder Punkt, Häkchen auf halbrunder Fläche wie die Knöpfe */
+input[type='radio'],
+input[type='checkbox'] {
+  flex: none;
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid var(--color-lilac-dim);
+  border-radius: 50%;
+  background: var(--color-ink);
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+input[type='checkbox'] {
+  border-radius: 0 50% 50% 0;
+}
+
+input[type='radio']::before,
+input[type='checkbox']::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+}
+
+input[type='radio']:checked {
+  border-color: var(--color-hot);
+}
+
+input[type='radio']:checked::before {
+  border-radius: 50%;
+  background: var(--color-hot);
+}
+
+input[type='checkbox']:checked {
+  border-color: var(--color-hot);
+  background: var(--color-hot);
+}
+
+input[type='checkbox']:checked::before {
+  background: var(--color-ink);
+  clip-path: polygon(0 52%, 18% 34%, 38% 54%, 80% 8%, 100% 26%, 39% 92%);
+}
+
+input[type='radio']:focus-visible,
+input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--color-lilac);
+  outline-offset: 2px;
+}
+
+input[type='radio']:disabled,
+input[type='checkbox']:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Kontrastmodus des Systems: dort das Original, weil eigene Flächen wegfallen */
+@media (forced-colors: active) {
+  input[type='radio'],
+  input[type='checkbox'] {
+    appearance: auto;
+  }
 }

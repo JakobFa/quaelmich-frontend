@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 
 import { ApiError, confirmPasswordReset } from '../api'
+import PageHead from '../components/PageHead.vue'
 
 const route = useRoute()
 const token = computed(() => (typeof route.query.token === 'string' ? route.query.token : ''))
@@ -45,7 +46,7 @@ async function submit() {
 
 <template>
   <section class="narrow">
-    <p class="kicker">Neues Passwort</p>
+    <PageHead title="Neues Passwort" motif="disc" />
 
     <div v-if="done" class="panel" role="status">
       <h2 class="panel-title">Geschafft</h2>

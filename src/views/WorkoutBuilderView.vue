@@ -16,6 +16,7 @@ import {
   type WorkoutStep,
   type WorkoutType,
 } from '../types/workout'
+import PageHead from '../components/PageHead.vue'
 
 /** Eigenes Workout bauen (/workouts/neu) oder ändern (/workouts/:id/bearbeiten) */
 const route = useRoute()
@@ -219,7 +220,10 @@ async function remove() {
 <template>
   <section>
     <RouterLink to="/workouts" class="back">← Zurück zur Bibliothek</RouterLink>
-    <p class="kicker">{{ editId === null ? 'Eigenes Workout bauen' : 'Workout bearbeiten' }}</p>
+    <PageHead
+      :title="editId === null ? 'Eigenes Workout bauen' : 'Workout bearbeiten'"
+      motif="halves"
+    />
 
     <LoadingNotice v-if="loading" label="Lädt das Workout …" />
 

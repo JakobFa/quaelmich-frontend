@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { ApiError, getRegistrationInfo, login, NO_RESPONSE, register } from '../api'
+import PageHead from '../components/PageHead.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -120,7 +121,7 @@ async function submit() {
 
 <template>
   <section class="login">
-    <p class="kicker">{{ isRegister ? 'Konto erstellen' : 'Anmelden' }}</p>
+    <PageHead :title="isRegister ? 'Konto erstellen' : 'Anmelden'" motif="disc" />
 
     <div v-if="mailSentTo" class="panel" role="status">
       <h2 class="panel-title">Schau in dein Postfach</h2>

@@ -21,20 +21,14 @@ const extraLabels: Partial<Record<Assessment, string>> = {
   max-width: 100%;
 }
 
-.badge.as_planned {
-  background: #7ee08a;
-}
-
-.badge.harder {
-  background: var(--color-hot);
-}
-
-.badge.much_harder {
-  background: #ff7a90;
-}
-
+/* Orange nur, wenn es deutlich härter war; die Dreiecke sagen es auch ohne Farbe */
+.badge.as_planned,
 .badge.easier {
   color: var(--color-text);
   background: var(--color-panel-raised);
+}
+
+.badge.much_harder {
+  background: var(--color-hot);
 }
 </style>

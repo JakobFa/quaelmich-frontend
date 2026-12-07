@@ -656,7 +656,9 @@ onBeforeUnmount(() => {
           <p class="step-label">
             <span>
               {{ current ? kindLabels[current.kind] : '' }}
-              <span class="zone-name">Z{{ zone.zone }} {{ zone.name }}</span>
+              <span class="zone-name" :class="{ easy: zone.zone === 1 }"
+                >Z{{ zone.zone }} {{ zone.name }}</span
+              >
             </span>
             <span class="step-count">{{ position.index + 1 }} / {{ steps.length }}</span>
           </p>
@@ -841,16 +843,21 @@ onBeforeUnmount(() => {
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 600;
-  color: var(--zone);
 }
 
 .zone-name {
   display: inline-block;
   margin-left: 6px;
   white-space: nowrap;
-  padding: 1px 6px;
+  padding: 1px 12px 1px 6px;
+  border-radius: var(--half-round);
   background: var(--zone);
   color: var(--color-ink);
+}
+
+/* Zone 1 ist dunkel: helle Schrift */
+.zone-name.easy {
+  color: var(--color-text);
 }
 
 .step-count {
@@ -920,7 +927,7 @@ onBeforeUnmount(() => {
 .next {
   margin: 0 0 12px;
   padding: 10px 12px;
-  border: 2px dashed var(--color-panel-raised);
+  background: var(--color-panel);
   font-family: var(--font-display);
   font-size: 1rem;
 }

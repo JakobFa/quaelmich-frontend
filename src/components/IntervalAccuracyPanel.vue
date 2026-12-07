@@ -105,7 +105,7 @@ function formatTarget(low: number, high: number | null) {
 .accuracy {
   margin-top: 16px;
   padding-top: 12px;
-  border-top: 2px dashed var(--color-panel-raised);
+  border-top: 2px solid var(--color-panel-raised);
 }
 
 .head {

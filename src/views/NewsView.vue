@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { changelog } from '../changelog'
+import PageHead from '../components/PageHead.vue'
 
 const dateFormat = new Intl.DateTimeFormat('de-DE', {
   day: 'numeric',
@@ -15,12 +16,10 @@ function formatDate(iso: string): string {
 
 <template>
   <section class="news">
-    <p class="kicker">Neuigkeiten</p>
-    <h2 class="heading">Was ist neu in quaelmich?</h2>
-    <p class="intro">
+    <PageHead title="Neuigkeiten" motif="halves">
       Das hat sich zuletzt getan. Ideen oder Fehler? Der Feedback-Knopf unten rechts erreicht mich
       direkt.
-    </p>
+    </PageHead>
 
     <article v-for="release in changelog" :key="release.date" class="release">
       <h3 class="date">
@@ -47,21 +46,15 @@ function formatDate(iso: string): string {
   max-width: 680px;
 }
 
-.heading {
-  margin: 0.2rem 0 0.4rem;
-  font-family: var(--font-heading);
-  font-weight: 400;
-}
-
-.intro {
-  margin: 0 0 1.4rem;
-  color: var(--color-text-muted);
-}
-
 .release {
-  margin-bottom: 1.6rem;
-  padding: 1rem 1.1rem;
-  background: var(--color-panel);
+  margin-bottom: 2rem;
+  padding-top: 0.8rem;
+  border-top: 3px solid var(--color-text);
+}
+
+.page-head + .release {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .date {
@@ -69,14 +62,14 @@ function formatDate(iso: string): string {
   align-items: baseline;
   gap: 0.7rem;
   margin: 0 0 0.6rem;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--color-lilac);
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 400;
 }
 
 .version {
-  font-size: 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
   color: var(--color-text-muted);
 }
 

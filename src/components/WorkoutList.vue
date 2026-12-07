@@ -41,7 +41,7 @@ onMounted(loadWorkouts)
 <template>
   <section>
     <h2 class="section-label">
-      Workouts <span class="count">{{ twoDigits(visibleWorkouts.length) }}</span>
+      Bibliothek <span class="count">{{ twoDigits(visibleWorkouts.length) }}</span>
     </h2>
 
     <LoadingNotice v-if="loading" label="Lädt Workouts …" />
@@ -112,14 +112,13 @@ onMounted(loadWorkouts)
 <style scoped>
 .section-label {
   margin: 0 0 16px;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--color-lilac);
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 400;
 }
 
 .count {
-  color: var(--color-text-muted);
+  color: var(--color-hot);
 }
 
 .failed p {
@@ -136,10 +135,10 @@ onMounted(loadWorkouts)
 
 .filter {
   padding: 6px 16px 6px 12px;
-  border: 2px solid var(--color-panel-raised);
+  border: 0;
   border-radius: var(--half-round);
-  background: var(--color-panel);
-  color: var(--color-text-muted);
+  background: var(--color-panel-raised);
+  color: var(--color-text);
   font-family: var(--font-display);
   font-size: 0.9rem;
   font-weight: 600;
@@ -147,47 +146,43 @@ onMounted(loadWorkouts)
 }
 
 .filter:hover {
-  border-color: var(--color-lilac-dim);
-  color: var(--color-text);
+  background: var(--color-plum-light);
 }
 
 .filter[aria-pressed='true'] {
-  border-color: var(--color-lilac);
   background: var(--color-lilac);
   color: var(--color-plum);
 }
 
 .workouts {
-  display: grid;
-  gap: 14px;
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 3px solid var(--color-text);
 }
 
+/* durchgehende Zeilen wie die Tage im Plan */
 .card {
   color: inherit;
   text-decoration: none;
   display: flex;
   gap: 16px;
   align-items: flex-start;
-  padding: 18px 20px;
-  background: var(--color-panel);
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-panel-raised);
   transition: background-color 0.15s;
 }
 
 .card:hover {
-  background: var(--color-panel-raised);
+  background: var(--color-panel);
 }
 
-/* große Nummer nur als Umriss */
 .number {
-  font-size: 2.6rem;
-  font-weight: 900;
-  font-style: italic;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--color-lilac-dim);
+  min-width: 2.2em;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--color-lilac);
 }
 
 .body {

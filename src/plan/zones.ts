@@ -1,8 +1,8 @@
 import { ref } from 'vue'
 
 /**
- * Leistungszonen (in % FTP) mit den üblichen Farben von Zwift, TrainingPeaks & Co.:
- * grau, blau, grün, gelb, orange, rot, weinrot. Standard sind die Grenzen nach Coggan;
+ * Leistungszonen (in % FTP) in den Farben von quaelmich, je härter desto
+ * auffälliger: Violett und Flieder für lockeres Fahren, Orange für hartes, Weiß für Sprints. Standard sind die Grenzen nach Coggan;
  * ambitionierte Fahrer können eigene eintragen (Beginn von Zone 2–7).
  */
 export type PowerZone = { zone: number; name: string; color: string; from: number; upTo: number }
@@ -10,13 +10,13 @@ export type PowerZone = { zone: number; name: string; color: string; from: numbe
 export const DEFAULT_POWER_ZONE_STARTS = [56, 76, 91, 106, 121, 151]
 
 const ZONE_LOOK = [
-  { name: 'Regeneration', color: '#8c9491' },
-  { name: 'Grundlage', color: '#3b8eea' },
-  { name: 'Tempo', color: '#35b86b' },
-  { name: 'Schwelle', color: '#f4c430' },
-  { name: 'VO2max', color: '#f5862b' },
-  { name: 'Anaerob', color: '#e5403a' },
-  { name: 'Sprint', color: '#b0306a' },
+  { name: 'Regeneration', color: '#74407a' },
+  { name: 'Grundlage', color: '#a8789f' },
+  { name: 'Tempo', color: '#e7b0de' },
+  { name: 'Schwelle', color: '#ffa27c' },
+  { name: 'VO2max', color: '#ff5a1f' },
+  { name: 'Anaerob', color: '#d43a08' },
+  { name: 'Sprint', color: '#f2edf6' },
 ]
 
 /** Eigene Zonen des angemeldeten Fahrers (gesetzt beim Laden des Profils), sonst null = Standard */
