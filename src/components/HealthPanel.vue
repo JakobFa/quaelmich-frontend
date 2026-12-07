@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 
 import {
   disableHealthImport,
@@ -10,6 +10,8 @@ import {
   type HealthDay,
   type HealthStatus,
 } from '../api'
+import { sleepGapNote } from '../plan/status'
+import { toIsoDate } from '../plan/weeks'
 
 /**
  * Schlaf und Erholung von intervals.icu: Dort landen die Werte aus allen Quellen – Garmin, Oura, Whoop, Apple
@@ -17,6 +19,7 @@ import {
  */
 const status = ref<HealthStatus | null>(null)
 const loaded = ref(false)
+const sleepNote = computed(() => sleepGapNote(status.value, toIsoDate(new Date())))
 const busy = ref(false)
 const error = ref('')
 const consent = ref(false)
@@ -149,6 +152,8 @@ function when(instant: string) {
         </template>
       </p>
 
+      <p v-if="sleepNote" class="sleep-note" role="note" data-test="sleep-gap">{{ sleepNote }}</p>
+
       <table v-if="status.days.length" class="days" data-test="health-days">
         <thead>
           <tr>
@@ -225,6 +230,14 @@ function when(instant: string) {
   margin: 0 0 10px;
   font-size: 0.85rem;
   color: var(--color-text-muted);
+}
+
+.sleep-note {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-left: 3px solid var(--color-warn);
+  background: var(--color-panel-raised);
+  font-size: 0.85rem;
 }
 
 .consent {
