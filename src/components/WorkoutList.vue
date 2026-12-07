@@ -196,12 +196,11 @@ onMounted(loadWorkouts)
 
 .title {
   font-family: var(--font-heading);
-  font-weight: 400; /* Saira Stencil gibt es nur in einer Stärke */
+  font-weight: 400; /* Bowlby One gibt es nur in einer Stärke */
   margin: 0 0 10px;
   font-size: 1.45rem;
-  text-transform: uppercase;
   letter-spacing: -0.01em;
-  line-height: 1.05;
+  line-height: 1.2;
 }
 
 .stats {

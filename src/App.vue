@@ -2,7 +2,7 @@
 import { useRouter } from 'vue-router'
 
 import { auth, endSession } from './auth'
-import logoUrl from './assets/logo.png'
+import logoUrl from './assets/logo.svg'
 import FeedbackButton from './components/FeedbackButton.vue'
 import { isStaging } from './stage'
 import { hasImpressum } from './legal'
@@ -20,10 +20,6 @@ const builtAt = new Date(__BUILD_TIME__).toLocaleString('de-DE', {
   timeZone: 'Europe/Berlin',
 })
 
-function openNews() {
-  router.push('/neuigkeiten')
-}
-
 function logout() {
   endSession()
   router.push('/')
@@ -36,8 +32,6 @@ function logout() {
     <a href="https://quaelmich.com">Zur echten App →</a>
   </p>
   <header class="masthead">
-    <!-- Der ganze Logo-Bereich ist der Link zur Startseite: das gedrehte Bild selbst hätte
-         eine schräge Klickfläche mit durchsichtigen Rändern -->
     <RouterLink
       :to="auth.isLoggedIn.value ? '/plan' : '/'"
       class="stage"
@@ -45,31 +39,28 @@ function logout() {
         auth.isLoggedIn.value ? 'quaelmich – zu deinem Plan' : 'quaelmich – zur Startseite'
       "
     >
-      <div class="band" aria-hidden="true"></div>
       <h1 class="logo-heading">
-        <img :src="logoUrl" alt="quaelmich" class="logo" />
+        <img :src="logoUrl" alt="quaelmich" class="logo" width="480" height="79" />
       </h1>
-      <!-- der ganze Bereich ist ein Link, deshalb kein verschachteltes <a>: der Stempel öffnet die Neuigkeiten -->
-      <span
+    </RouterLink>
+    <div class="subline">
+      <p class="claim">
+        Trainingsplan fürs Rad <span class="claim-accent">— Watt muss, dat muss!</span>
+      </p>
+      <RouterLink
+        to="/neuigkeiten"
         class="beta"
         :class="{ staging: isStaging }"
-        role="link"
-        tabindex="0"
         :title="
           isStaging
             ? 'Test-Seite – nicht die echte App. Tippen: Neuigkeiten'
             : 'quaelmich ist noch in der Beta – Tippen: Was ist neu?'
         "
-        @click.prevent.stop="openNews"
-        @keydown.enter.prevent.stop="openNews"
       >
         {{ isStaging ? 'Test' : 'Beta' }}
         <small class="version">{{ version }} · {{ builtAt }}</small>
-      </span>
-    </RouterLink>
-    <p class="claim">
-      Trainingsplan fürs Rad <span class="claim-accent">— Watt muss, dat muss!</span>
-    </p>
+      </RouterLink>
+    </div>
     <nav class="nav">
       <template v-if="auth.isLoggedIn.value">
         <RouterLink to="/plan">Plan</RouterLink>
@@ -104,80 +95,49 @@ function logout() {
 
 <style scoped>
 .masthead {
-  padding: 32px 0 8px;
-  overflow: hidden;
+  padding: 24px 0 8px;
 }
 
 .stage {
-  position: relative;
   display: block;
-  color: inherit;
-  text-decoration: none;
   max-width: 800px;
   margin: 0 auto;
-  padding: 24px 16px;
-}
-
-/* manche Browser zeigen über gedrehten/gefilterten Bildern sonst den normalen Pfeil */
-.stage,
-.stage * {
-  cursor: pointer;
-}
-
-/* schräges Brust-Band wie auf dem Trikot – liegt hinter dem Logo */
-.band {
-  position: absolute;
-  top: 12%;
-  bottom: 12%;
-  left: -50vw;
-  right: -50vw;
-  background: var(--color-plum);
-  clip-path: polygon(0 22%, 100% 0, 100% 78%, 0 100%);
-}
-
-/* Halbton-Punkte, die zum Rand hin auslaufen */
-.band::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(var(--color-lilac) 1.1px, transparent 1.5px);
-  background-size: 6px 6px;
-  -webkit-mask-image: linear-gradient(90deg, transparent 55%, black 100%);
-  mask-image: linear-gradient(90deg, transparent 55%, black 100%);
-  opacity: 0.35;
+  padding: 0 16px;
 }
 
 .logo-heading {
-  position: relative;
   margin: 0;
 }
 
-/* Graffiti-Logo mit dunklem 3D-Block */
 .logo {
   display: block;
-  width: 100%;
+  width: min(100%, 480px);
   height: auto;
-  transform: rotate(-4deg);
-  filter: drop-shadow(2px 2px 0 var(--color-ink)) drop-shadow(2px 2px 0 var(--color-ink))
-    drop-shadow(2px 2px 0 var(--color-ink)) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
+}
+
+.subline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  max-width: 800px;
+  margin: 14px auto 0;
+  padding: 0 16px;
 }
 
 /* Stempel: noch in der Beta */
 .beta {
-  position: absolute;
-  right: 6%;
-  bottom: 4%;
-  padding: 2px 10px;
-  border: 3px solid var(--color-hot);
-  background: var(--color-ink);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 1px 8px;
+  border: 2px solid var(--color-hot);
   color: var(--color-hot);
   font-family: var(--font-heading);
-  font-size: clamp(0.9rem, 3vw, 1.3rem);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  transform: rotate(6deg);
-  box-shadow: 3px 3px 0 var(--color-plum);
-  cursor: pointer;
+  font-size: 0.8rem;
+  text-decoration: none;
+  rotate: -1.5deg;
 }
 
 .beta:hover {
@@ -189,7 +149,6 @@ function logout() {
   border-color: #141615;
   background: #f4c430;
   color: #141615;
-  box-shadow: 3px 3px 0 #141615;
 }
 
 .beta.staging:hover {
@@ -220,18 +179,13 @@ function logout() {
 }
 
 .version {
-  display: block;
-  margin-top: 2px;
   font-family: var(--font-display);
-  font-size: 0.7rem;
-  text-transform: none;
+  font-size: 0.85rem;
   color: var(--color-text-muted);
 }
 
 .claim {
-  max-width: 800px;
-  margin: 18px auto 0;
-  padding: 0 16px;
+  margin: 0;
   font-family: var(--font-display);
   font-size: 1rem;
   color: var(--color-text-muted);

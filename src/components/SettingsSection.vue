@@ -71,7 +71,6 @@ summary::-webkit-details-marker {
 .title {
   font-family: var(--font-heading);
   font-size: 1.15rem;
-  text-transform: uppercase;
 }
 
 .summary {

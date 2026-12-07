@@ -48,11 +48,10 @@ const deleted = useRoute().query.geloescht === '1'
 
 .headline {
   font-family: var(--font-heading);
-  font-weight: 400; /* Saira Stencil gibt es nur in einer Stärke */
+  font-weight: 400; /* Bowlby One gibt es nur in einer Stärke */
   margin: 8px 0 12px;
   font-size: clamp(1.8rem, 5vw, 2.6rem);
-  text-transform: uppercase;
-  line-height: 1;
+  line-height: 1.2;
 }
 
 .intro {

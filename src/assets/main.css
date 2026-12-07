@@ -17,9 +17,9 @@
   --color-text: #f2edf6;
   --color-text-muted: #98a29e;
 
-  /* Startnummer & Trikot: Schablone für Überschriften, schmale Sportschrift für Texte und Zahlen */
-  --font-heading: 'Saira Stencil One', 'Barlow Condensed', system-ui, sans-serif;
-  --font-display: 'Barlow Condensed', system-ui, sans-serif;
+  /* Tour-Plakat: fette Plakatschrift für Überschriften, schmale Schrift für Texte und Zahlen */
+  --font-heading: 'Bowlby One', 'Sofia Sans Condensed', system-ui, sans-serif;
+  --font-display: 'Sofia Sans Condensed', system-ui, sans-serif;
   --font-mono: 'Space Mono', ui-monospace, monospace;
 
   /* Die zwei schrägen Balken aus dem Logo (Anführungszeichen und ä-Punkte) */
@@ -46,7 +46,7 @@ body {
   min-height: 100vh;
   overflow-x: clip;
   font-family: var(--font-display);
-  /* Barlow Condensed ist schmal – etwas größer und kräftiger, damit Fließtext gut lesbar bleibt */
+  /* Sofia Sans Condensed ist schmal – etwas größer und kräftiger, damit Fließtext gut lesbar bleibt */
   font-size: 1.125rem;
   font-weight: 500;
   color: var(--color-text);
@@ -110,17 +110,26 @@ summary:focus-visible {
   line-height: 1.2;
 }
 
-/* Trenner: Fahrbahnmarkierung, schräg wie die Balken im Logo */
-.road-line {
-  height: 5px;
-  margin: 28px 0;
-  border: 0;
-  background: repeating-linear-gradient(
-    120deg,
-    var(--color-lilac-dim) 0 26px,
-    transparent 26px 52px
-  );
-  opacity: 0.55;
+/* Große Überschrift mit kleinen Füllwörtern, gesetzt wie „Tour de France“ */
+.poster-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.22em;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 7.6vw, 2.2rem);
+  font-weight: 400; /* Bowlby One gibt es nur in einer Stärke */
+  line-height: 1.18;
+}
+
+.poster-title em {
+  font-style: normal;
+  color: var(--color-hot);
+}
+
+.poster-title small {
+  font-size: 0.45em;
 }
 
 .label {
@@ -137,10 +146,9 @@ summary:focus-visible {
 
 .panel-title {
   font-family: var(--font-heading);
-  font-weight: 400; /* Saira Stencil gibt es nur in einer Stärke */
+  font-weight: 400; /* Bowlby One gibt es nur in einer Stärke */
   margin: 0 0 16px;
   font-size: 1.3rem;
-  text-transform: uppercase;
 }
 
 .button {

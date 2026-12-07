@@ -20,8 +20,13 @@ export type Release = {
 export const changelog: Release[] = [
   {
     date: '2026-12-07',
-    version: '0.9.78',
+    version: '0.9.79',
     changes: [
+      {
+        kind: 'Neu',
+        title: 'Neues Logo, neue Planseite',
+        text: 'quaelmich sieht jetzt aus wie ein altes Tour-Plakat. Ganz oben steht groß, was heute dran ist, darunter in einer Zeile deine Werte. Tipp darauf, dann siehst du Verlauf und Vergleich. Deine Saison ist eine Strecke mit Etappenorten bis zum Ziel: Tipp auf eine Woche, um sie zu öffnen.',
+      },
       {
         kind: 'Besser',
         title: 'Aufgeräumter und eigener',
