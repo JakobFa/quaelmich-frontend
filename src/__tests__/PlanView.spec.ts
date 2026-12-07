@@ -78,11 +78,11 @@ describe('PlanView', () => {
     expect(poster.find('h2 a').attributes('href')).toBe('/plan/1')
   })
 
-  it('öffnet eine Woche aus der Saison-Strecke', async () => {
+  it('öffnet eine Woche aus dem Saison-Profil', async () => {
     const wrapper = await mountPlan({ '/me/plan': plan })
     expect(wrapper.find('.week-nav h2').text().replace(/\s+/g, ' ')).toBe('Woche 1 von 2')
 
-    await wrapper.findAll('.stop')[1]!.trigger('click')
+    await wrapper.findAll('.season .week')[1]!.trigger('click')
 
     expect(wrapper.find('.week-nav h2').text().replace(/\s+/g, ' ')).toBe('Woche 2 von 2')
     expect(wrapper.find('.days').text()).toContain('Grundlage 60')
