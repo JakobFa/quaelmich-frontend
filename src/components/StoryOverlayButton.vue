@@ -131,7 +131,8 @@ onBeforeUnmount(revoke)
   color: var(--color-ink);
   background: var(--color-lilac);
   border: 0;
-  padding: 0.5rem 0.9rem;
+  border-radius: var(--half-round);
+  padding: 0.5rem 1.2rem 0.5rem 0.9rem;
   cursor: pointer;
 }
 
@@ -174,6 +175,7 @@ onBeforeUnmount(revoke)
   color: var(--color-lilac);
   background: transparent;
   border: 1px solid var(--color-lilac);
+  border-radius: var(--half-round);
 }
 
 .variants button.active {
@@ -225,6 +227,7 @@ onBeforeUnmount(revoke)
   padding: 0.7rem 0.5rem;
   cursor: pointer;
   border: 1px solid var(--color-lilac);
+  border-radius: var(--half-round);
 }
 
 .primary {

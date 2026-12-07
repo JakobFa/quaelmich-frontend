@@ -623,7 +623,12 @@ function formatDate(iso: string) {
           <button type="button" class="button" :disabled="saving" @click="confirm(true)">
             Ja, das war's
           </button>
-          <button type="button" class="button ghost" :disabled="saving" @click="confirm(false)">
+          <button
+            type="button"
+            class="button button-ghost"
+            :disabled="saving"
+            @click="confirm(false)"
+          >
             Nein, anderes Training
           </button>
         </div>
@@ -861,12 +866,6 @@ function formatDate(iso: string) {
   font-weight: 600;
 }
 
-.button.ghost {
-  background: transparent;
-  color: var(--color-text);
-  border: 2px solid var(--color-lilac);
-}
-
 .confirmed {
   margin: 12px 0 0;
   font-family: var(--font-display);
@@ -1021,7 +1020,7 @@ function formatDate(iso: string) {
 }
 
 .skip-reasons .button {
-  padding: 8px 12px;
+  padding: 8px 18px 8px 12px;
   font-size: 0.85rem;
 }
 
@@ -1049,6 +1048,7 @@ function formatDate(iso: string) {
   width: 32px;
   height: 32px;
   border: 3px solid var(--color-lilac);
+  border-radius: 50%;
   color: var(--color-ink);
   font-style: normal;
 }
@@ -1080,6 +1080,7 @@ function formatDate(iso: string) {
 .dot {
   padding: 10px 0;
   border: 2px solid var(--color-panel-raised);
+  border-radius: 999px;
   background: var(--color-ink);
   color: var(--color-text-muted);
   font-family: var(--font-display);

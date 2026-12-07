@@ -102,14 +102,16 @@ async function submit() {
 }
 
 .toggle {
-  padding: 8px 14px;
-  border: 2px solid var(--color-hot);
-  background: var(--color-ink);
-  color: var(--color-hot);
+  /* hängt am Bildschirmrand, die runde Seite zeigt zur Seite */
+  margin-right: -16px;
+  padding: 10px 14px 10px 20px;
+  border: 0;
+  border-radius: 999px 0 0 999px;
+  background: var(--color-lilac);
+  color: var(--color-ink);
   font-family: var(--font-display);
   font-size: 0.95rem;
   font-weight: 700;
-  box-shadow: 3px 3px 0 var(--color-plum);
   cursor: pointer;
 }
 

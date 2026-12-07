@@ -972,7 +972,19 @@ onBeforeUnmount(() => {
   font-size: 1.2rem;
 }
 
+/* Die drei Knöpfe ergeben zusammen eine runde Leiste */
+.controls .button-ghost {
+  padding-inline: 4px 14px;
+  font-size: 1rem;
+}
+
+.controls .button:first-child {
+  padding-inline: 14px 4px;
+  border-radius: 999px 0 0 999px;
+}
+
 .controls .play {
+  border-radius: 0;
   font-size: 1.3rem;
 }
 
@@ -1106,6 +1118,7 @@ onBeforeUnmount(() => {
   width: 32px;
   height: 32px;
   border: 2px solid var(--color-panel-raised);
+  border-radius: 50%;
   background: none;
   color: var(--color-text);
   font: inherit;

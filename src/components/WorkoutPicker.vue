@@ -170,7 +170,7 @@ li {
 }
 
 li .button {
-  padding: 6px 12px;
+  padding: 6px 18px 6px 12px;
   font-size: 0.85rem;
 }
 

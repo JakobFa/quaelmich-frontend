@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { relativeDay, todayView } from '../plan/today'
+import { motifFor, relativeDay, todayView } from '../plan/today'
 import { formatDuration, type PlanWeek } from '../plan/weeks'
+import PosterMotif from './PosterMotif.vue'
 import WorkoutProfile from './WorkoutProfile.vue'
 
-/** Der heutige Tag groß wie ein Tour-Plakat: Titel, Straße im Hintergrund, Workout als Silhouette */
+/** Der heutige Tag groß wie ein Tour-Plakat: Titel, rundes Motiv im Hintergrund, Workout als Silhouette */
 const props = defineProps<{
   weeks: PlanWeek[]
   /** heute als "YYYY-MM-DD" */
@@ -13,6 +14,8 @@ const props = defineProps<{
 }>()
 
 const view = computed(() => todayView(props.weeks, props.today))
+
+const motif = computed(() => motifFor(view.value))
 
 const dateLabel = computed(() =>
   new Date(`${props.today}T12:00:00`).toLocaleDateString('de-DE', {
@@ -24,7 +27,8 @@ const dateLabel = computed(() =>
 </script>
 
 <template>
-  <section class="poster" aria-labelledby="poster-title" data-test="today-poster">
+  <section class="poster" :class="motif" aria-labelledby="poster-title" data-test="today-poster">
+    <PosterMotif :motif="motif" />
     <p class="when">Heute, {{ dateLabel }}</p>
 
     <template v-if="view.kind === 'workout'">
@@ -72,17 +76,6 @@ const dateLabel = computed(() =>
   overflow: hidden;
   isolation: isolate;
   background: var(--color-plum);
-}
-
-/* Die Straße, die schräg durchs Plakat läuft */
-.poster::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--color-lilac);
-  clip-path: polygon(72% 0, 86% 0, 62% 100%, -22% 100%);
-  opacity: 0.13;
 }
 
 .when {
@@ -183,6 +176,11 @@ const dateLabel = computed(() =>
 
 .poster > :last-child:not(.silhouette) {
   margin-bottom: 28px;
+}
+
+/* Platz für die untergehende Sonne */
+.poster.sunset {
+  padding-bottom: clamp(84px, 24vw, 120px);
 }
 
 /* Handy: bis an den Bildschirmrand */

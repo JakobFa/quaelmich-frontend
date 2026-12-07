@@ -1,5 +1,6 @@
 import { addDays, type PlanWeek } from './weeks'
 import type { PlannedWorkout } from '../types/plan'
+import type { WorkoutType } from '../types/workout'
 
 /** Was heute oben auf dem Plakat steht */
 export type TodayView =
@@ -7,6 +8,28 @@ export type TodayView =
   | { kind: 'workout'; planned: PlannedWorkout; more: PlannedWorkout[] }
   /** nichts zu fahren: Ruhetag, Pause oder vor dem Planstart */
   | { kind: 'rest'; title: string; next: PlannedWorkout | null }
+
+/** Das runde Motiv auf dem Plakat */
+export type Motif = 'disc' | 'halves' | 'rings' | 'sunset'
+
+const motifs: Record<WorkoutType, Motif> = {
+  RECOVERY: 'disc',
+  ENDURANCE: 'disc',
+  LONG_RIDE: 'disc',
+  TEMPO: 'halves',
+  SWEET_SPOT: 'halves',
+  THRESHOLD: 'halves',
+  OVER_UNDER: 'halves',
+  VO2MAX: 'rings',
+  ANAEROBIC: 'rings',
+  SPRINT: 'rings',
+  FTP_TEST: 'rings',
+}
+
+export function motifFor(view: TodayView): Motif {
+  if (view.kind === 'workout') return motifs[view.planned.workout.type]
+  return view.kind === 'event' ? 'rings' : 'sunset'
+}
 
 /** Offene Einheit zuerst, dann die erledigte; ausgefallene stehen nicht auf dem Plakat */
 export function todayView(weeks: PlanWeek[], today: string): TodayView {

@@ -7,6 +7,8 @@
   --color-lilac: #e7b0de;
   --color-lilac-dim: #a8789f;
   --color-plum: #400849;
+  /* Formen auf violetten Flächen, dunkel genug für Text darüber */
+  --color-plum-light: #5a2262;
   --color-hot: #ff5a1f;
   --color-signal: #ff5a1f;
   --color-signal-hover: #ff7a47;
@@ -27,6 +29,9 @@
 
   /* Schräg wie die orangen Straßenstriche unter dem Logo */
   --slant: polygon(0.55em 0, 100% 0, calc(100% - 0.55em) 100%, 0 100%);
+
+  /* Knöpfe: links gerade, rechts ein Halbkreis wie auf dem Tagesplakat */
+  --half-round: 0 999px 999px 0;
 
   /* Bewegung: kurz und dezent, unten abgeschwächt für „Bewegung reduzieren“ */
   --press-scale: 0.97;
@@ -186,8 +191,9 @@ summary:focus-visible {
 
 .button {
   display: inline-block;
-  padding: 12px 22px;
+  padding: 12px 28px 12px 22px;
   border: 2px solid var(--color-signal);
+  border-radius: var(--half-round);
   background: var(--color-signal);
   color: var(--color-ink);
   font-family: var(--font-display);
@@ -209,16 +215,17 @@ summary:focus-visible {
   cursor: not-allowed;
 }
 
+/* Zweiter Knopf: ruhige Fläche statt Rahmen */
 .button-ghost {
-  background: transparent;
-  border-color: var(--color-lilac);
+  background: var(--color-plum-light);
+  border-color: var(--color-plum-light);
   color: var(--color-lilac);
 }
 
 .button-ghost:hover {
-  background: transparent;
-  border-color: var(--color-hot);
-  color: var(--color-hot);
+  background: var(--color-lilac);
+  border-color: var(--color-lilac);
+  color: var(--color-ink);
 }
 
 /* Formularfelder */

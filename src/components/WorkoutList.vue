@@ -135,8 +135,9 @@ onMounted(loadWorkouts)
 }
 
 .filter {
-  padding: 6px 12px;
+  padding: 6px 16px 6px 12px;
   border: 2px solid var(--color-panel-raised);
+  border-radius: var(--half-round);
   background: var(--color-panel);
   color: var(--color-text-muted);
   font-family: var(--font-display);
