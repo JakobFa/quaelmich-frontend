@@ -20,7 +20,7 @@ export type Release = {
 export const changelog: Release[] = [
   {
     date: '2026-12-07',
-    version: '0.9.79',
+    version: '0.9.80',
     changes: [
       {
         kind: 'Neu',
@@ -41,6 +41,11 @@ export const changelog: Release[] = [
         kind: 'Neu',
         title: 'Hinweis, wenn Schlafdaten fehlen',
         text: 'Kommen seit zwei Tagen oder länger keine neuen Schlafdaten an, sagt dir quaelmich das jetzt auf der Planseite und in den Einstellungen – und ob du deine Uhr- oder Sync-App öffnen solltest oder ob intervals.icu gerade nicht erreichbar ist.',
+      },
+      {
+        kind: 'Besser',
+        title: 'Startseite sitzt fest',
+        text: 'Auf dem Handy lässt sich die Startseite nicht mehr versehentlich zur Seite schieben.',
       },
     ],
   },
