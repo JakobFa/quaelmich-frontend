@@ -110,13 +110,28 @@ const allTiles = computed(() =>
     (tile): tile is StatusTile => tile !== null,
   ),
 )
+
+/** Auf dem Handy stehen nur Auffälliges und die zwei wichtigsten Werte in der Zeile, der Rest unter „Details“ */
+const mainKeys = computed(() => {
+  const order = ['form', 'sleep', 'load', 'ftp', 'recovery', 'streak']
+  const loud = allTiles.value.filter(({ tone }) => tone === 'warn' || tone === 'bad')
+  const calm = allTiles.value
+    .filter((tile) => !loud.includes(tile))
+    .sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key))
+  return [...loud, ...calm.slice(0, Math.max(0, 2 - loud.length))].map(({ key }) => key)
+})
 </script>
 
 <template>
   <div class="status-strip">
     <details v-if="allTiles.length" data-test="status-card">
       <summary>
-        <span v-for="tile in allTiles" :key="tile.key" class="item">
+        <span
+          v-for="tile in allTiles"
+          :key="tile.key"
+          class="item"
+          :class="{ minor: !mainKeys.includes(tile.key) }"
+        >
           {{ tile.label }} <strong :class="tile.tone">{{ tile.value }}</strong>
         </span>
         <span class="toggle">Details</span>
@@ -165,6 +180,12 @@ summary::-webkit-details-marker {
 summary:focus-visible {
   outline: 3px solid var(--color-hot);
   outline-offset: -3px;
+}
+
+@media (max-width: 600px) {
+  .item.minor {
+    display: none;
+  }
 }
 
 .item strong {

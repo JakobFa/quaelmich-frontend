@@ -183,6 +183,29 @@ const dateLabel = computed(() =>
   padding-bottom: clamp(84px, 24vw, 120px);
 }
 
+@media (max-width: 600px) {
+  .poster {
+    padding-top: 16px;
+  }
+
+  .when {
+    font-size: 1.1rem;
+  }
+
+  .title {
+    margin: 4px 0 6px;
+    font-size: clamp(1.9rem, 9vw, 2.3rem);
+  }
+
+  .silhouette {
+    height: 92px;
+  }
+
+  .poster.sunset {
+    padding-bottom: 64px;
+  }
+}
+
 /* Handy: bis an den Bildschirmrand */
 @media (max-width: 832px) {
   .poster {

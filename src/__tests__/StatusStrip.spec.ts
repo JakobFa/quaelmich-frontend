@@ -39,6 +39,15 @@ describe('StatusStrip', () => {
     expect(wrapper.text()).not.toContain('Bergziegen-Punk')
   })
 
+  it('lässt Auffälliges auch auf dem Handy in der Zeile', () => {
+    const wrapper = mountStrip({ tiles: [ftp], progress: { ...progress, load: tooMuch } })
+    const main = wrapper.findAll('summary .item:not(.minor)').map((item) => item.text())
+
+    expect(main).toHaveLength(2)
+    expect(main.join(' ')).toContain('Zu viel')
+    expect(main.join(' ')).toContain('FTP')
+  })
+
   it('zeigt bei "zu viel" den Schnitt als Vergleich und den Hinweis ohne Aufklappen', () => {
     const wrapper = mountStrip({ progress: { ...progress, load: tooMuch } })
 
