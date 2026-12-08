@@ -88,6 +88,24 @@ describe('PlanView', () => {
     expect(wrapper.find('.days').text()).toContain('Grundlage 60')
   })
 
+  it('springt aus der Wochenleiste zu einem vergangenen Tag der laufenden Woche', async () => {
+    const past = { ...planned(3, '2026-12-08', 'Schwelle 3 x 12'), completed: true }
+    const wrapper = await mountPlan({
+      '/me/plan': { ...plan, workouts: [past, ...plan.workouts] },
+    })
+    await wrapper.findAll('.season .week')[1]!.trigger('click')
+    const days = wrapper.findAll('.week-strip button')
+    expect(days).toHaveLength(7)
+    expect(days[1]!.attributes('aria-label')).toBe('Dienstag, Schwelle 3 x 12, erledigt')
+    expect(days[3]!.attributes('aria-current')).toBe('date')
+
+    await days[1]!.trigger('click')
+    await flushPromises()
+
+    expect(wrapper.find('.week-nav h2').text().replace(/\s+/g, ' ')).toBe('Woche 1 von 2')
+    expect(wrapper.find('#tag-2026-12-08').text()).toContain('Schwelle 3 x 12')
+  })
+
   it('bietet ohne Profil und Plan das Anlegen an', async () => {
     const wrapper = await mountPlan({})
 

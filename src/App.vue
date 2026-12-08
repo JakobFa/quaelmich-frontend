@@ -31,7 +31,7 @@ function logout() {
     Test-Seite – Daten sind simuliert und werden regelmäßig gelöscht.
     <a href="https://quaelmich.com">Zur echten App →</a>
   </p>
-  <header class="masthead">
+  <header class="masthead" :class="{ compact: auth.isLoggedIn.value }">
     <RouterLink
       :to="auth.isLoggedIn.value ? '/plan' : '/'"
       class="stage"
@@ -222,6 +222,43 @@ function logout() {
 
   .user {
     display: none;
+  }
+}
+
+/* Angemeldet auf dem Handy: Logo und Beta in einer Zeile, mehr Platz für den Plan */
+@media (max-width: 600px) {
+  .compact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding-top: 14px;
+  }
+
+  .compact .stage {
+    margin: 0;
+  }
+
+  .compact .logo {
+    width: min(100%, 220px);
+  }
+
+  .compact .subline {
+    margin: 0;
+  }
+
+  .compact .claim,
+  .compact .version {
+    display: none;
+  }
+
+  .compact .nav {
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .compact + .content {
+    padding-top: 10px;
   }
 }
 

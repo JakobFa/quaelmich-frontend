@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, ref, watch } from 'vue'
 
 import {
   generatePlan,
@@ -28,6 +28,7 @@ import StatusStrip from '../components/StatusStrip.vue'
 import StoryOverlayButton from '../components/StoryOverlayButton.vue'
 import TodayPoster from '../components/TodayPoster.vue'
 import WeekTimeEditor from '../components/WeekTimeEditor.vue'
+import WeekStrip from '../components/WeekStrip.vue'
 import WorkoutProfile from '../components/WorkoutProfile.vue'
 import { missingFeedback, needsFeedback, pausedUntil } from '../plan/feedback'
 import {
@@ -253,6 +254,23 @@ const visibleDays = computed(() =>
   hidePast.value ? week.value!.days.filter((day) => day.date >= today) : (week.value?.days ?? []),
 )
 
+/** Wochenleiste oben: nur solange der Plan läuft */
+const currentWeek = computed(() =>
+  weeks.value.find((candidate) => candidate.days.some((day) => day.date === today)),
+)
+
+/** aus der Wochenleiste zum Tag in der Liste springen, auch wenn er gerade eingeklappt ist */
+async function showDay(date: string) {
+  weekIndex.value = weekIndexFor(weeks.value, today)
+  await nextTick() // der Wochenwechsel klappt Vergangenes ein
+  if (date < today) showPast.value = true
+  await nextTick()
+  const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  document
+    .getElementById(`tag-${date}`)
+    ?.scrollIntoView?.({ behavior: calm ? 'auto' : 'smooth', block: 'start' })
+}
+
 // ---------- Zeit für eine Woche ----------
 
 const weekTimeOpen = ref(false)
@@ -354,6 +372,8 @@ onMounted(async () => {
         :sleep-note="sleepNote"
       />
 
+      <WeekStrip v-if="currentWeek" :week="currentWeek" :today="today" @select-day="showDay" />
+
       <SeasonProfile
         :weeks="weeks"
         :today="today"
@@ -361,25 +381,6 @@ onMounted(async () => {
         :countdown="progress?.plan"
         @select-week="weekIndex = $event"
       />
-
-      <!-- Ziel ohne Event: das Ziel statt des Event-Schwerpunkts -->
-      <p v-if="openGoal" class="focus-note">
-        <strong>Ziel: {{ trainingGoalLabels[openGoal].title }}</strong>
-        <span>{{ trainingGoalLabels[openGoal].hint }}</span>
-      </p>
-      <p v-else-if="plan.eventProfile" class="focus-note">
-        <strong>Schwerpunkt: {{ eventFocusLabels[plan.eventProfile.focus].title }}</strong>
-        <template v-if="plan.eventProfile.goal && plan.eventProfile.goal !== 'GOOD_TIME'">
-          · Ziel: <strong>{{ eventGoalLabels[plan.eventProfile.goal].title }}</strong>
-        </template>
-        <span>{{ eventFocusLabels[plan.eventProfile.focus].hint }}</span>
-      </p>
-      <p v-else class="focus-note">
-        <strong>{{ plan.eventName }}</strong
-        ><template v-if="plan.eventDate"> am {{ formatDate(plan.eventDate) }}</template
-        >, noch {{ weeksUntilEvent }} Wochen
-        <span>Dein Plan: {{ weeks.length }} Wochen, {{ plan.workouts.length }} Workouts</span>
-      </p>
 
       <!-- Krank: hält den Plan an (offen) -->
       <SicknessPanel
@@ -402,38 +403,6 @@ onMounted(async () => {
         </button>
         <p v-if="pauseError" class="error" role="alert">{{ pauseError }}</p>
       </div>
-      <div v-else-if="pauseFormOpen" class="panel pause-form reveal">
-        <p class="paused-title">Plan pausieren</p>
-        <p class="hint">
-          Urlaub, krank, keine Zeit? In der Pause stehen keine Workouts an, und sie verschwinden aus
-          intervals.icu. Nach einer Pause ab 4 Tagen wird das erste harte Training sanfter.
-        </p>
-        <div class="pause-dates">
-          <label>
-            Von
-            <input v-model="pauseFrom" type="date" :min="today" />
-          </label>
-          <label>
-            Bis
-            <input v-model="pauseTo" type="date" :min="pauseFrom" />
-          </label>
-        </div>
-        <div class="pause-actions">
-          <button
-            type="button"
-            class="button"
-            :disabled="pausing || !pauseFrom || !pauseTo"
-            @click="changePause('pause')"
-          >
-            Pausieren
-          </button>
-          <button type="button" class="button button-ghost" @click="pauseFormOpen = false">
-            Abbrechen
-          </button>
-        </div>
-        <p v-if="pauseError" class="error" role="alert">{{ pauseError }}</p>
-      </div>
-
       <!-- Erinnerung: vergangene Tage ohne Rückmeldung -->
       <div v-if="missing.length" class="panel reminder" role="status">
         <p class="reminder-title">
@@ -492,56 +461,6 @@ onMounted(async () => {
         erledigt
       </p>
 
-      <WeekTimeEditor
-        v-if="weekTimeOpen && weekEditable"
-        class="reveal"
-        :key="weekTimeStart"
-        :start="weekTimeStart"
-        :today="today"
-        :week-availability="plan?.weekAvailability"
-        @saved="onWeekTimeSaved"
-        @close="weekTimeOpen = false"
-      />
-      <p v-else-if="weekTimeMessage" class="week-time-message" role="status">
-        {{ weekTimeMessage }}
-      </p>
-
-      <div class="plan-links">
-        <button
-          v-if="weekEditable && !weekTimeOpen"
-          type="button"
-          class="pause-link"
-          @click="openWeekTime"
-        >
-          <template v-if="weekTimeRolling">
-            {{
-              weekTimeAdjusted ? 'Zeit angepasst – ändern' : 'Zeit für die nächsten 10 Tage ändern'
-            }}
-          </template>
-          <template v-else>
-            {{
-              weekTimeAdjusted
-                ? 'Zeit diese Woche angepasst – ändern'
-                : 'Zeit für diese Woche ändern'
-            }}
-          </template>
-        </button>
-        <button
-          v-if="!pauseUntil && !pauseFormOpen && !plan.sickSince"
-          type="button"
-          class="pause-link"
-          @click="pauseFormOpen = true"
-        >
-          Plan pausieren
-        </button>
-        <SicknessPanel
-          v-if="!plan.sickSince"
-          :plan="plan"
-          :today="today"
-          @updated="onSicknessUpdated"
-        />
-      </div>
-
       <!-- Tage der Woche -->
       <button v-if="hidePast" type="button" class="show-past" @click="showPast = true">
         ▸
@@ -563,6 +482,7 @@ onMounted(async () => {
       <ol class="days">
         <li
           v-for="day in [...visibleDays, ...nextWeekDays]"
+          :id="`tag-${day.date}`"
           :key="day.date"
           class="day"
           :class="{
@@ -674,6 +594,108 @@ onMounted(async () => {
           </div>
         </li>
       </ol>
+
+      <!-- Plan ändern: unter der Liste, damit oben gleich die Tage kommen -->
+      <WeekTimeEditor
+        v-if="weekTimeOpen && weekEditable"
+        class="reveal"
+        :key="weekTimeStart"
+        :start="weekTimeStart"
+        :today="today"
+        :week-availability="plan?.weekAvailability"
+        @saved="onWeekTimeSaved"
+        @close="weekTimeOpen = false"
+      />
+      <p v-else-if="weekTimeMessage" class="week-time-message" role="status">
+        {{ weekTimeMessage }}
+      </p>
+
+      <div class="plan-links">
+        <button
+          v-if="weekEditable && !weekTimeOpen"
+          type="button"
+          class="pause-link"
+          @click="openWeekTime"
+        >
+          <template v-if="weekTimeRolling">
+            {{
+              weekTimeAdjusted ? 'Zeit angepasst – ändern' : 'Zeit für die nächsten 10 Tage ändern'
+            }}
+          </template>
+          <template v-else>
+            {{
+              weekTimeAdjusted
+                ? 'Zeit diese Woche angepasst – ändern'
+                : 'Zeit für diese Woche ändern'
+            }}
+          </template>
+        </button>
+        <button
+          v-if="!pauseUntil && !pauseFormOpen && !plan.sickSince"
+          type="button"
+          class="pause-link"
+          @click="pauseFormOpen = true"
+        >
+          Plan pausieren
+        </button>
+        <SicknessPanel
+          v-if="!plan.sickSince"
+          :plan="plan"
+          :today="today"
+          @updated="onSicknessUpdated"
+        />
+      </div>
+
+      <div v-if="pauseFormOpen && !pauseUntil && !plan.sickSince" class="panel pause-form reveal">
+        <p class="paused-title">Plan pausieren</p>
+        <p class="hint">
+          Urlaub, krank, keine Zeit? In der Pause stehen keine Workouts an, und sie verschwinden aus
+          intervals.icu. Nach einer Pause ab 4 Tagen wird das erste harte Training sanfter.
+        </p>
+        <div class="pause-dates">
+          <label>
+            Von
+            <input v-model="pauseFrom" type="date" :min="today" />
+          </label>
+          <label>
+            Bis
+            <input v-model="pauseTo" type="date" :min="pauseFrom" />
+          </label>
+        </div>
+        <div class="pause-actions">
+          <button
+            type="button"
+            class="button"
+            :disabled="pausing || !pauseFrom || !pauseTo"
+            @click="changePause('pause')"
+          >
+            Pausieren
+          </button>
+          <button type="button" class="button button-ghost" @click="pauseFormOpen = false">
+            Abbrechen
+          </button>
+        </div>
+        <p v-if="pauseError" class="error" role="alert">{{ pauseError }}</p>
+      </div>
+
+      <!-- Ziel ohne Event: das Ziel statt des Event-Schwerpunkts -->
+      <p v-if="openGoal" class="focus-note">
+        <strong>Ziel: {{ trainingGoalLabels[openGoal].title }}</strong>
+        <span>{{ trainingGoalLabels[openGoal].hint }}</span>
+      </p>
+      <p v-else-if="plan.eventProfile" class="focus-note">
+        <strong>Schwerpunkt: {{ eventFocusLabels[plan.eventProfile.focus].title }}</strong>
+        <template v-if="plan.eventProfile.goal && plan.eventProfile.goal !== 'GOOD_TIME'">
+          · Ziel: <strong>{{ eventGoalLabels[plan.eventProfile.goal].title }}</strong>
+        </template>
+        <span>{{ eventFocusLabels[plan.eventProfile.focus].hint }}</span>
+      </p>
+      <p v-else class="focus-note">
+        <strong>{{ plan.eventName }}</strong
+        ><template v-if="plan.eventDate"> am {{ formatDate(plan.eventDate) }}</template
+        >, noch {{ weeksUntilEvent }} Wochen
+        <span>Dein Plan: {{ weeks.length }} Wochen, {{ plan.workouts.length }} Workouts</span>
+      </p>
     </template>
   </section>
 </template>
@@ -690,7 +712,7 @@ onMounted(async () => {
 }
 
 .focus-note {
-  margin: 14px 0 0;
+  margin: 24px 0 0;
   font-family: var(--font-display);
   font-size: 0.95rem;
   color: var(--color-text-muted);
@@ -717,7 +739,7 @@ onMounted(async () => {
 .week-nav {
   display: flex;
   align-items: center;
-  margin-top: 36px;
+  margin-top: 28px;
 }
 
 .week-nav h2 {
@@ -936,11 +958,11 @@ onMounted(async () => {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 20px;
-  margin: 0 0 12px;
+  margin: 20px 0 12px;
 }
 
 .week-time-message {
-  margin: 0 0 8px;
+  margin: 20px 0 8px;
   font-family: var(--font-display);
   font-size: 1rem;
   color: var(--color-lilac);

@@ -138,7 +138,7 @@ function weekLabel(index: number) {
 
 <style scoped>
 .season {
-  margin-top: 32px;
+  margin-top: 28px;
 }
 
 .cycle {
@@ -260,5 +260,30 @@ function weekLabel(index: number) {
   margin: 4px 0 0;
   font-size: 0.95rem;
   color: var(--color-text-muted);
+}
+
+/* Handy: flacher, damit der Wochenplan darunter früher kommt */
+@media (max-width: 600px) {
+  .season {
+    margin-top: 18px;
+  }
+
+  .poster-title {
+    font-size: clamp(1.1rem, 5.2vw, 1.4rem);
+  }
+
+  .profile {
+    height: 60px;
+    margin-top: 26px;
+  }
+
+  .flag {
+    width: 21px;
+    height: 26px;
+  }
+
+  .legend {
+    display: none;
+  }
 }
 </style>
