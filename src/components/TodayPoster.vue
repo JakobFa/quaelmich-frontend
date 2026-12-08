@@ -72,7 +72,7 @@ const dateLabel = computed(() =>
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 22px 16px 0;
+  padding: 18px 16px 0;
   overflow: hidden;
   isolation: isolate;
   background: var(--color-plum);
@@ -86,10 +86,10 @@ const dateLabel = computed(() =>
 }
 
 .title {
-  max-width: 11em;
-  margin: 10px 0 14px;
+  max-width: 14em;
+  margin: 4px 0 8px;
   font-family: var(--font-heading);
-  font-size: clamp(2.3rem, 11.5vw, 4.6rem);
+  font-size: clamp(2.3rem, 7vw, 3.3rem);
   font-weight: 400; /* Bowlby One gibt es nur in einer Stärke */
   line-height: 1.18; /* Platz für Ü und Ö unter der Zeile darüber */
   text-wrap: balance;
@@ -167,7 +167,7 @@ const dateLabel = computed(() =>
 }
 
 .silhouette {
-  height: clamp(130px, 26vw, 200px);
+  height: 112px;
   margin: 0 -16px;
   padding: 0;
   gap: 0;
@@ -175,12 +175,12 @@ const dateLabel = computed(() =>
 }
 
 .poster > :last-child:not(.silhouette) {
-  margin-bottom: 28px;
+  margin-bottom: 24px;
 }
 
 /* Platz für die untergehende Sonne */
 .poster.sunset {
-  padding-bottom: clamp(84px, 24vw, 120px);
+  padding-bottom: 64px;
 }
 
 @media (max-width: 600px) {
@@ -193,16 +193,12 @@ const dateLabel = computed(() =>
   }
 
   .title {
-    margin: 4px 0 6px;
+    margin-bottom: 6px;
     font-size: clamp(1.9rem, 9vw, 2.3rem);
   }
 
   .silhouette {
     height: 92px;
-  }
-
-  .poster.sunset {
-    padding-bottom: 64px;
   }
 }
 

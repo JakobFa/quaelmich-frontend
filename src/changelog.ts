@@ -20,12 +20,12 @@ export type Release = {
 export const changelog: Release[] = [
   {
     date: '2026-12-08',
-    version: '0.9.88',
+    version: '0.9.89',
     changes: [
       {
         kind: 'Besser',
         title: 'Deine Woche auf einen Blick',
-        text: 'Direkt unter dem heutigen Training siehst du jetzt deine ganze Woche als kleine Balken: je höher, desto anstrengender der Tag. Erledigtes hat einen Haken. Tipp auf einen Tag, dann springst du zu ihm im Plan. Auf dem Handy ist die Planseite außerdem kompakter, damit du weniger scrollen musst. „Zeit ändern“, „Plan pausieren“ und „Krank melden“ findest du jetzt unter der Tagesliste.',
+        text: 'Direkt unter dem heutigen Training siehst du jetzt deine ganze Woche als kleine Balken: je höher, desto anstrengender der Tag. Erledigtes hat einen Haken. Tipp auf einen Tag, dann springst du zu ihm im Plan. Die Planseite ist außerdem kompakter, auf dem Handy und am Computer, damit du weniger scrollen musst. „Zeit ändern“, „Plan pausieren“ und „Krank melden“ findest du jetzt unter der Tagesliste.',
       },
     ],
   },
