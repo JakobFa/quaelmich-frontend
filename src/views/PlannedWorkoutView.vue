@@ -3,8 +3,6 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 import {
-  ApiError,
-  adjustPlannedWorkout,
   assignRide,
   confirmActivity,
   getCandidateRides,
@@ -13,36 +11,28 @@ import {
   getRampTest,
   getRoute,
   getPlannedWorkout,
-  healthySince,
-  replacePlannedWorkout,
-  shufflePlannedWorkout,
-  resetPlannedWorkout,
   skipPlannedWorkout,
   undoSkipPlannedWorkout,
   updateProgress,
 } from '../api'
-import AssessmentBadge from '../components/AssessmentBadge.vue'
 import LoadingNotice from '../components/LoadingNotice.vue'
 import OutdoorDistance from '../components/OutdoorDistance.vue'
-import IntervalAccuracyPanel from '../components/IntervalAccuracyPanel.vue'
-import RampTestResultPanel from '../components/RampTestResult.vue'
-import SteadyHoldPanel from '../components/SteadyHoldPanel.vue'
+import RideAssign from '../components/RideAssign.vue'
+import RideComparison from '../components/RideComparison.vue'
+import SkippedNotice from '../components/SkippedNotice.vue'
+import WorkoutCustomize from '../components/WorkoutCustomize.vue'
+import WorkoutProgress from '../components/WorkoutProgress.vue'
 import type { RampTestResult } from '../plan/rampTest'
-import WorkoutPicker from '../components/WorkoutPicker.vue'
 import WorkoutPurpose from '../components/WorkoutPurpose.vue'
 import WorkoutProfile from '../components/WorkoutProfile.vue'
 import WorkoutSteps from '../components/WorkoutSteps.vue'
-import StoryOverlayButton from '../components/StoryOverlayButton.vue'
 import { eventFooter, plannedOverlay, rideChart } from '../plan/storyOverlay'
 import { formatDuration, toIsoDate } from '../plan/weeks'
 import { heartRateZonesOf } from '../plan/heartRate'
 import { isHeartRateMode, type Athlete } from '../types/athlete'
 import {
   phaseLabels,
-  skipReasonLabels,
-  type AdjustDirection,
   type SkipReason,
-  type AdjustOptions,
   type ExtraRide,
   type IntervalAccuracy,
   type PlannedWorkout,
@@ -114,22 +104,6 @@ async function download() {
   }
 }
 
-const ratingLabels: Record<number, string> = {
-  1: 'ganz locker',
-  3: 'locker',
-  5: 'fordernd',
-  7: 'hart',
-  9: 'sehr hart',
-  10: 'am Limit',
-}
-
-const ratingHint = computed(() => {
-  const rating = planned.value?.rating
-  if (!rating) return 'Wie anstrengend war es?'
-  const key = [10, 9, 7, 5, 3, 1].find((k) => rating >= k)!
-  return `${rating} / 10 – ${ratingLabels[key]}`
-})
-
 /** Rampentest gefahren: Ergebnis aus der zugeordneten Fahrt */
 const rampTest = ref<RampTestResult | null>(null)
 
@@ -186,14 +160,6 @@ async function assign(ride: ExtraRide) {
   }
 }
 
-function describeRide(ride: ExtraRide) {
-  const parts = [ride.durationMinutes ? formatDuration(ride.durationMinutes) : null]
-  if (ride.distanceKm) parts.push(`${ride.distanceKm.toLocaleString('de-DE')} km`)
-  if (ride.tss)
-    parts.push(`${ride.tssFromHeartRate || ride.tssFromDuration ? '≈' : ''}${ride.tss} TSS`)
-  return parts.filter(Boolean).join(' · ')
-}
-
 async function save(completed: boolean, rating: number | null) {
   if (!planned.value) return
   saving.value = true
@@ -204,76 +170,6 @@ async function save(completed: boolean, rating: number | null) {
     saveError.value = true
   } finally {
     saving.value = false
-  }
-}
-
-// ---------- Workout für heute anpassen ----------
-
-const adjustButtons: { direction: AdjustDirection; label: string; option: keyof AdjustOptions }[] =
-  [
-    { direction: 'EASIER', label: '▼ Leichter', option: 'easier' },
-    { direction: 'HARDER', label: '▲ Härter', option: 'harder' },
-    { direction: 'SHORTER', label: '− Kürzer', option: 'shorter' },
-    { direction: 'LONGER', label: '+ Länger', option: 'longer' },
-  ]
-const adjusting = ref(false)
-const adjustError = ref('')
-
-async function adjust(direction: AdjustDirection | 'RESET') {
-  if (!planned.value) return
-  adjusting.value = true
-  adjustError.value = ''
-  try {
-    planned.value =
-      direction === 'RESET'
-        ? await resetPlannedWorkout(planned.value.id)
-        : await adjustPlannedWorkout(planned.value.id, direction)
-  } catch (error) {
-    adjustError.value =
-      error instanceof ApiError && error.status === 409
-        ? 'Das geht bei diesem Workout gerade nicht.'
-        : 'Anpassen hat nicht geklappt. Bitte versuch es nochmal.'
-  } finally {
-    adjusting.value = false
-  }
-}
-
-/** "Heute etwas ganz anderes": Auswahl aus der Bibliothek */
-const picking = ref(false)
-
-async function replace(workoutId: number, durationMinutes: number | undefined) {
-  if (!planned.value) return
-  adjusting.value = true
-  adjustError.value = ''
-  try {
-    planned.value = await replacePlannedWorkout(planned.value.id, workoutId, durationMinutes)
-    picking.value = false
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  } catch (error) {
-    adjustError.value =
-      error instanceof ApiError && error.status === 409
-        ? 'Das geht bei diesem Workout gerade nicht.'
-        : 'Tauschen hat nicht geklappt. Bitte versuch es nochmal.'
-  } finally {
-    adjusting.value = false
-  }
-}
-
-/** "Überrasch mich": ein zufälliges anderes Workout, das in die Zeit des Tages passt */
-async function shuffle() {
-  if (!planned.value) return
-  adjusting.value = true
-  adjustError.value = ''
-  try {
-    planned.value = await shufflePlannedWorkout(planned.value.id)
-    picking.value = false
-  } catch (error) {
-    adjustError.value =
-      error instanceof ApiError && error.status === 409
-        ? 'Für die Zeit an diesem Tag gibt es gerade nichts anderes.'
-        : 'Das hat nicht geklappt. Bitte versuch es nochmal.'
-  } finally {
-    adjusting.value = false
   }
 }
 
@@ -294,7 +190,6 @@ async function confirm(matchesPlan: boolean) {
 
 // ---------- Nicht gemacht ----------
 
-const skipReasons: SkipReason[] = ['NO_TIME', 'SICK', 'TIRED', 'INJURED', 'OTHER']
 const skipOpen = ref(false)
 
 async function skip(reason: SkipReason | null) {
@@ -311,30 +206,6 @@ async function skip(reason: SkipReason | null) {
     saveError.value = true
   } finally {
     saving.value = false
-  }
-}
-
-/** An einem vergangenen Krankheitstag: "Ab diesem Tag war ich wieder gesund" */
-const canHealthySince = computed(
-  () =>
-    planned.value?.skipReason === 'SICK' &&
-    !planned.value.actual &&
-    planned.value.date <= toIsoDate(new Date()),
-)
-const healthyBusy = ref(false)
-const healthyError = ref(false)
-
-async function recoveredFromHere() {
-  if (!planned.value) return
-  healthyBusy.value = true
-  healthyError.value = false
-  try {
-    await healthySince(planned.value.date)
-    planned.value = await getPlannedWorkout(planned.value.id)
-  } catch {
-    healthyError.value = true
-  } finally {
-    healthyBusy.value = false
   }
 }
 
@@ -378,91 +249,20 @@ function formatDate(iso: string) {
 
       <!-- Für heute anpassen -->
       <!-- Nicht gemacht -->
-      <div v-if="planned.skipReason" class="panel skipped" role="status">
-        <p class="skipped-title">
-          {{
-            planned.skipReason === 'PAUSE'
-              ? 'Pausiert'
-              : `✗ Nicht gemacht – ${skipReasonLabels[planned.skipReason]}`
-          }}
-        </p>
-        <p v-if="planned.skipReason === 'SICK' || planned.skipReason === 'INJURED'" class="hint">
-          Gute Besserung! Das nächste harte Training in den Tagen danach wird sanfter.
-        </p>
-        <div v-if="canHealthySince" class="healthy" data-test="healthy-since">
-          <button type="button" class="button" :disabled="healthyBusy" @click="recoveredFromHere">
-            Ab diesem Tag war ich wieder gesund
-          </button>
-          <p class="hint">
-            Dieser Tag und die folgenden Krankheitstage werden wieder normale Trainingstage. Die
-            Tage davor bleiben als krank markiert.
-          </p>
-          <p v-if="healthyError" class="error" role="alert">
-            Das hat nicht geklappt. Bitte versuch es nochmal.
-          </p>
-        </div>
-        <button type="button" class="link" :disabled="saving" @click="skip(null)">
-          ↺ Doch nicht – Rückmeldung zurücknehmen
-        </button>
-      </div>
+      <SkippedNotice
+        v-if="planned.skipReason"
+        :planned="planned"
+        :saving="saving"
+        @updated="planned = $event"
+        @undo="skip(null)"
+      />
 
-      <div
+      <WorkoutCustomize
         v-if="planned.options && !planned.completed && !planned.skipReason"
-        class="panel customize"
-      >
-        <p class="customize-title">Heute lieber anders?</p>
-        <div class="customize-buttons">
-          <button
-            v-for="button in adjustButtons"
-            :key="button.direction"
-            type="button"
-            class="button button-ghost"
-            :disabled="adjusting || !planned.options[button.option]"
-            @click="adjust(button.direction)"
-          >
-            {{ button.label }}
-          </button>
-        </div>
-        <div class="pick-buttons">
-          <button
-            type="button"
-            class="button button-ghost pick-toggle"
-            :aria-expanded="picking"
-            @click="picking = !picking"
-          >
-            {{ picking ? '× Auswahl schließen' : '⇄ Ganz anderes Training wählen' }}
-          </button>
-          <button
-            type="button"
-            class="button button-ghost pick-toggle"
-            :disabled="adjusting"
-            title="Zufällig ein anderes Workout, das in deine Zeit an diesem Tag passt"
-            @click="shuffle"
-          >
-            Überrasch mich
-          </button>
-        </div>
-        <p class="hint shuffle-hint">
-          Der Zufall nimmt deine verfügbare Zeit an diesem Tag und bleibt ungefähr so hart wie
-          geplant.
-        </p>
-        <WorkoutPicker
-          v-if="picking"
-          :current-workout-id="planned.workout.id"
-          :disabled="adjusting"
-          @pick="replace"
-        />
-        <button
-          v-if="planned.options.reset"
-          type="button"
-          class="link"
-          :disabled="adjusting"
-          @click="adjust('RESET')"
-        >
-          ↺ Original wiederherstellen
-        </button>
-        <p v-if="adjustError" class="error" role="alert">{{ adjustError }}</p>
-      </div>
+        :planned="planned"
+        :options="planned.options"
+        @updated="planned = $event"
+      />
 
       <div v-if="planned.adjustment" class="panel adjustment" role="note">
         <p class="adjustment-title">
@@ -514,192 +314,37 @@ function formatDate(iso: string) {
       />
 
       <!-- Fahrt des Tages selbst zuordnen, wenn sie nicht automatisch erkannt wurde -->
-      <div v-if="!planned.actual && candidates.length > 0" class="panel assign">
-        <p class="assign-title">Welche Fahrt war dieses Training?</p>
-        <p class="hint">
-          <template v-if="candidates.length === 1">An diesem Tag gibt es eine Fahrt.</template>
-          <template v-else>An diesem Tag gibt es {{ candidates.length }} Fahrten.</template>
-          Automatisch abgehakt werden nur Fahrten auf der Rolle, die genau zum Plan passen – draußen
-          entscheidest du. War es dein Training, sucht quaelmich die Intervalle in der Fahrt, auch
-          mit An- und Abfahrt.
-        </p>
-        <ul class="assign-list">
-          <li v-for="ride in candidates" :key="ride.id">
-            <span>{{ describeRide(ride) }}</span>
-            <button
-              type="button"
-              class="button button-ghost"
-              :disabled="saving"
-              @click="assign(ride)"
-            >
-              Das war's
-            </button>
-          </li>
-        </ul>
-      </div>
+      <RideAssign
+        v-if="!planned.actual && candidates.length > 0"
+        :candidates="candidates"
+        :saving="saving"
+        @assign="assign"
+      />
 
       <!-- Geplant vs. tatsächlich gefahren (aus intervals.icu) -->
-      <div v-if="planned.actual" class="panel compare">
-        <h3 class="panel-title">
-          Geplant vs. gefahren
-          <AssessmentBadge
-            v-if="planned.actual.assessment"
-            :assessment="planned.actual.assessment"
-            class="assessment"
-          />
-        </h3>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col"></th>
-              <th scope="col">Geplant</th>
-              <th scope="col">Gefahren</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Dauer</th>
-              <td>{{ formatDuration(planned.workout.durationInMinutes) }}</td>
-              <td>
-                {{
-                  planned.actual.durationMinutes
-                    ? formatDuration(planned.actual.durationMinutes)
-                    : '–'
-                }}
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">TSS</th>
-              <td>{{ planned.workout.tss }}</td>
-              <td>
-                <template v-if="planned.actual.tss">
-                  {{ planned.actual.tssFromHeartRate ? '≈' : '' }}{{ planned.actual.tss }}
-                  <small v-if="planned.actual.tssFromHeartRate" class="estimated">(Puls)</small>
-                </template>
-                <template v-else>–</template>
-              </td>
-            </tr>
-            <tr v-if="planned.actual.distanceKm">
-              <th scope="row">Distanz</th>
-              <td>–</td>
-              <td>{{ planned.actual.distanceKm.toLocaleString('de-DE') }} km</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="source">
-          <template v-if="planned.actual.stravaUrl">
-            Übernommen aus Strava ·
-            <a :href="planned.actual.stravaUrl" target="_blank" rel="noopener" class="strava-link">
-              View on Strava
-            </a>
-          </template>
-          <template v-else>Übernommen aus intervals.icu.</template>
-        </p>
-        <StoryOverlayButton v-if="storyOverlay" :data="storyOverlay" class="story-overlay" />
-
-        <RampTestResultPanel
-          v-if="rampTest"
-          :result="rampTest"
-          :athlete="athlete"
-          @adopted="athlete = $event"
-        />
-        <p v-else-if="planned.workout.type === 'FTP_TEST'" class="source">
-          In dieser Fahrt ist kein Rampentest zu erkennen (oder es fehlen Wattdaten) – dann gibt es
-          keine neue FTP.
-        </p>
-
-        <IntervalAccuracyPanel
-          v-if="
-            planned.workout.type !== 'FTP_TEST' &&
-            planned.workout.steps.some((step) => step.kind === 'INTERVAL')
-          "
-          :key="planned.actual.durationMinutes ?? 0"
-          :planned-id="planned.id"
-          :steps="planned.workout.steps"
-          @loaded="rideAnalysis = { accuracy: $event }"
-        />
-        <SteadyHoldPanel
-          v-else-if="planned.workout.type !== 'FTP_TEST'"
-          :key="`hold-${planned.actual.durationMinutes ?? 0}`"
-          :planned-id="planned.id"
-          @loaded="rideAnalysis = { hold: $event }"
-        />
-
-        <div v-if="planned.actual.confirmed == null" class="confirm">
-          <p>War das dieses Training?</p>
-          <button type="button" class="button" :disabled="saving" @click="confirm(true)">
-            Ja, das war's
-          </button>
-          <button
-            type="button"
-            class="button button-ghost"
-            :disabled="saving"
-            @click="confirm(false)"
-          >
-            Nein, anderes Training
-          </button>
-        </div>
-        <p v-else-if="planned.actual.confirmed" class="confirmed">✓ Bestätigt</p>
-      </div>
+      <RideComparison
+        v-if="planned.actual"
+        :planned="planned"
+        :actual="planned.actual"
+        :story-overlay="storyOverlay"
+        :ramp-test="rampTest"
+        :athlete="athlete"
+        :saving="saving"
+        @adopted="athlete = $event"
+        @analysis="rideAnalysis = $event"
+        @confirm="confirm"
+      />
 
       <!-- Abhaken & bewerten -->
-      <div class="panel progress" :class="{ done: planned.completed }">
-        <button
-          type="button"
-          class="check"
-          :aria-pressed="planned.completed"
-          :disabled="saving"
-          @click="toggleCompleted"
-        >
-          <span class="box" aria-hidden="true">{{ planned.completed ? '✓' : '' }}</span>
-          {{ planned.completed ? 'Erledigt' : 'Als erledigt abhaken' }}
-        </button>
-
-        <fieldset class="rating">
-          <legend>{{ ratingHint }}</legend>
-          <div class="scale">
-            <button
-              v-for="value in 10"
-              :key="value"
-              type="button"
-              class="dot"
-              :class="{ active: planned.rating !== null && value <= planned.rating }"
-              :aria-label="`Anstrengung ${value} von 10`"
-              :aria-pressed="planned.rating === value"
-              :disabled="saving"
-              @click="rate(value)"
-            >
-              {{ value }}
-            </button>
-          </div>
-        </fieldset>
-
-        <!-- Nicht gefahren, auch nichts anderes -->
-        <div v-if="!planned.completed && !planned.actual && !planned.skipReason" class="skip">
-          <button
-            type="button"
-            class="link"
-            :aria-expanded="skipOpen"
-            @click="skipOpen = !skipOpen"
-          >
-            ✗ Nicht gemacht?
-          </button>
-          <div v-if="skipOpen" class="skip-reasons reveal">
-            <button
-              v-for="reason in skipReasons"
-              :key="reason"
-              type="button"
-              class="button button-ghost"
-              :disabled="saving"
-              @click="skip(reason)"
-            >
-              {{ skipReasonLabels[reason] }}
-            </button>
-          </div>
-        </div>
-
-        <p v-if="saveError" class="error" role="alert">Speichern hat nicht geklappt.</p>
-      </div>
+      <WorkoutProgress
+        v-model:skip-open="skipOpen"
+        :planned="planned"
+        :saving="saving"
+        :save-error="saveError"
+        @toggle-completed="toggleCompleted"
+        @rate="rate"
+        @skip="skip"
+      />
 
       <div class="download">
         <button type="button" class="button button-ghost" :disabled="downloading" @click="download">
@@ -804,176 +449,6 @@ function formatDate(iso: string) {
   color: var(--color-hot);
 }
 
-/* ---------- Geplant vs. gefahren ---------- */
-
-.compare table {
-  width: 100%;
-  border-collapse: collapse;
-  font-family: var(--font-display);
-}
-
-.compare th,
-.compare td {
-  padding: 6px 8px;
-  text-align: left;
-  border-bottom: 1px solid var(--color-panel-raised);
-}
-
-.compare thead th {
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
-}
-
-.compare tbody th {
-  font-weight: 400;
-  color: var(--color-text-muted);
-}
-
-.compare td:last-child {
-  font-weight: 600;
-  color: var(--color-hot);
-}
-
-.compare .source {
-  margin: 10px 0 0;
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-}
-
-.compare .panel-title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-}
-
-.estimated {
-  font-weight: 400;
-  color: var(--color-text-muted);
-}
-
-.strava-link {
-  font-weight: 700;
-  color: #fc5200;
-}
-
-.confirm {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 2px solid var(--color-panel-raised);
-}
-
-.confirm p {
-  flex-basis: 100%;
-  margin: 0;
-  font-weight: 600;
-}
-
-.confirmed {
-  margin: 12px 0 0;
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  color: var(--color-text-muted);
-}
-
-.link {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-lilac);
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-/* ---------- Fahrt zuordnen ---------- */
-
-.assign-title {
-  margin: 0 0 6px;
-  font-weight: 700;
-}
-
-.assign .hint {
-  margin: 0 0 12px;
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
-}
-
-.assign-list {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.assign-list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  padding: 8px 10px;
-  border-left: 6px solid var(--color-hot);
-  background: var(--color-ink);
-  font-family: var(--font-display);
-  font-weight: 600;
-}
-
-/* ---------- Für heute anpassen ---------- */
-
-.customize-title {
-  margin: 0 0 10px;
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
-}
-
-.customize-buttons {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-@media (min-width: 640px) {
-  .customize-buttons {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.customize-buttons .button {
-  padding: 10px 6px;
-  font-size: 0.9rem;
-}
-
-.customize .link {
-  display: block;
-  margin-top: 12px;
-}
-
-.pick-buttons {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.pick-toggle {
-  width: 100%;
-  padding: 10px 6px;
-  font-size: 0.9rem;
-}
-
-.shuffle-hint {
-  margin: 6px 0 0;
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-}
-
 /* ---------- Angepasst ---------- */
 
 .ai-decided {
@@ -994,121 +469,6 @@ function formatDate(iso: string) {
   font-family: var(--font-display);
   font-weight: 600;
   color: var(--color-lilac);
-}
-
-/* ---------- Nicht gemacht ---------- */
-
-.skipped-title {
-  margin: 0 0 6px;
-  font-family: var(--font-display);
-  font-weight: 700;
-}
-
-.healthy {
-  margin: 10px 0;
-}
-
-.skipped .hint {
-  margin: 0 0 8px;
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
-}
-
-.skip {
-  margin-top: 20px;
-  padding-top: 12px;
-  border-top: 2px solid var(--color-panel-raised);
-}
-
-.skip-reasons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-}
-
-.skip-reasons .button {
-  padding: 8px 18px 8px 12px;
-  font-size: 0.85rem;
-}
-
-/* ---------- Abhaken ---------- */
-
-.check {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-text);
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 900;
-  font-style: italic;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.box {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 3px solid var(--color-lilac);
-  border-radius: 50%;
-  color: var(--color-ink);
-  font-style: normal;
-}
-
-.done .box {
-  background: var(--color-hot);
-  border-color: var(--color-hot);
-}
-
-.rating {
-  margin: 20px 0 0;
-  padding: 0;
-  border: 0;
-}
-
-.rating legend {
-  margin-bottom: 8px;
-  font-family: var(--font-display);
-  font-size: 0.9rem;
-  color: var(--color-text-muted);
-}
-
-.scale {
-  display: grid;
-  grid-template-columns: repeat(10, 1fr);
-  gap: 4px;
-}
-
-.dot {
-  padding: 10px 0;
-  border: 2px solid var(--color-panel-raised);
-  border-radius: 999px;
-  background: var(--color-ink);
-  color: var(--color-text-muted);
-  font-family: var(--font-display);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.dot:hover:not(:disabled) {
-  border-color: var(--color-lilac);
-}
-
-.dot.active {
-  border-color: var(--color-lilac);
-  background: var(--color-lilac);
-  color: var(--color-plum);
-}
-
-.dot.active:nth-child(n + 8) {
-  border-color: var(--color-hot);
-  background: var(--color-hot);
 }
 
 .download {
