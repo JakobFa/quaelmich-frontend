@@ -1,9 +1,23 @@
 import { describe, expect, it } from 'vitest'
 
-import { flatSpeed, formatRange, outdoorTip, routeDistance } from '../plan/routeDistance'
+import {
+  ROUTE_PLANNERS,
+  climbSpeed,
+  elevationAdvice,
+  flatSpeed,
+  formatClimb,
+  formatRange,
+  outdoorTip,
+  routeDistance,
+} from '../plan/routeDistance'
 import type { WorkoutStep } from '../types/workout'
 
-const step = (kind: WorkoutStep['kind'], minutes: number, start: number, end = start): WorkoutStep => ({
+const step = (
+  kind: WorkoutStep['kind'],
+  minutes: number,
+  start: number,
+  end = start,
+): WorkoutStep => ({
   kind,
   durationSeconds: minutes * 60,
   powerStartPercent: start,
@@ -123,5 +137,47 @@ describe('Anzeige', () => {
   it('hat für jede Trainingsart einen Tipp', () => {
     expect(outdoorTip('ENDURANCE')).toContain('flach')
     expect(outdoorTip('FTP_TEST')).toContain('Rolle')
+  })
+})
+
+describe('elevationAdvice', () => {
+  it('begrenzt die Höhenmeter bei Grundlage', () => {
+    const advice = elevationAdvice('ENDURANCE', { steps: endurance, ftp: 250, weightKg: 75 })!
+    // etwa 55 km × 10 hm/km
+    expect(advice.maxElevation).toBeGreaterThanOrEqual(450)
+    expect(advice.maxElevation).toBeLessThanOrEqual(650)
+    expect(advice.maxElevation! % 50).toBe(0)
+    expect(advice.climb).toBeNull()
+    expect(advice.text).toContain('Zone 2')
+  })
+
+  it('schlägt bei VO2max einen Anstieg zum Wiederholen vor', () => {
+    const advice = elevationAdvice('VO2MAX', { steps: vo2max, ftp: 250, weightKg: 75 })!
+    expect(advice.maxElevation).toBeNull()
+    expect(advice.climb).toMatchObject({ minutes: 4, gradePercent: 6, repeats: 5 })
+    // 4 min bei 290 W und 6 %: etwa 1,2–1,8 km und 70–110 hm
+    expect(advice.climb!.lengthKm).toBeGreaterThan(1.1)
+    expect(advice.climb!.lengthKm).toBeLessThan(1.9)
+    expect(advice.climb!.elevation).toBeGreaterThanOrEqual(65)
+    expect(advice.climb!.elevation).toBeLessThanOrEqual(115)
+    expect(formatClimb(advice.climb!)).toMatch(/^4 min bergauf: etwa \d,\d km mit 6 % \(\d+ hm\)$/)
+  })
+
+  it('wird für stärkere Fahrer ein längerer Anstieg', () => {
+    const weaker = elevationAdvice('VO2MAX', { steps: vo2max, ftp: 180, weightKg: 75 })!
+    const stronger = elevationAdvice('VO2MAX', { steps: vo2max, ftp: 330, weightKg: 75 })!
+    expect(stronger.climb!.lengthKm).toBeGreaterThan(weaker.climb!.lengthKm)
+  })
+
+  it('kennt bergauf: langsamer als im Flachen', () => {
+    expect(climbSpeed(250, 85, 'ROAD', 0.06)).toBeLessThan(flatSpeed(250, 85, 'ROAD'))
+  })
+
+  it('gibt beim Rampentest keine Empfehlung', () => {
+    expect(elevationAdvice('FTP_TEST', { steps: vo2max, ftp: 250 })).toBeNull()
+  })
+
+  it('hat drei Planer', () => {
+    expect(ROUTE_PLANNERS.map((p) => p.name)).toEqual(['Komoot', 'Strava', 'RideWithGPS'])
   })
 })

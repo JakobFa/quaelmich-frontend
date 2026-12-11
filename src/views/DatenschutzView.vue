@@ -56,6 +56,15 @@ import { hasImpressum, legal } from '../legal'
           werden dabei nicht abgerufen.
         </li>
         <li>
+          <strong>Runden für draußen:</strong> Mit Strava-Verbindung liest quaelmich beim Öffnen
+          einer Einheit deine gespeicherten Strava-Routen (Name, Länge, Höhenmeter, Untergrund),
+          hält sie höchstens 30 Minuten im Arbeitsspeicher und speichert sie nicht in der Datenbank.
+          Private Routen nur, wenn du das bei Strava erlaubst. Aus einer GPX-Datei, die du selbst
+          hinzufügst, liest dein Browser Länge und Höhenmeter; gespeichert werden nur Name, Länge,
+          Höhenmeter und Untergrund – keine GPS-Punkte und kein Startpunkt. Du kannst diese Runden
+          jederzeit löschen.
+        </li>
+        <li>
           <strong>Verbindungen:</strong> dein intervals.icu-Schlüssel bzw. deine Strava-Zugangsdaten
           – nur verschlüsselt (AES-256) gespeichert –, dazu Athleten-ID und bei Strava dein Vorname.
         </li>

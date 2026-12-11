@@ -135,7 +135,7 @@ describe('StravaConnection', () => {
     expect(url.origin + url.pathname).toBe('https://www.strava.com/oauth/authorize')
     expect(url.searchParams.get('client_id')).toBe('12345')
     expect(url.searchParams.get('redirect_uri')).toBe('https://quaelmich.test/strava/callback')
-    expect(url.searchParams.get('scope')).toBe('activity:read_all,profile:read_all')
+    expect(url.searchParams.get('scope')).toBe('activity:read_all,profile:read_all,read_all')
     expect(url.searchParams.get('state')).toBe('zufall')
   })
 
@@ -144,7 +144,7 @@ describe('StravaConnection', () => {
       stravaAuthorizeUrl('12345', 'https://quaelmich.test', 'zufall', STRAVA_WRITE_SCOPE),
     )
 
-    expect(url.searchParams.get('scope')).toBe('activity:read_all,profile:read_all,activity:write')
+    expect(url.searchParams.get('scope')).toBe('activity:read_all,profile:read_all,read_all,activity:write')
   })
 
   it('schaltet das Schreiben in die Beschreibung ein, wenn Strava es erlaubt hat', async () => {

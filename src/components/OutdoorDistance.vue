@@ -1,21 +1,28 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-import { formatRange, outdoorTip, routeDistance } from '../plan/routeDistance'
+import OutdoorRoutesPanel from './OutdoorRoutesPanel.vue'
+import {
+  elevationAdvice,
+  formatClimb,
+  formatRange,
+  outdoorTip,
+  routeDistance,
+} from '../plan/routeDistance'
 import type { Athlete } from '../types/athlete'
 import type { Workout } from '../types/workout'
 
 /** Kilometer-Empfehlung für draußen, je Untergrund (siehe plan/routeDistance.ts) */
 const props = defineProps<{ workout: Workout; athlete: Athlete | null }>()
 
-const distance = computed(() =>
-  routeDistance({
-    steps: props.workout.steps ?? [],
-    ftp: props.athlete?.ftp,
-    weightKg: props.athlete?.weightKg,
-    level: props.athlete?.level,
-  }),
-)
+const input = computed(() => ({
+  steps: props.workout.steps ?? [],
+  ftp: props.athlete?.ftp,
+  weightKg: props.athlete?.weightKg,
+  level: props.athlete?.level,
+}))
+const distance = computed(() => routeDistance(input.value))
+const advice = computed(() => elevationAdvice(props.workout.type, input.value))
 const tip = computed(() => outdoorTip(props.workout.type))
 </script>
 
@@ -32,6 +39,13 @@ const tip = computed(() => outdoorTip(props.workout.type))
         <dd data-test="gravel">{{ formatRange(distance.gravel) }}</dd>
       </div>
     </dl>
+    <div v-if="advice" class="elevation" data-test="elevation">
+      <p class="elevation-text"><strong>Höhenmeter:</strong> {{ advice.text }}</p>
+      <p v-if="advice.climb" class="climb" data-test="climb">
+        {{ formatClimb(advice.climb)
+        }}<template v-if="advice.climb.repeats > 1">, {{ advice.climb.repeats }}×</template>
+      </p>
+    </div>
     <p class="hint">{{ tip }}</p>
     <p class="hint small">
       So lang sollte deine Runde etwa sein, damit das Training hineinpasst – reine Fahrzeit, allein
@@ -40,6 +54,7 @@ const tip = computed(() => outdoorTip(props.workout.type))
       frei eher das obere Ende, mit Hügeln oder Wind das untere. In den Bergen wird es deutlich
       kürzer.
     </p>
+    <OutdoorRoutesPanel :distance="distance" :advice="advice" />
   </div>
 </template>
 
@@ -72,6 +87,27 @@ const tip = computed(() => outdoorTip(props.workout.type))
   font-size: 1.25rem;
   white-space: nowrap;
   color: var(--color-signal);
+}
+
+.elevation {
+  margin: 0 0 10px;
+}
+
+.elevation-text {
+  margin: 0;
+}
+
+.elevation-text strong {
+  color: var(--color-lilac);
+}
+
+.climb {
+  display: inline-block;
+  margin: 6px 0 0;
+  padding: 4px 18px 4px 10px;
+  border-radius: var(--half-round);
+  background: var(--color-plum);
+  font-size: 0.95rem;
 }
 
 .hint {
