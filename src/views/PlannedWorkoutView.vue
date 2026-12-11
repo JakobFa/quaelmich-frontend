@@ -23,6 +23,7 @@ import {
 } from '../api'
 import AssessmentBadge from '../components/AssessmentBadge.vue'
 import LoadingNotice from '../components/LoadingNotice.vue'
+import OutdoorDistance from '../components/OutdoorDistance.vue'
 import IntervalAccuracyPanel from '../components/IntervalAccuracyPanel.vue'
 import RampTestResultPanel from '../components/RampTestResult.vue'
 import SteadyHoldPanel from '../components/SteadyHoldPanel.vue'
@@ -505,6 +506,12 @@ function formatDate(iso: string) {
       >
         Jetzt in der App fahren
       </RouterLink>
+
+      <OutdoorDistance
+        v-if="!planned.actual && !planned.skipReason"
+        :workout="planned.workout"
+        :athlete="athlete"
+      />
 
       <!-- Fahrt des Tages selbst zuordnen, wenn sie nicht automatisch erkannt wurde -->
       <div v-if="!planned.actual && candidates.length > 0" class="panel assign">

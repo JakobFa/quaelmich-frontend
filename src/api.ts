@@ -1,6 +1,7 @@
 import { auth, endSession, startSession } from './auth'
 import { setPowerZoneStarts } from './plan/zones'
 import type { RampTestResult } from './plan/rampTest'
+import type { OutdoorRoute, OutdoorRoutes, RouteSurface } from './plan/outdoorRoutes'
 import type { Recording } from './trainer/recording'
 import type { Athlete, WeeklyAvailability } from './types/athlete'
 import type {
@@ -762,4 +763,30 @@ export async function disconnectStrava() {
 
 export function syncToIntervals(days = 14) {
   return request<IntervalsSyncResult>(`/me/intervals/sync?days=${days}`, { method: 'POST' })
+}
+
+// ---------- Eigene Runden für draußen ----------
+
+/** Strava-Routen (kurz zwischengespeichert) und eigene Runden aus GPX-Dateien */
+export function getOutdoorRoutes() {
+  return request<OutdoorRoutes>('/me/routes')
+}
+
+/** Strava-Routen neu laden, z. B. nach dem Anlegen einer Route bei Strava */
+export function refreshOutdoorRoutes() {
+  return request<OutdoorRoutes>('/me/routes/strava/refresh', { method: 'POST' })
+}
+
+/** Speichert nur Name, Länge, Höhenmeter und Untergrund – keine GPS-Punkte */
+export function saveOutdoorRoute(route: {
+  name: string
+  distanceMeters: number
+  elevationGainMeters: number
+  surface: RouteSurface
+}) {
+  return request<OutdoorRoute>('/me/routes', { method: 'POST', body: JSON.stringify(route) })
+}
+
+export async function deleteOutdoorRoute(id: string) {
+  await send(`/me/routes/${id.replace(/^gpx-/, '')}`, { method: 'DELETE' })
 }

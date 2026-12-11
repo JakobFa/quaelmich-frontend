@@ -11,9 +11,10 @@ export const STRAVA_FULL =
 
 /**
  * activity:read_all, damit auch private Fahrten (z. B. Pendeln) ankommen;
- * profile:read_all für FTP, Gewicht und Pulszonen
+ * profile:read_all für FTP, Gewicht und Pulszonen;
+ * read_all für private gespeicherte Routen (Vorschläge für draußen)
  */
-export const STRAVA_SCOPE = 'activity:read_all,profile:read_all'
+export const STRAVA_SCOPE = 'activity:read_all,profile:read_all,read_all'
 
 /** Zusätzlich activity:write – nur, wenn quaelmich das Training in die Beschreibung schreiben soll */
 export const STRAVA_WRITE_SCOPE = `${STRAVA_SCOPE},activity:write`

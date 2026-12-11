@@ -19,6 +19,17 @@ export type Release = {
 
 export const changelog: Release[] = [
   {
+    date: '2026-12-11',
+    version: '0.9.90',
+    changes: [
+      {
+        kind: 'Neu',
+        title: 'Runden für draußen',
+        text: 'Bei jedem geplanten Training siehst du jetzt, wie viele Kilometer du draußen fahren kannst, getrennt für Straße und Gravel. In der Tagesliste steht es kurz dabei. Dazu gibt es einen Rat für die Höhenmeter und bei Intervallen einen passenden Anstieg. quaelmich zeigt dir außerdem bis zu drei deiner Strava-Routen, die zur Einheit passen. Eigene Runden, etwa aus Komoot, kannst du als GPX-Datei hinzufügen. Dabei speichert quaelmich nur Name, Länge, Höhenmeter und Untergrund. Neue Runden planst du mit einem Tipp in Komoot, Strava oder RideWithGPS.',
+      },
+    ],
+  },
+  {
     date: '2026-12-08',
     version: '0.9.89',
     changes: [
