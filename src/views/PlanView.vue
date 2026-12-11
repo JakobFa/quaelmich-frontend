@@ -54,10 +54,12 @@ import {
   skipReasonLabels,
   sportLabels,
   type ExtraRide,
+  type PlannedWorkout,
   type TrainingPlan,
 } from '../types/plan'
 import { eventGoalLabels, trainingGoalLabels, type Athlete } from '../types/athlete'
 import { workoutTypeLabels } from '../types/workout'
+import { formatRange, routeDistance } from '../plan/routeDistance'
 
 const plan = ref<TrainingPlan | null>(null)
 const hasProfile = ref(false)
@@ -72,6 +74,22 @@ async function loadAthlete() {
   }
 }
 const progress = ref<Progress | null>(null)
+
+/** Kurz in der Tagesliste: wie lang die Runde draußen etwa sein sollte (nur offene Einheiten) */
+function outdoorHint(planned: PlannedWorkout): { short: string; full: string } | null {
+  if (planned.actual || planned.skipReason || planned.completed) return null
+  const distance = routeDistance({
+    steps: planned.workout.steps ?? [],
+    ftp: athlete.value?.ftp,
+    weightKg: athlete.value?.weightKg,
+    level: athlete.value?.level,
+  })
+  if (!distance) return null
+  return {
+    short: `draußen ${formatRange(distance.road)}`,
+    full: `Draußen etwa ${formatRange(distance.road)} auf der Straße, ${formatRange(distance.gravel)} auf Gravel`,
+  }
+}
 
 /** Im KI-Modus: die Einschätzung der KI für den Kopf (null = keine; dann die eigene Rechnung) */
 const aiMode = ref(false)
@@ -544,6 +562,14 @@ onMounted(async () => {
             <div class="session-duration">
               <strong>{{ formatDuration(planned.workout.durationInMinutes) }}</strong>
               <span>TSS {{ planned.workout.tss }}</span>
+              <span
+                v-if="outdoorHint(planned)"
+                class="outdoor"
+                :title="outdoorHint(planned)!.full"
+                :aria-label="outdoorHint(planned)!.full"
+                data-test="outdoor-hint"
+                >{{ outdoorHint(planned)!.short }}</span
+              >
               <span v-if="planned.actual?.durationMinutes" class="actual">
                 gefahren {{ formatDuration(planned.actual.durationMinutes)
                 }}<template v-if="planned.actual.tss">
@@ -1062,6 +1088,11 @@ onMounted(async () => {
 .session-duration span:where(:not(.mark)) {
   font-size: 0.85rem;
   color: var(--color-text-muted);
+}
+
+.session-duration .outdoor {
+  display: block;
+  white-space: nowrap;
 }
 
 .session-duration .assessment {
