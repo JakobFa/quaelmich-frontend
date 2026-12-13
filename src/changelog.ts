@@ -19,6 +19,17 @@ export type Release = {
 
 export const changelog: Release[] = [
   {
+    date: '2026-12-12',
+    version: '0.9.91',
+    changes: [
+      {
+        kind: 'Besser',
+        title: 'Technische Verbesserungen',
+        text: 'Kleinere technische Verbesserungen im Hintergrund.',
+      },
+    ],
+  },
+  {
     date: '2026-12-11',
     version: '0.9.90',
     changes: [
