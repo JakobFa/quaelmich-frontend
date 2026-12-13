@@ -9,6 +9,7 @@ import {
   downloadPlannedWorkoutFit,
   getMyAthlete,
   getRampTest,
+  getRideDetails,
   getRoute,
   getPlannedWorkout,
   skipPlannedWorkout,
@@ -26,7 +27,13 @@ import type { RampTestResult } from '../plan/rampTest'
 import WorkoutPurpose from '../components/WorkoutPurpose.vue'
 import WorkoutProfile from '../components/WorkoutProfile.vue'
 import WorkoutSteps from '../components/WorkoutSteps.vue'
-import { eventFooter, plannedOverlay, rideChart } from '../plan/storyOverlay'
+import {
+  eventFooter,
+  measuredStats,
+  plannedOverlay,
+  rideChart,
+  type RideDetails,
+} from '../plan/storyOverlay'
 import { formatDuration, toIsoDate } from '../plan/weeks'
 import { heartRateZonesOf } from '../plan/heartRate'
 import { isHeartRateMode, type Athlete } from '../types/athlete'
@@ -69,6 +76,21 @@ watch(
     }
   },
 )
+/** Puls, Kalorien und Leistung der Fahrt, für das Story-Overlay: zeigen, dass die Einheit gefahren ist */
+const rideDetails = ref<RideDetails | null>(null)
+watch(
+  () => [planned.value?.id, planned.value?.actual] as const,
+  async ([id, actual]) => {
+    rideDetails.value = null
+    if (!id || !actual) return
+    try {
+      const details = await getRideDetails(id)
+      if (planned.value?.id === id && planned.value.actual === actual) rideDetails.value = details
+    } catch {
+      // ohne die Werte gibt es das Overlay trotzdem
+    }
+  },
+)
 const storyOverlay = computed(() => {
   if (!planned.value) return null
   const overlay = plannedOverlay(
@@ -76,7 +98,9 @@ const storyOverlay = computed(() => {
     eventFooter(athlete.value?.event?.name, athlete.value?.event?.date, toIsoDate(new Date())),
   )
   if (!overlay) return overlay
-  const withRoute = rideRoute.value ? { ...overlay, route: rideRoute.value } : overlay
+  const measured = measuredStats(rideDetails.value)
+  const withMeasured = measured ? { ...overlay, measured } : overlay
+  const withRoute = rideRoute.value ? { ...withMeasured, route: rideRoute.value } : withMeasured
   if (!rideAnalysis.value) return withRoute
   return { ...withRoute, ride: rideChart(planned.value.workout.steps ?? [], rideAnalysis.value) }
 })

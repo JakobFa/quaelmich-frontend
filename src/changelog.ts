@@ -19,6 +19,17 @@ export type Release = {
 
 export const changelog: Release[] = [
   {
+    date: '2026-12-13',
+    version: '0.9.92',
+    changes: [
+      {
+        kind: 'Besser',
+        title: 'Story-Overlay zeigt, dass du gefahren bist',
+        text: 'Das Story-Overlay für Instagram trägt jetzt ein Abzeichen „Gefahren“. Darunter stehen klein deine gemessenen Werte aus Strava oder intervals.icu: Durchschnittspuls, verbrauchte Kalorien und Durchschnittsleistung oder Maximalpuls. Fehlt ein Wert, bleibt er einfach weg.',
+      },
+    ],
+  },
+  {
     date: '2026-12-12',
     version: '0.9.91',
     changes: [
