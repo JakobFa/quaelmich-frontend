@@ -7,7 +7,9 @@ import {
   eventFooter,
   extraRideOverlay,
   overlayDate,
+  measuredStats,
   overlayFilename,
+  overlayMeasured,
   overlayStats,
   plannedOverlay,
   rideChart,
@@ -86,8 +88,8 @@ describe('Story-Overlay', () => {
         { kind: 'RECOVERY', durationSeconds: 180, powerStartPercent: 55, powerEndPercent: 55 },
       ],
     })
-    // eine Karte plus drei Balken
-    expect(fills).toHaveLength(4)
+    // eine Karte, das Abzeichen "Gefahren" und drei Balken
+    expect(fills).toHaveLength(5)
   })
 
   it('gibt es nur für gefahrene Einheiten mit Zahlen', () => {
@@ -352,5 +354,82 @@ describe('Story-Overlay: Route', () => {
     })
 
     expect(calls.filter((call) => call === 'arc').length).toBe(without + 1)
+  })
+})
+
+describe('Story-Overlay: gemessene Werte', () => {
+  it('nimmt Puls, Kalorien und Leistung, fehlende fallen weg', () => {
+    expect(
+      measuredStats({
+        averageHeartRate: 142,
+        maxHeartRate: 171,
+        averageWatts: 203,
+        calories: 1250,
+      }),
+    ).toEqual([
+      { label: 'Ø Puls', value: '142 bpm' },
+      { label: 'Kalorien', value: '1.250 kcal' },
+      { label: 'Ø Leistung', value: '203 W' },
+      { label: 'Max. Puls', value: '171 bpm' },
+    ])
+    expect(measuredStats({ averageHeartRate: null, calories: 540 })).toEqual([
+      { label: 'Kalorien', value: '540 kcal' },
+    ])
+    expect(measuredStats({ averageHeartRate: null })).toBeUndefined()
+    expect(measuredStats(null)).toBeUndefined()
+  })
+
+  it('zeigt höchstens drei und nichts doppelt', () => {
+    const data = {
+      title: '',
+      date: '',
+      stats: [{ label: 'TSS', value: '63' }],
+      measured: measuredStats({
+        averageHeartRate: 142,
+        maxHeartRate: 171,
+        averageWatts: 203,
+        calories: 655,
+      }),
+      ride: { unit: 'W' as const, trace: [200], bands: [], average: 203 },
+    }
+    expect(overlayMeasured(data, 'profile').map((stat) => stat.label)).toEqual([
+      'Ø Puls',
+      'Kalorien',
+      'Ø Leistung',
+    ])
+    // Soll & Ist zeigt die Leistung schon groß
+    expect(overlayMeasured(data, 'actual').map((stat) => stat.label)).toEqual([
+      'Ø Puls',
+      'Kalorien',
+      'Max. Puls',
+    ])
+  })
+
+  it('schreibt die Werte und "Gefahren" aufs Overlay', () => {
+    const texts: string[] = []
+    const ctx = new Proxy(
+      {
+        measureText: (text: string) => ({ width: text.length * 10 }),
+        fillText: (text: string) => texts.push(text),
+      } as Record<string, unknown>,
+      {
+        get: (target, key: string) => target[key] ?? (() => undefined),
+        set: () => true,
+      },
+    ) as unknown as CanvasRenderingContext2D
+
+    drawOverlay(ctx, {
+      title: 'Sweet Spot 3 × 12',
+      date: '13. DEZ 2026',
+      stats: [{ label: 'Dauer', value: '1:05 h' }],
+      measured: [
+        { label: 'Ø Puls', value: '142 bpm' },
+        { label: 'Kalorien', value: '655 kcal' },
+      ],
+    })
+
+    expect(texts).toEqual(
+      expect.arrayContaining(['GEFAHREN', 'Ø PULS', '142 bpm', 'KALORIEN', '655 kcal']),
+    )
   })
 })

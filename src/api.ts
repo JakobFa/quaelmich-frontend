@@ -1,6 +1,7 @@
 import { auth, endSession, startSession } from './auth'
 import { setPowerZoneStarts } from './plan/zones'
 import type { RampTestResult } from './plan/rampTest'
+import type { RideDetails } from './plan/storyOverlay'
 import type { OutdoorRoute, OutdoorRoutes, RouteSurface } from './plan/outdoorRoutes'
 import type { Recording } from './trainer/recording'
 import type { Athlete, WeeklyAvailability } from './types/athlete'
@@ -567,6 +568,13 @@ export async function getRoute(id: number): Promise<[number, number][] | null> {
   if (response.status === 204) return null
   const { points } = (await response.json()) as { points: [number, number][] }
   return points.length >= 2 ? points : null
+}
+
+/** Puls, Leistung und Kalorien der zugeordneten Fahrt (fürs Story-Overlay); null ohne Werte */
+export async function getRideDetails(id: number): Promise<RideDetails | null> {
+  const response = await send(`/planned-workouts/${id}/ride-details`)
+  if (response.status === 204) return null
+  return (await response.json()) as RideDetails
 }
 
 /** Fahrten des Tages, die man diesem Workout selbst zuordnen kann */

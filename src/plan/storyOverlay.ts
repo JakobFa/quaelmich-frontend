@@ -42,6 +42,33 @@ export type OverlayData = {
   ride?: RideChart
   /** Gefahrene Route draußen als [Breite, Länge]: wird als Linie neben die Zahlen gezeichnet */
   route?: [number, number][]
+  /** Gemessene Werte der Fahrt (Puls, Kalorien …): kleine Zeile unter den Zahlen, bis zu drei */
+  measured?: { label: string; value: string }[]
+}
+
+/** Puls, Leistung und Kalorien der gefahrenen Einheit (aus Strava bzw. intervals.icu); jeder Wert kann fehlen */
+export type RideDetails = {
+  averageHeartRate?: number | null
+  maxHeartRate?: number | null
+  averageWatts?: number | null
+  calories?: number | null
+}
+
+/** So viele gemessene Werte passen nebeneinander */
+const MAX_MEASURED = 3
+
+/** Gemessene Werte in dieser Reihenfolge, fehlende fallen weg; undefined, wenn keiner da ist */
+export function measuredStats(details: RideDetails | null | undefined): OverlayData['measured'] {
+  if (!details) return undefined
+  const stats: { label: string; value: string }[] = []
+  if (details.averageHeartRate)
+    stats.push({ label: 'Ø Puls', value: `${details.averageHeartRate} bpm` })
+  if (details.calories) {
+    stats.push({ label: 'Kalorien', value: `${details.calories.toLocaleString('de-DE')} kcal` })
+  }
+  if (details.averageWatts) stats.push({ label: 'Ø Leistung', value: `${details.averageWatts} W` })
+  if (details.maxHeartRate) stats.push({ label: 'Max. Puls', value: `${details.maxHeartRate} bpm` })
+  return stats.length ? stats : undefined
 }
 
 export const OVERLAY_WIDTH = 1080
@@ -157,6 +184,15 @@ export function overlayStats(data: OverlayData, variant: OverlayVariant): Overla
   return [...data.stats, { label, value: `${ride.average} ${ride.unit}` }].slice(0, 4)
 }
 
+/** Gemessene Werte der Variante: ohne die, die schon groß dastehen (z. B. Ø Puls bei Soll & Ist nach Puls) */
+export function overlayMeasured(
+  data: OverlayData,
+  variant: OverlayVariant,
+): { label: string; value: string }[] {
+  const shown = new Set(overlayStats(data, variant).map((stat) => stat.label))
+  return (data.measured ?? []).filter((stat) => !shown.has(stat.label)).slice(0, MAX_MEASURED)
+}
+
 /** Zusatzfahrt oder andere Sportart ohne geplantes Workout */
 export function extraRideOverlay(ride: ExtraRide, footer?: string): OverlayData | null {
   const stats: OverlayData['stats'] = []
@@ -217,8 +253,10 @@ export function drawOverlay(
   const ride = variant === 'actual' ? data.ride : undefined
   const profile = ride || (data.steps && data.steps.length > 0) ? PROFILE_HEIGHT + 20 : 0
   const stats = overlayStats(data, variant)
+  const measured = overlayMeasured(data, variant)
+  const measuredHeight = measured.length ? MEASURED_HEIGHT : 0
   const footer = data.footer ? 90 : 40
-  const height = header + profile + stats.length * rowHeight + footer
+  const height = header + profile + stats.length * rowHeight + measuredHeight + footer
   const top = OVERLAY_HEIGHT - 300 - height
 
   ctx.clearRect(0, 0, OVERLAY_WIDTH, OVERLAY_HEIGHT)
@@ -244,6 +282,7 @@ export function drawOverlay(
   ctx.fillStyle = '#e7b0de'
   ctx.font = '500 34px "Space Mono", monospace'
   ctx.fillText(data.date, inner, top + 80)
+  drawDoneBadge(ctx, inner + ctx.measureText(data.date).width + 26, top + 80)
 
   ctx.fillStyle = '#ffffff'
   ctx.font = '400 66px "Bowlby One", "Sofia Sans Condensed", sans-serif'
@@ -279,6 +318,16 @@ export function drawOverlay(
     ctx.fillText(stat.value, inner, y + 135)
   })
 
+  if (measured.length) {
+    drawMeasured(
+      ctx,
+      measured,
+      inner,
+      top + header + profile + stats.length * rowHeight,
+      width - 120,
+    )
+  }
+
   const base = top + height
   if (data.footer) {
     ctx.fillStyle = '#ff5a1f'
@@ -292,6 +341,65 @@ export function drawOverlay(
   ctx.fillText('Quäl mich', left + width - 50, top + 80)
   ctx.restore()
 }
+
+/** Höhe der Zeile mit den gemessenen Werten */
+const MEASURED_HEIGHT = 150
+
+/**
+ * Abzeichen "GEFAHREN" mit Haken hinter dem Datum: zeigt, dass die Einheit gemacht und nicht nur geplant ist.
+ * Der Haken ist gezeichnet, weil nicht jede Schrift das Zeichen hat.
+ */
+function drawDoneBadge(ctx: CanvasRenderingContext2D, x: number, baseline: number) {
+  const text = 'GEFAHREN'
+  ctx.save()
+  ctx.shadowColor = 'transparent'
+  ctx.font = '500 26px "Space Mono", monospace'
+  const height = 44
+  const y = baseline - 34
+  const width = 44 + ctx.measureText(text).width + 18
+  cutCard(ctx, x, y, width, height, 12)
+  ctx.fillStyle = '#ff5a1f'
+  ctx.fill()
+  ctx.strokeStyle = '#141615'
+  ctx.lineWidth = 5
+  ctx.lineCap = 'round'
+  ctx.lineJoin = 'round'
+  ctx.beginPath()
+  ctx.moveTo(x + 15, y + 23)
+  ctx.lineTo(x + 23, y + 31)
+  ctx.lineTo(x + 36, y + 14)
+  ctx.stroke()
+  ctx.fillStyle = '#141615'
+  ctx.fillText(text, x + 44, y + 31)
+  ctx.restore()
+}
+
+/** Gemessene Werte klein nebeneinander unter einer feinen Linie */
+function drawMeasured(
+  ctx: CanvasRenderingContext2D,
+  measured: { label: string; value: string }[],
+  x: number,
+  y: number,
+  width: number,
+) {
+  ctx.save()
+  ctx.shadowColor = 'transparent'
+  ctx.fillStyle = 'rgba(231, 176, 222, 0.45)'
+  ctx.fillRect(x, y + 4, width, 2)
+  ctx.restore()
+  const column = width / MAX_MEASURED
+  measured.forEach((stat, index) => {
+    const left = x + index * column
+    ctx.fillStyle = '#e7b0de'
+    ctx.font = '500 26px "Space Mono", monospace'
+    ctx.fillText(fit(ctx, stat.label.toUpperCase(), column - 20), left, y + 50)
+    ctx.fillStyle = '#ffffff'
+    ctx.font = MEASURED_FONT
+    ctx.fillText(fit(ctx, stat.value, column - 20), left, y + 122)
+  })
+}
+
+const MEASURED_FONT = '800 68px "Sofia Sans Condensed", sans-serif'
 
 /** Schrift der großen Zahlen */
 const STAT_FONT = '800 118px "Sofia Sans Condensed", sans-serif'
