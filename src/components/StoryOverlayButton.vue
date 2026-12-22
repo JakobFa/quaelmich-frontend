@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 
+import { getFestive500, type Festive500 } from '../api'
 import {
+  isFestive500Day,
   overlayFilename,
   renderOverlayBlob,
   shareOverlay,
@@ -9,7 +11,39 @@ import {
   type OverlayVariant,
 } from '../plan/storyOverlay'
 
-const props = defineProps<{ data: OverlayData }>()
+const props = defineProps<{
+  data: OverlayData
+  /** Tag der Radfahrt ("YYYY-MM-DD") für den Stand der Festive 500; fehlt bei anderen Sportarten */
+  rideDay?: string
+  /** Holt die Strecke erst beim Öffnen (Zusatzfahrten in der Liste), wenn sie nicht schon in data steht */
+  loadRoute?: () => Promise<[number, number][] | null>
+}>()
+
+/** Beim Öffnen nachgeladen; ohne geht das Overlay auch */
+const route = ref<[number, number][] | null>(null)
+const festive500 = ref<Festive500 | null>(null)
+const loadingExtras = ref(false)
+
+const fullData = computed<OverlayData>(() => ({
+  ...props.data,
+  route: props.data.route ?? route.value ?? undefined,
+  festive500: festive500.value ?? undefined,
+}))
+
+async function loadExtras() {
+  const { rideDay, loadRoute } = props
+  const wantsRoute = !!loadRoute && !props.data.route && !route.value
+  const wantsFestive = !!rideDay && isFestive500Day(rideDay)
+  if (!wantsRoute && !wantsFestive) return
+  loadingExtras.value = true
+  const [points, status] = await Promise.allSettled([
+    wantsRoute ? loadRoute() : null,
+    wantsFestive ? getFestive500(rideDay) : null,
+  ])
+  if (points.status === 'fulfilled' && points.value) route.value = points.value
+  if (status.status === 'fulfilled') festive500.value = status.value
+  loadingExtras.value = false
+}
 
 const open = ref(false)
 /** Soll gegen Ist mit der gefahrenen Kurve, sobald die Fahrt ausgewertet ist, sonst das Profil des Trainings */
@@ -28,18 +62,15 @@ function revoke() {
 async function show() {
   open.value = true
   variant.value = props.data.ride ? 'actual' : 'profile'
-  await render()
+  await Promise.all([render(), loadExtras()])
 }
 
 // Auswertung und Route laden nach: bei offenem Dialog neu zeichnen, mit der Kurve gleich auf Soll & Ist wechseln
-watch(
-  () => props.data,
-  async (data, before) => {
-    if (!open.value) return
-    if (!!data.ride !== !!before.ride) variant.value = data.ride ? 'actual' : 'profile'
-    await render()
-  },
-)
+watch(fullData, async (data, before) => {
+  if (!open.value) return
+  if (!!data.ride !== !!before.ride) variant.value = data.ride ? 'actual' : 'profile'
+  await render()
+})
 
 async function choose(next: OverlayVariant) {
   if (variant.value === next || busy.value) return
@@ -47,18 +78,24 @@ async function choose(next: OverlayVariant) {
   await render()
 }
 
+/** Zählt die Zeichenvorgänge: nur der neueste zählt, ein langsamer älterer überschreibt ihn nicht */
+let latestRender = 0
+
 async function render() {
+  const current = ++latestRender
   busy.value = true
   error.value = ''
   message.value = ''
   try {
-    blob = await renderOverlayBlob(props.data, variant.value)
+    const rendered = await renderOverlayBlob(fullData.value, variant.value)
+    if (current !== latestRender || !open.value) return
+    blob = rendered
     revoke()
     previewUrl.value = URL.createObjectURL(blob)
   } catch {
-    error.value = 'Das Overlay konnte nicht erstellt werden.'
+    if (current === latestRender) error.value = 'Das Overlay konnte nicht erstellt werden.'
   } finally {
-    busy.value = false
+    if (current === latestRender) busy.value = false
   }
 }
 
@@ -111,9 +148,15 @@ onBeforeUnmount(revoke)
           <img :src="previewUrl" alt="Vorschau des Overlays" />
         </div>
         <p class="hint">Durchsichtiges PNG: In der Story als Foto-Sticker über dein Bild legen.</p>
+        <p v-if="loadingExtras" class="hint" role="status">Weitere Daten werden geladen …</p>
         <p v-if="message" class="message" role="status">{{ message }}</p>
         <div class="actions">
-          <button type="button" class="primary" :disabled="busy || !!error" @click="share">
+          <button
+            type="button"
+            class="primary"
+            :disabled="busy || loadingExtras || !!error"
+            @click="share"
+          >
             Teilen / Speichern
           </button>
           <button type="button" class="secondary" @click="close">Schließen</button>

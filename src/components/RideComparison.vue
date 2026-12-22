@@ -82,7 +82,12 @@ const emit = defineEmits<{
       </template>
       <template v-else>Übernommen aus intervals.icu.</template>
     </p>
-    <StoryOverlayButton v-if="storyOverlay" :data="storyOverlay" class="story-overlay" />
+    <StoryOverlayButton
+      v-if="storyOverlay"
+      :data="storyOverlay"
+      :ride-day="planned.date"
+      class="story-overlay"
+    />
 
     <RampTestResultPanel
       v-if="rampTest"

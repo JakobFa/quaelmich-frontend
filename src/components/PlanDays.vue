@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { getExtraRideRoute } from '../api'
 import AssessmentBadge from './AssessmentBadge.vue'
 import StoryOverlayButton from './StoryOverlayButton.vue'
 import WorkoutProfile from './WorkoutProfile.vue'
@@ -179,7 +180,12 @@ function overlayOf(ride: ExtraRide) {
           View on Strava
         </a>
         <span v-else class="source-tag">intervals.icu</span>
-        <StoryOverlayButton v-if="overlayOf(ride)" :data="overlayOf(ride)!" />
+        <StoryOverlayButton
+          v-if="overlayOf(ride)"
+          :data="overlayOf(ride)!"
+          :ride-day="(ride.sport ?? 'RIDE') === 'RIDE' ? ride.date : undefined"
+          :load-route="() => getExtraRideRoute(ride.id)"
+        />
       </div>
     </li>
   </ol>

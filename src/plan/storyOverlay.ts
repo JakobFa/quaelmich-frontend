@@ -44,6 +44,13 @@ export type OverlayData = {
   route?: [number, number][]
   /** Gemessene Werte der Fahrt (Puls, Kalorien …): kleine Zeile unter den Zahlen, bis zu drei */
   measured?: { label: string; value: string }[]
+  /** Stand der Festive 500 am Tag der Fahrt: Zeile mit Balken unter den Zahlen */
+  festive500?: { riddenKm: number; goalKm: number }
+}
+
+/** Gehört der Tag ("YYYY-MM-DD") zur Festive 500, also 24. bis 31. Dezember? */
+export function isFestive500Day(day: string): boolean {
+  return day.slice(5) >= '12-24'
 }
 
 /** Puls, Leistung und Kalorien der gefahrenen Einheit (aus Strava bzw. intervals.icu); jeder Wert kann fehlen */
@@ -256,7 +263,9 @@ export function drawOverlay(
   const measured = overlayMeasured(data, variant)
   const measuredHeight = measured.length ? MEASURED_HEIGHT : 0
   const footer = data.footer ? 90 : 40
-  const height = header + profile + stats.length * rowHeight + measuredHeight + footer
+  const festiveHeight = data.festive500 ? FESTIVE_HEIGHT : 0
+  const height =
+    header + profile + stats.length * rowHeight + measuredHeight + festiveHeight + footer
   const top = OVERLAY_HEIGHT - 300 - height
 
   ctx.clearRect(0, 0, OVERLAY_WIDTH, OVERLAY_HEIGHT)
@@ -328,6 +337,11 @@ export function drawOverlay(
     )
   }
 
+  if (data.festive500) {
+    const y = top + header + profile + stats.length * rowHeight + measuredHeight
+    drawFestive500(ctx, data.festive500, inner, y, width - 120)
+  }
+
   const base = top + height
   if (data.footer) {
     ctx.fillStyle = '#ff5a1f'
@@ -339,6 +353,33 @@ export function drawOverlay(
   ctx.font = '400 38px "Bowlby One", sans-serif'
   ctx.textAlign = 'right'
   ctx.fillText('Quäl mich', left + width - 50, top + 80)
+  ctx.restore()
+}
+
+/** Höhe der Zeile zur Festive 500 */
+const FESTIVE_HEIGHT = 120
+
+/** "FESTIVE 500" links, "187 von 500 km" rechts, darunter der Balken */
+function drawFestive500(
+  ctx: CanvasRenderingContext2D,
+  { riddenKm, goalKm }: { riddenKm: number; goalKm: number },
+  x: number,
+  y: number,
+  width: number,
+) {
+  ctx.save()
+  ctx.fillStyle = '#e7b0de'
+  ctx.font = '500 32px "Space Mono", monospace'
+  ctx.fillText('FESTIVE 500', x, y + 58)
+  ctx.fillStyle = '#ffffff'
+  ctx.font = '800 60px "Sofia Sans Condensed", sans-serif'
+  ctx.textAlign = 'right'
+  ctx.fillText(`${riddenKm} von ${goalKm} km`, x + width, y + 60)
+  ctx.shadowColor = 'transparent'
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.25)'
+  ctx.fillRect(x, y + 82, width, 16)
+  ctx.fillStyle = '#ff5a1f'
+  ctx.fillRect(x, y + 82, width * Math.min(1, riddenKm / goalKm), 16)
   ctx.restore()
 }
 

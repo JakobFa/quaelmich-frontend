@@ -249,6 +249,9 @@ export async function getFormCurve(): Promise<FormCurve | null> {
   return requestOrNull<FormCurve>('/me/form')
 }
 
+/** Stand bei der Festive 500: volle Kilometer aller Radfahrten seit dem 24. Dezember */
+export type Festive500 = { riddenKm: number; goalKm: number }
+
 export type Progress = {
   /** Erfahrungspunkte = gefahrene Trainingslast */
   xp: number
@@ -274,6 +277,8 @@ export type Progress = {
     chronicTss: number
     status: 'TOO_LITTLE' | 'ON_TRACK' | 'A_BIT_MUCH' | 'TOO_MUCH' | 'RESTING'
   } | null
+  /** nur vom 24. bis 31. Dezember, sonst null */
+  festive500?: Festive500 | null
 }
 
 export function getProgress() {
@@ -568,6 +573,20 @@ export async function getRoute(id: number): Promise<[number, number][] | null> {
   if (response.status === 204) return null
   const { points } = (await response.json()) as { points: [number, number][] }
   return points.length >= 2 ? points : null
+}
+
+/** Wie getRoute, für eine Zusatzfahrt ohne geplante Einheit */
+export async function getExtraRideRoute(id: number): Promise<[number, number][] | null> {
+  const response = await send(`/me/extra-rides/${id}/route`)
+  if (response.status === 204) return null
+  const { points } = (await response.json()) as { points: [number, number][] }
+  return points.length >= 2 ? points : null
+}
+
+/** Stand der Festive 500 am Ende dieses Tages; null außerhalb vom 24. bis 31. Dezember */
+export async function getFestive500(day: string): Promise<Festive500 | null> {
+  const response = await send(`/me/festive-500?day=${day}`)
+  return response.status === 204 ? null : ((await response.json()) as Festive500)
 }
 
 /** Puls, Leistung und Kalorien der zugeordneten Fahrt (fürs Story-Overlay); null ohne Werte */
