@@ -19,6 +19,7 @@ import {
   type Progress,
 } from '../api'
 import AiModeBanner from '../components/AiModeBanner.vue'
+import Festive500Bar from '../components/Festive500Bar.vue'
 import FeedbackReminder from '../components/FeedbackReminder.vue'
 import FtpHint from '../components/FtpHint.vue'
 import LoadingNotice from '../components/LoadingNotice.vue'
@@ -332,6 +333,7 @@ onMounted(async () => {
 
     <template v-else-if="week">
       <TodayPoster :weeks="weeks" :today="today" />
+      <Festive500Bar v-if="progress?.festive500" :status="progress.festive500" />
       <StatusStrip
         v-if="progress"
         :progress="progress"

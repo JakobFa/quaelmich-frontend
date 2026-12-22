@@ -70,6 +70,26 @@ describe('PlanView', () => {
     vi.unstubAllGlobals()
   })
 
+  it('zeigt den Stand der Festive 500 nur, wenn das Backend ihn liefert', async () => {
+    const progress = {
+      xp: 0,
+      level: { number: 1, name: 'Kettenfett-Neuling', fromXp: 0 },
+      nextLevel: null,
+      streakWeeks: 0,
+      plan: null,
+    }
+    const without = await mountPlan({ '/me/plan': plan, '/me/progress': progress })
+    expect(without.find('[data-test="festive-500"]').exists()).toBe(false)
+
+    const festive500 = { riddenKm: 187, goalKm: 500 }
+    const during = await mountPlan({
+      '/me/plan': plan,
+      '/me/progress': { ...progress, festive500 },
+    })
+    expect(during.find('[data-test="festive-500"]').text()).toContain('187 von 500 km')
+    expect(during.find('progress').attributes('value')).toBe('187')
+  })
+
   it('zeigt die heutige Einheit groß und verlinkt sie', async () => {
     const poster = (await mountPlan({ '/me/plan': plan })).find('[data-test="today-poster"]')
 

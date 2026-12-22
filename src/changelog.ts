@@ -19,6 +19,22 @@ export type Release = {
 
 export const changelog: Release[] = [
   {
+    date: '2026-12-22',
+    version: '0.9.93',
+    changes: [
+      {
+        kind: 'Neu',
+        title: 'Dein Stand bei der Festive 500',
+        text: 'Vom 24. bis 31. Dezember siehst du oben im Plan, wie viele der 500 Kilometer du schon hast. Es zählen alle Radfahrten, draußen und auf der Rolle. Schreibt quaelmich dein Training in die Strava-Beschreibung, steht der Stand auch dort. Auf dem Story-Overlay für Instagram ist er in diesen Tagen ebenfalls dabei.',
+      },
+      {
+        kind: 'Besser',
+        title: 'Story-Overlay zeigt die Strecke auch bei Zusatzfahrten',
+        text: 'Bisher war die gefahrene Strecke nur bei geplanten Einheiten auf dem Overlay. Jetzt ist sie auch bei Fahrten ohne geplantes Training dabei, wenn sie mit GPS aufgezeichnet wurden.',
+      },
+    ],
+  },
+  {
     date: '2026-12-13',
     version: '0.9.92',
     changes: [
