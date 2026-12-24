@@ -98,6 +98,8 @@ Die Tests liegen in [src/\_\_tests\_\_](src/__tests__). Sie prüfen Komponenten 
 | `trainer` | Smarttrainer per Bluetooth und Aufzeichnung |
 | `types` | TypeScript-Typen |
 
+Farben, Schriften, Formen und Bausteine beschreibt die [Design-Guideline](DESIGN.md).
+
 ## Freigabe
 
 Render liefert `main` aus. Die „Nächtliche Freigabe“ übernimmt den Stand von `release` nach `main`, aber nur bei grünen Tests. Dringendes geht per Hand im Tab „Actions“. `develop` ist die Testumgebung und geht nie automatisch live.
