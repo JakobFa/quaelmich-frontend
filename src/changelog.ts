@@ -19,6 +19,17 @@ export type Release = {
 
 export const changelog: Release[] = [
   {
+    date: '2026-12-25',
+    version: '0.9.94',
+    changes: [
+      {
+        kind: 'Besser',
+        title: 'Festive 500 bei Strava ganz vorn',
+        text: 'Schreibt quaelmich dein Training zu Strava, heißt deine Fahrt vom 24. bis 31. Dezember nach der Festive 500, z. B. „Festive 500: 187 von 500 km“, auch wenn du länger oder kürzer fährst als geplant. In der Beschreibung steht der Stand jetzt ganz oben. Titel, die du selbst vergeben hast, bleiben.',
+      },
+    ],
+  },
+  {
     date: '2026-12-22',
     version: '0.9.93',
     changes: [
