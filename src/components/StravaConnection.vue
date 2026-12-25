@@ -242,8 +242,8 @@ async function disconnect() {
           Hast du bestätigt, dass eine Fahrt dein geplantes Training war, schreibt quaelmich
           darunter, was es war, den Ablauf, geplant gegen gefahren und deine Bewertung. Hat die
           Fahrt noch den Standardtitel von Strava ("Radfahrt am Abend"), heißt sie danach wie das
-          Training. Pendel- und Zusatzfahrten bleiben unberührt, dein eigener Text und eigene Titel
-          auch.
+          Training, vom 24. bis 31. Dezember nach der Festive 500. Pendel- und Zusatzfahrten bleiben
+          unberührt, dein eigener Text und eigene Titel auch.
           <template v-if="!status.canWriteActivities">
             Beim Einschalten fragt Strava einmal nach der Erlaubnis, Aktivitäten zu bearbeiten.
           </template>
